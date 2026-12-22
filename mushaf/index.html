@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مصحف التجويد</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<style>
+/* Layout: one stage that fits the open book (two pages) or one page, with a single compact control bar under it. */
+:root {
+  --bg: #e3e9e6;
+  --surface: #f6f9f7;
+  --fg: #10302a;
+  --muted: #4d6962;
+  --line: #bccbc5;
+  --accent: #0d6b5c;
+  --accent-fg: #ffffff;
+  --paper: #fffbd6;
+  --shadow: rgba(8, 36, 30, 0.38);
+  /* cover artwork: the same in both themes */
+  --cv1: #0f5448;
+  --cv2: #082e28;
+  --cv-gold: #d7b25c;
+  --cv-gold-soft: #ecd7a0;
+  --cv-gold-deep: #84621c;
+  --cv-cream: #f8f1da;
+  --cv-ink: #0c3f36;
+  --f-ui: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, sans-serif;
+  --f-art: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Traditional Arabic", "Geeza Pro", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1311; --surface: #14211e; --fg: #e1ece8; --muted: #9bb5ad; --line: #2a403a;
+    --accent: #5fc4ae; --accent-fg: #06201a; --shadow: rgba(0, 0, 0, 0.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1311; --surface: #14211e; --fg: #e1ece8; --muted: #9bb5ad; --line: #2a403a;
+  --accent: #5fc4ae; --accent-fg: #06201a; --shadow: rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--f-ui); font-size: 15px; overflow: hidden; }
+#app { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; padding-inline: 16px; padding-block: 10px; gap: 10px; }
+#stage { flex: 1 1 0; min-height: 0; position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; }
+
+/* open book (two pages) */
+#book { position: absolute; left: 50%; top: 50%; margin-left: calc(var(--pw) * -1); margin-top: calc(var(--ph) / -2); width: calc(var(--pw) * 2); height: var(--ph); perspective: calc(var(--pw) * 5); direction: ltr; transition: transform 0.85s cubic-bezier(.45,.05,.25,1); }
+#book[data-pos="start"] { transform: translateX(calc(var(--pw) / 2)); }
+#book[data-pos="end"] { transform: translateX(calc(var(--pw) / -2)); }
+.leaf { position: absolute; top: 0; left: 0; width: 50%; height: 100%; transform-origin: 100% 50%; transform-style: preserve-3d; transform: rotateY(0deg); }
+.leaf.f { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; overflow: hidden; background-color: var(--paper); background-repeat: no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 14px 34px -12px var(--shadow); }
+.face.b { transform: rotateY(180deg); }
+.face.a::after, .face.b::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.face.a::after { background: linear-gradient(to left, rgba(0,0,0,.30), rgba(0,0,0,.07) 6%, transparent 17%); }
+.face.b::after { background: linear-gradient(to right, rgba(0,0,0,.30), rgba(0,0,0,.07) 6%, transparent 17%); }
+
+/* one page */
+#single { position: absolute; left: 50%; top: 50%; margin-left: calc(var(--pw) / -2); margin-top: calc(var(--ph) / -2); width: var(--pw); height: var(--ph); direction: ltr; }
+#single .face { box-shadow: 0 12px 30px -12px var(--shadow); }
+#single { perspective: calc(var(--pw) * 4); }
+.sf { transform-origin: 100% 50%; transform-style: preserve-3d; }
+.sf::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgba(0,0,0,.62), rgba(0,0,0,.12) 65%, transparent); opacity: var(--sh, 0); transition: opacity var(--shT, .6s); }
+
+/* controls */
+#bar { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.grp { display: flex; align-items: center; gap: 8px; }
+.btn, select, input { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; height: 44px; }
+.btn { min-width: 44px; padding-inline: 12px; cursor: pointer; display: inline-grid; place-items: center; }
+.btn:hover { border-color: var(--accent); }
+.btn.go { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+select { padding-inline: 10px; max-width: 9.5em; cursor: pointer; }
+input { width: 4.6em; padding-inline: 8px; text-align: center; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#label { min-width: 8.5em; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); line-height: 1.3; }
+#label b { color: var(--fg); font-weight: 600; }
+@media (max-width: 560px) { #modeBtn { display: none; } #label { min-width: 0; flex: 1; } .grp.nav { width: 100%; justify-content: space-between; } select { max-width: 42vw; } }
+
+/* full-screen reading mode (works inside any frame; also asks the browser for real full screen when allowed) */
+#exitFs, #fsLabel { display: none; position: fixed; z-index: 2000; }
+#exitFs { top: calc(env(safe-area-inset-top, 0px) + 10px); left: 10px; opacity: .85; }
+#fsLabel { bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); left: 50%; transform: translateX(-50%); padding: 3px 12px; border-radius: 999px; font-size: 12px; background: rgba(0,0,0,.5); color: #fff; pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+body.full #bar { display: none; }
+body.full #app { padding: 0; gap: 0; }
+body.full #exitFs { display: inline-grid; }
+body.full #fsLabel { display: block; }
+
+/* cover and back cover artwork */
+.cover { container-type: size; background: linear-gradient(160deg, var(--cv1), var(--cv2)); font-family: var(--f-art); }
+.cover svg.art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover .t { position: absolute; left: 0; right: 0; text-align: center; direction: rtl; white-space: nowrap; }
+.cover .basmala { top: 8.6%; font-size: 4.9cqw; color: var(--cv-gold-soft); }
+.cover .title { top: 40%; font-size: 10.2cqw; line-height: 1.25; font-weight: 700; color: var(--cv-ink); }
+.cover .sub { top: 51.8%; font-size: 4.7cqw; color: var(--cv-ink); }
+.cover .dots { top: 58.6%; display: flex; justify-content: center; gap: 2.2cqw; }
+.cover .dots i { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; display: block; }
+.cover .en { top: 62.6%; font: 600 3.1cqw/1.2 var(--f-ui); letter-spacing: .32em; text-transform: uppercase; color: var(--cv-gold-deep); direction: ltr; padding-inline-start: .32em; }
+.cover .meta { top: 68.2%; font-size: 4.2cqw; color: var(--cv-ink); }
+.cover .foot { bottom: 4.6%; font: 600 2.5cqw/1.2 var(--f-ui); letter-spacing: .34em; text-transform: uppercase; color: var(--cv-gold); direction: ltr; padding-inline-start: .34em; }
+.cover.back .seal { top: 41%; font-size: 8.6cqw; line-height: 1.5; color: var(--cv-gold-soft); }
+</style>
+<style>[hidden]{display:none!important} img{max-width:100%}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="cvpat" width="64" height="64" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#d7b25c" stroke-opacity=".26" stroke-width="1.1">
+        <rect x="15" y="15" width="34" height="34"/>
+        <rect x="15" y="15" width="34" height="34" transform="rotate(45 32 32)"/>
+        <path d="M0 0L15 15M64 0L49 15M0 64L15 49M64 64L49 49"/>
+        <circle cx="32" cy="32" r="3.2"/>
+      </g>
+    </pattern>
+  </defs>
+</svg>
+
+<div id="app" dir="rtl">
+  <div id="stage" aria-label="مصحف التجويد">
+    <div id="book" data-pos="start"></div>
+    <div id="single" hidden></div>
+  </div>
+  <div id="bar">
+    <div class="grp nav">
+      <button class="btn" id="prev" type="button" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div id="label" aria-live="polite"></div>
+      <button class="btn" id="next" type="button" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
+    <div class="grp">
+      <select id="surah" aria-label="الانتقال إلى سورة"></select>
+      <select id="juz" aria-label="الانتقال إلى جزء"></select>
+    </div>
+    <div class="grp">
+      <input id="pg" type="number" inputmode="numeric" min="1" max="604" placeholder="رقم" aria-label="رقم الصفحة">
+      <button class="btn go" id="goBtn" type="button">اذهب</button>
+      <button class="btn" id="modeBtn" type="button" aria-label="تبديل عرض صفحة واحدة أو صفحتين" title="صفحة / صفحتان"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></svg></button>
+      <button class="btn" id="fsBtn" type="button" aria-label="ملء الشاشة" title="ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<button class="btn" id="exitFs" type="button" aria-label="الخروج من ملء الشاشة" title="الخروج من ملء الشاشة"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div id="fsLabel" aria-hidden="true"></div>
+
+<script>
+(() => {
+  const PAGES = 604, LEAVES = 303, LAST = 605, RATIO = 830 / 1126;
+  const SURAHS = [{"n": 1, "name": "الفاتحة", "page": 1}, {"n": 2, "name": "البقرة", "page": 2}, {"n": 3, "name": "آل عمران", "page": 50}, {"n": 4, "name": "النساء", "page": 77}, {"n": 5, "name": "المائدة", "page": 106}, {"n": 6, "name": "الأنعام", "page": 128}, {"n": 7, "name": "الأعراف", "page": 151}, {"n": 8, "name": "الأنفال", "page": 177}, {"n": 9, "name": "التوبة", "page": 187}, {"n": 10, "name": "يونس", "page": 208}, {"n": 11, "name": "هود", "page": 221}, {"n": 12, "name": "يوسف", "page": 235}, {"n": 13, "name": "الرعد", "page": 249}, {"n": 14, "name": "إبراهيم", "page": 255}, {"n": 15, "name": "الحجر", "page": 262}, {"n": 16, "name": "النحل", "page": 267}, {"n": 17, "name": "الإسراء", "page": 282}, {"n": 18, "name": "الكهف", "page": 293}, {"n": 19, "name": "مريم", "page": 305}, {"n": 20, "name": "طه", "page": 312}, {"n": 21, "name": "الأنبياء", "page": 322}, {"n": 22, "name": "الحج", "page": 332}, {"n": 23, "name": "المؤمنون", "page": 342}, {"n": 24, "name": "النور", "page": 350}, {"n": 25, "name": "الفرقان", "page": 359}, {"n": 26, "name": "الشعراء", "page": 367}, {"n": 27, "name": "النمل", "page": 377}, {"n": 28, "name": "القصص", "page": 385}, {"n": 29, "name": "العنكبوت", "page": 396}, {"n": 30, "name": "الروم", "page": 404}, {"n": 31, "name": "لقمان", "page": 411}, {"n": 32, "name": "السجدة", "page": 415}, {"n": 33, "name": "الأحزاب", "page": 417}, {"n": 34, "name": "سبأ", "page": 428}, {"n": 35, "name": "فاطر", "page": 434}, {"n": 36, "name": "يس", "page": 440}, {"n": 37, "name": "الصافات", "page": 446}, {"n": 38, "name": "ص", "page": 453}, {"n": 39, "name": "الزمر", "page": 458}, {"n": 40, "name": "غافر", "page": 467}, {"n": 41, "name": "فصلت", "page": 477}, {"n": 42, "name": "الشورى", "page": 483}, {"n": 43, "name": "الزخرف", "page": 489}, {"n": 44, "name": "الدخان", "page": 496}, {"n": 45, "name": "الجاثية", "page": 499}, {"n": 46, "name": "الأحقاف", "page": 502}, {"n": 47, "name": "محمد", "page": 507}, {"n": 48, "name": "الفتح", "page": 511}, {"n": 49, "name": "الحجرات", "page": 515}, {"n": 50, "name": "ق", "page": 518}, {"n": 51, "name": "الذاريات", "page": 520}, {"n": 52, "name": "الطور", "page": 523}, {"n": 53, "name": "النجم", "page": 526}, {"n": 54, "name": "القمر", "page": 528}, {"n": 55, "name": "الرحمن", "page": 531}, {"n": 56, "name": "الواقعة", "page": 534}, {"n": 57, "name": "الحديد", "page": 537}, {"n": 58, "name": "المجادلة", "page": 542}, {"n": 59, "name": "الحشر", "page": 545}, {"n": 60, "name": "الممتحنة", "page": 549}, {"n": 61, "name": "الصف", "page": 551}, {"n": 62, "name": "الجمعة", "page": 553}, {"n": 63, "name": "المنافقون", "page": 554}, {"n": 64, "name": "التغابن", "page": 556}, {"n": 65, "name": "الطلاق", "page": 558}, {"n": 66, "name": "التحريم", "page": 560}, {"n": 67, "name": "الملك", "page": 562}, {"n": 68, "name": "القلم", "page": 564}, {"n": 69, "name": "الحاقة", "page": 566}, {"n": 70, "name": "المعارج", "page": 568}, {"n": 71, "name": "نوح", "page": 570}, {"n": 72, "name": "الجن", "page": 572}, {"n": 73, "name": "المزمل", "page": 574}, {"n": 74, "name": "المدثر", "page": 575}, {"n": 75, "name": "القيامة", "page": 577}, {"n": 76, "name": "الإنسان", "page": 578}, {"n": 77, "name": "المرسلات", "page": 580}, {"n": 78, "name": "النبأ", "page": 582}, {"n": 79, "name": "النازعات", "page": 583}, {"n": 80, "name": "عبس", "page": 585}, {"n": 81, "name": "التكوير", "page": 586}, {"n": 82, "name": "الانفطار", "page": 587}, {"n": 83, "name": "المطففين", "page": 587}, {"n": 84, "name": "الانشقاق", "page": 589}, {"n": 85, "name": "البروج", "page": 590}, {"n": 86, "name": "الطارق", "page": 591}, {"n": 87, "name": "الأعلى", "page": 591}, {"n": 88, "name": "الغاشية", "page": 592}, {"n": 89, "name": "الفجر", "page": 593}, {"n": 90, "name": "البلد", "page": 594}, {"n": 91, "name": "الشمس", "page": 595}, {"n": 92, "name": "الليل", "page": 595}, {"n": 93, "name": "الضحى", "page": 596}, {"n": 94, "name": "الشرح", "page": 596}, {"n": 95, "name": "التين", "page": 597}, {"n": 96, "name": "العلق", "page": 597}, {"n": 97, "name": "القدر", "page": 598}, {"n": 98, "name": "البينة", "page": 598}, {"n": 99, "name": "الزلزلة", "page": 599}, {"n": 100, "name": "العاديات", "page": 599}, {"n": 101, "name": "القارعة", "page": 600}, {"n": 102, "name": "التكاثر", "page": 600}, {"n": 103, "name": "العصر", "page": 601}, {"n": 104, "name": "الهمزة", "page": 601}, {"n": 105, "name": "الفيل", "page": 601}, {"n": 106, "name": "قريش", "page": 602}, {"n": 107, "name": "الماعون", "page": 602}, {"n": 108, "name": "الكوثر", "page": 602}, {"n": 109, "name": "الكافرون", "page": 603}, {"n": 110, "name": "النصر", "page": 603}, {"n": 111, "name": "المسد", "page": 603}, {"n": 112, "name": "الإخلاص", "page": 604}, {"n": 113, "name": "الفلق", "page": 604}, {"n": 114, "name": "الناس", "page": 604}];
+  const JUZ = [1,22,42,62,82,102,122,142,162,182,202,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+  const JUZ_NAMES = ["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر","الثالث عشر","الرابع عشر","الخامس عشر","السادس عشر","السابع عشر","الثامن عشر","التاسع عشر","العشرون","الحادي والعشرون","الثاني والعشرون","الثالث والعشرون","الرابع والعشرون","الخامس والعشرون","السادس والعشرون","السابع والعشرون","الثامن والعشرون","التاسع والعشرون","الثلاثون"];
+  const $ = (q) => document.querySelector(q);
+  const ar = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ---------- artwork ---------- */
+  const star = (cx, cy, R, r, n = 8) => {
+    let p = [];
+    for (let i = 0; i < n * 2; i++) {
+      const a = (Math.PI / n) * i - Math.PI / 2, rad = i % 2 ? r : R;
+      p.push((cx + rad * Math.cos(a)).toFixed(1) + "," + (cy + rad * Math.sin(a)).toFixed(1));
+    }
+    return p.join(" ");
+  };
+  const frame = () => `
+    <rect width="830" height="1126" fill="url(#cvpat)"/>
+    <rect x="26" y="26" width="778" height="1074" fill="none" stroke="#d7b25c" stroke-width="3"/>
+    <rect x="42" y="42" width="746" height="1042" fill="none" stroke="#d7b25c" stroke-opacity=".7" stroke-width="1.2"/>
+    ${[[42,42],[788,42],[42,1084],[788,1084]].map(([x,y]) => `<polygon points="${star(x,y,17,8)}" fill="#0a3a32" stroke="#d7b25c" stroke-width="2"/>`).join("")}`;
+  const COVER = `
+    <svg class="art" viewBox="0 0 830 1126" preserveAspectRatio="none" aria-hidden="true">
+      ${frame()}
+      <path d="M118 862V522C118 392 290 304 415 214C540 304 712 392 712 522V862Z" fill="#f8f1da" stroke="#d7b25c" stroke-width="4"/>
+      <path d="M134 862V524C134 402 298 318 415 236C532 318 696 402 696 524V862Z" fill="none" stroke="#84621c" stroke-opacity=".75" stroke-width="1.6"/>
+      <polygon points="${star(415, 312, 24, 11)}" fill="#0c3f36"/>
+      <polygon points="${star(415, 312, 11, 5)}" fill="#d7b25c"/>
+      <path d="M170 750H660" stroke="#84621c" stroke-opacity=".6" stroke-width="1.4"/>
+      <polygon points="${star(415, 750, 13, 6)}" fill="#f8f1da" stroke="#84621c" stroke-width="1.6"/>
+      ${[160,288,415,542,670].map((x) => `<polygon points="${star(x,940,15,7)}" fill="none" stroke="#d7b25c" stroke-width="2"/>`).join("")}
+    </svg>
+    <div class="t basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="t title">مُصْحَفُ التَّجْوِيدِ</div>
+    <div class="t sub">المصحف الملوّن بأحكام التجويد</div>
+    <div class="t dots"><i style="background:#1b9a5f"></i><i style="background:#d6336c"></i><i style="background:#2f6fd1"></i><i style="background:#e08a1e"></i><i style="background:#7b4fc9"></i><i style="background:#7d858f"></i></div>
+    <div class="t en">Tajweed Mushaf</div>
+    <div class="t meta">${ar(604)} صفحة</div>
+    <div class="t foot">Arabic School for Kids</div>`;
+  const BACK = `
+    <svg class="art" viewBox="0 0 830 1126" preserveAspectRatio="none" aria-hidden="true">
+      ${frame()}
+      <polygon points="${star(415, 563, 250, 168)}" fill="#0a3a32" stroke="#d7b25c" stroke-width="3"/>
+      <polygon points="${star(415, 563, 224, 150)}" fill="none" stroke="#d7b25c" stroke-opacity=".6" stroke-width="1.2"/>
+    </svg>
+    <div class="t foot">Arabic School for Kids</div>`;
+
+  /* ---------- page images (4 pages per strip) ---------- */
+  const strip = (p) => "p/" + String(p).padStart(3, "0") + ".avif";
+  const preloaded = new Set();
+  const preload = (p) => {
+    if (p < 1 || p > PAGES) return;
+    const u = strip(p);
+    if (preloaded.has(u)) return;
+    preloaded.add(u);
+    const im = new Image(); im.src = u;
+  };
+  const face = (idx) => {
+    const f = document.createElement("div");
+    f.className = "face";
+    if (idx === 0) { f.classList.add("cover"); f.innerHTML = COVER; }
+    else if (idx === LAST) { f.classList.add("cover", "back"); f.innerHTML = BACK; }
+    else f.dataset.r = idx;
+    return f;
+  };
+  const paint = (f) => {
+    if (!f.dataset.r || f.dataset.on) return;
+    f.dataset.on = "1";
+    f.style.backgroundImage = "url(" + strip(+f.dataset.r) + ")";
+    f.style.backgroundSize = "100% 100%";
+  };
+
+  /* ---------- state ---------- */
+  const book = $("#book"), single = $("#single"), stage = $("#stage"), root = document.documentElement;
+  let mode = "spread", pref = "auto", s = 0, r = 0, moving = null, timer = 0;
+  const leaves = [];
+  for (let j = 0; j < LEAVES; j++) {
+    const L = document.createElement("div");
+    L.className = "leaf";
+    L.style.display = "none";
+    L.a = face(2 * j); L.a.classList.add("a");
+    L.b = face(2 * j + 1); L.b.classList.add("b");
+    L.append(L.a, L.b);
+    book.append(L);
+    leaves.push(L);
+  }
+
+  const labelText = () => {
+    if (mode === "spread") {
+      if (s === 0) return "<b>الغلاف</b>";
+      if (s === LEAVES) return "<b>الغلاف الخلفي</b>";
+      return "الصفحتان <b>" + ar(2 * s - 1) + "</b> و <b>" + ar(2 * s) + "</b> من " + ar(PAGES);
+    }
+    if (r === 0) return "<b>الغلاف</b>";
+    if (r === LAST) return "<b>الغلاف الخلفي</b>";
+    return "صفحة <b>" + ar(r) + "</b> من " + ar(PAGES);
+  };
+  const curPage = () => (mode === "spread" ? Math.max(1, Math.min(PAGES, 2 * s - 1)) : clamp(r, 1, PAGES));
+  const atStart = () => (mode === "spread" ? s === 0 : r === 0);
+  const atEnd = () => (mode === "spread" ? s === LEAVES : r === LAST);
+
+  const surahSel = $("#surah"), juzSel = $("#juz");
+  surahSel.innerHTML = '<option value="">السورة</option>' + SURAHS.map((x) => `<option value="${x.page}">${ar(x.n)}. ${x.name}</option>`).join("");
+  juzSel.innerHTML = '<option value="">الجزء</option>' + JUZ.map((p, i) => `<option value="${p}">الجزء ${JUZ_NAMES[i]}</option>`).join("");
+
+  const refreshUI = () => {
+    $("#label").innerHTML = labelText();
+    $("#fsLabel").textContent = $("#label").textContent;
+    $("#prev").disabled = atStart();
+    $("#next").disabled = atEnd();
+    const p = curPage();
+    if (atStart() || atEnd()) { surahSel.value = ""; juzSel.value = ""; }
+    else {
+      let si = -1; SURAHS.forEach((x, i) => { if (x.page <= p) si = i; });
+      surahSel.selectedIndex = si + 1;
+      let ji = 0; JUZ.forEach((x, i) => { if (x <= p) ji = i; });
+      juzSel.value = String(JUZ[ji]);
+    }
+    try { localStorage.setItem("mushaf-tajweed-page", String(atStart() ? 0 : p)); } catch (e) {}
+  };
+
+  /* ---------- spread mode ---------- */
+  const settle = () => {
+    clearTimeout(timer);
+    if (moving) {
+      const j = leaves.indexOf(moving);
+      moving.style.transition = "none";
+      moving.style.zIndex = j < s ? j + 1 : 400 - j;
+      moving = null;
+    }
+  };
+  const drawSpread = () => {
+    const lo = Math.max(0, s - 4), hi = Math.min(LEAVES - 1, s + 4);
+    leaves.forEach((L, j) => {
+      const show = j >= lo && j <= hi;
+      L.style.display = show ? "" : "none";
+      if (!show || L === moving) return;
+      L.style.transition = "none";
+      L.classList.toggle("f", j < s);
+      L.style.zIndex = j < s ? j + 1 : 400 - j;
+      paint(L.a); paint(L.b);
+    });
+    for (let p = 2 * s - 6; p <= 2 * s + 10; p++) preload(p);
+    book.dataset.pos = s === 0 ? "start" : s === LEAVES ? "end" : "mid";
+  };
+  const goSpread = (ns, animate) => {
+    ns = clamp(ns, 0, LEAVES);
+    if (ns === s) return;
+    flushAll();
+    const old = s;
+    s = ns;
+    if (animate && Math.abs(ns - old) === 1) {
+      const L = leaves[Math.min(old, ns)];
+      L.style.display = ""; paint(L.a); paint(L.b);
+      L.style.transition = "none";
+      L.style.zIndex = 1000;
+      moving = L;
+      void L.offsetWidth;
+      L.style.transition = "transform .85s cubic-bezier(.45,.05,.25,1)";
+      L.classList.toggle("f", ns > old);
+      timer = setTimeout(settle, 900);
+    }
+    drawSpread();
+    refreshUI();
+  };
+
+  /* ---------- single page mode ---------- */
+  let PW = 0, pending = null;
+  const later = (fn, ms) => { pending = { fn, t: setTimeout(() => { pending = null; fn(); }, ms) }; };
+  const flushPending = () => { if (pending) { clearTimeout(pending.t); const f = pending.fn; pending = null; f(); } };
+  const flushAll = () => { flushPending(); settle(); };
+  const sFace = (idx) => { const f = face(idx); f.classList.add("sf"); paint(f); return f; };
+  const setLeaf = (el, deg, ms, sh) => {
+    el.style.setProperty("--shT", ms + "ms");
+    el.style.transition = ms ? "transform " + ms + "ms cubic-bezier(.45,.05,.25,1)" : "none";
+    el.style.transform = "rotateY(" + deg + "deg)";
+    el.style.setProperty("--sh", sh);
+  };
+  const warm = () => { for (let p = r - 2; p <= r + 4; p++) preload(p); };
+  const showSingle = () => { single.replaceChildren(sFace(r)); warm(); };
+  const goSingle = (nr, animate) => {
+    nr = clamp(nr, 0, LAST);
+    flushAll();
+    if (nr === r && single.firstChild) return;
+    const cur = single.firstChild;
+    if (!animate || !cur || Math.abs(nr - r) !== 1) { r = nr; showSingle(); refreshUI(); return; }
+    const fwd = nr > r;
+    const other = sFace(nr);
+    r = nr;
+    if (fwd) {
+      other.style.zIndex = 0; cur.style.zIndex = 2; single.prepend(other);
+      void cur.offsetWidth;
+      setLeaf(cur, 180, 650, 0.9);
+      later(() => { cur.remove(); other.style.zIndex = ""; }, 680);
+    } else {
+      other.style.zIndex = 3; cur.style.zIndex = 0;
+      setLeaf(other, 180, 0, 0.9);
+      single.append(other);
+      void other.offsetWidth;
+      setLeaf(other, 0, 650, 0);
+      later(() => { cur.remove(); other.style.zIndex = ""; other.style.transform = ""; }, 680);
+    }
+    warm();
+    refreshUI();
+  };
+
+  /* ---------- shared navigation ---------- */
+  const next = () => (mode === "spread" ? goSpread(s + 1, true) : goSingle(r + 1, true));
+  const prev = () => (mode === "spread" ? goSpread(s - 1, true) : goSingle(r - 1, true));
+  const goPage = (p) => {
+    p = clamp(Math.round(+p) || 1, 1, PAGES);
+    if (mode === "spread") goSpread(Math.ceil(p / 2), Math.abs(Math.ceil(p / 2) - s) === 1);
+    else goSingle(p, Math.abs(p - r) === 1);
+  };
+
+  const layout = () => {
+    const W = stage.clientWidth, H = stage.clientHeight - 4;
+    if (W < 40 || H < 40) return;
+    const want = pref === "auto" ? (W / H >= 1.25 ? "spread" : "single") : pref;
+    if (want !== mode) {
+      flushAll();
+      if (want === "single") { r = s === 0 ? 0 : s === LEAVES ? LAST : 2 * s - 1; }
+      else { s = Math.ceil(r / 2); }
+      mode = want;
+    }
+    const ph = mode === "spread" ? Math.min(H, W / (2 * RATIO)) : Math.min(H, W / RATIO);
+    const pw = ph * RATIO;
+    PW = pw;
+    root.style.setProperty("--pw", pw.toFixed(1) + "px");
+    root.style.setProperty("--ph", ph.toFixed(1) + "px");
+    book.hidden = mode !== "spread";
+    single.hidden = mode !== "single";
+    if (mode === "spread") drawSpread(); else showSingle();
+    refreshUI();
+  };
+
+  /* ---------- input ---------- */
+  let ptr = null, drag = null;
+  const startDrag = (dir) => {
+    flushAll();
+    if (mode === "spread") {
+      const j = dir > 0 ? s : s - 1;
+      if (j < 0 || j >= LEAVES) return null;
+      const L = leaves[j];
+      L.style.display = ""; L.style.zIndex = 1000;
+      return { dir, L, deg: dir > 0 ? 0 : 180 };
+    }
+    const cur = single.firstChild;
+    if (!cur) return null;
+    if (dir > 0) {
+      if (r >= LAST) return null;
+      const other = sFace(r + 1);
+      other.style.zIndex = 0; cur.style.zIndex = 2; single.prepend(other);
+      return { dir, L: cur, other, cur, deg: 0 };
+    }
+    if (r <= 0) return null;
+    const other = sFace(r - 1);
+    other.style.zIndex = 3; cur.style.zIndex = 0;
+    setLeaf(other, 180, 0, 0.9);
+    single.append(other);
+    return { dir, L: other, other, cur, deg: 180 };
+  };
+  const moveDrag = (dx) => {
+    const a = Math.abs(dx);
+    let t;
+    if (mode === "spread") t = Math.acos(clamp(1 - Math.min(a, 2 * PW) / PW, -1, 1)) * 180 / Math.PI;
+    else t = clamp(a / (PW * 0.85), 0, 1) * 180;
+    const deg = drag.dir > 0 ? t : 180 - t;
+    drag.deg = deg;
+    drag.L.style.transition = "none";
+    drag.L.style.transform = "rotateY(" + deg.toFixed(1) + "deg)";
+    if (mode === "single") {
+      drag.L.style.setProperty("--shT", "0ms");
+      drag.L.style.setProperty("--sh", (Math.sin(deg * Math.PI / 180) * 0.9).toFixed(2));
+    }
+  };
+  const endDrag = (cancel, flick) => {
+    const d = drag; drag = null;
+    const fwd = d.dir > 0;
+    const done = cancel ? false : flick ? true : fwd ? d.deg > 70 : d.deg < 110;
+    const target = fwd ? (done ? 180 : 0) : (done ? 0 : 180);
+    setLeaf(d.L, target, 520, mode === "single" && target === 180 ? 0.9 : 0);
+    later(() => {
+      if (mode === "spread") {
+        if (done) s = clamp(s + d.dir, 0, LEAVES);
+        d.L.style.transition = "none"; d.L.style.transform = "";
+        drawSpread();
+      } else {
+        if (done) r = clamp(r + d.dir, 0, LAST);
+        const keep = done ? d.other : d.cur, drop = done ? d.cur : d.other;
+        drop.remove();
+        keep.style.zIndex = ""; keep.style.transform = ""; keep.style.setProperty("--sh", 0);
+        warm();
+      }
+      refreshUI();
+    }, 540);
+  };
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    ptr = { x: e.clientX, y: e.clientY, t: performance.now() };
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!ptr) return;
+    const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
+    if (!drag) {
+      if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      drag = startDrag(dx > 0 ? 1 : -1);
+      if (!drag) { ptr = null; return; }
+      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+    moveDrag(dx);
+  });
+  const release = (e, cancel) => {
+    if (!ptr) return;
+    const p = ptr; ptr = null;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    if (drag) {
+      const v = Math.abs(dx) / Math.max(1, performance.now() - p.t);
+      endDrag(cancel, Math.abs(dx) > 25 && v > 0.45);
+      return;
+    }
+    if (cancel || Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
+    const box = (mode === "spread" ? book : single).getBoundingClientRect();
+    const mid = mode === "spread" && s === 0 ? Infinity : mode === "spread" && s === LEAVES ? -Infinity : box.left + box.width / 2;
+    if (e.clientX < mid) next(); else prev();
+  };
+  stage.addEventListener("pointerup", (e) => release(e, false));
+  stage.addEventListener("pointercancel", (e) => release(e, true));
+  $("#next").addEventListener("click", next);
+  $("#prev").addEventListener("click", prev);
+  const jump = () => { const v = $("#pg").value; if (v) { goPage(v); $("#pg").blur(); } };
+  $("#goBtn").addEventListener("click", jump);
+  $("#pg").addEventListener("keydown", (e) => { if (e.key === "Enter") jump(); });
+  surahSel.addEventListener("change", () => { if (surahSel.value) goPage(surahSel.value); });
+  juzSel.addEventListener("change", () => { if (juzSel.value) goPage(juzSel.value); });
+  $("#modeBtn").addEventListener("click", () => {
+    pref = mode === "spread" ? "single" : "spread";
+    layout();
+  });
+  const setFull = (on) => {
+    document.body.classList.toggle("full", on);
+    try {
+      if (on && document.fullscreenEnabled && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      if (!on && document.fullscreenElement) document.exitFullscreen();
+    } catch (e) {}
+  };
+  $("#fsBtn").addEventListener("click", () => setFull(!document.body.classList.contains("full")));
+  $("#exitFs").addEventListener("click", () => setFull(false));
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) document.body.classList.remove("full"); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("full")) { setFull(false); return; }
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key === "ArrowLeft" || e.key === "PageDown") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowRight" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { mode === "spread" ? goSpread(0, false) : goSingle(0, false); }
+    else if (e.key === "End") { mode === "spread" ? goSpread(LEAVES, false) : goSingle(LAST, false); }
+  });
+
+  /* ---------- start ---------- */
+  let saved = 0;
+  try { saved = parseInt(localStorage.getItem("mushaf-tajweed-page") || "0", 10) || 0; } catch (e) {}
+  if (saved >= 1 && saved <= PAGES) { r = saved; s = Math.ceil(saved / 2); }
+  new ResizeObserver(layout).observe(stage);
+  layout();
+  window.__mushaf = { goPage, next, prev, state: () => ({ mode, s, r }) };
+})();
+</script>
+</body>
+</html>
