@@ -86,4 +86,34 @@ while queue:
             pre = (folder + "/" if folder else "") + raw
             probe_series(pre, m.group(2))
 
+
+# Extra patterns found in these books
+html = open(os.path.join(OUT, "index.html"), encoding="utf-8", errors="ignore").read()
+
+# zero-padded numbered files, e.g. "p/" + String(p).padStart(3, "0") + ".avif"
+for m in re.finditer(r"""["']([\w\-/]*)["']\s*\+\s*String\([^)]*\)\.padStart\((\d+),\s*["']0["']\)\s*\+\s*["'](\.\w+)["']""", html):
+    prefix, width, suffix = m.group(1), int(m.group(2)), m.group(3)
+    misses, n = 0, 0
+    while misses < 3 and n < 5000:
+        p = f"{prefix}{str(n).zfill(width)}{suffix}"
+        data = get(p)
+        if data is None:
+            misses += 1 if n > 0 else 0
+        else:
+            misses = 0
+            seen.add(p)
+            save(p, data)
+        n += 1
+
+# audio listed in a set, e.g. AUDIO_BASE="audio/" ... HAVE=new Set(["a","b"])
+ab = re.search(r"""AUDIO_BASE\s*=\s*["']([^"']*)["']""", html)
+hv = re.search(r"""HAVE\s*=\s*new Set\(\[([^\]]*)\]\)""", html)
+if ab and hv:
+    for name in re.findall(r"""["']([^"']+)["']""", hv.group(1)):
+        p = f"{ab.group(1)}{name}.mp3"
+        data = get(p)
+        if data is not None:
+            seen.add(p)
+            save(p, data)
+
 print(f"{HOST}: {len(seen)} files copied to {OUT}")
