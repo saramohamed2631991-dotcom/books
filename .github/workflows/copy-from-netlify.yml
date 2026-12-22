@@ -1,0 +1,33 @@
+name: Copy books from Netlify
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/copy-from-netlify.yml"
+      - "tools/mirror.py"
+
+permissions:
+  contents: write
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Copy books
+        run: |
+          python tools/mirror.py peaceful-brioche-6d2dfb.netlify.app letters
+          python tools/mirror.py mellow-florentine-c9a7d3.netlify.app mushaf
+          python tools/mirror.py fatima-reading-quest.netlify.app readingquest
+          du -sh letters mushaf readingquest
+      - name: Save to the repository
+        run: |
+          git config user.name "books-bot"
+          git config user.email "books-bot@users.noreply.github.com"
+          git add letters mushaf readingquest
+          git commit -m "Copy letters, mushaf and reading quest from Netlify" || echo "nothing new"
+          git push
