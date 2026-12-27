@@ -1,0 +1,4 @@
+global.S={num:'ar'};const fs=require('fs');eval(fs.readFileSync('content.js','utf8').replace("'use strict';",'').replace(/^const /gm,'var '));
+let bad=0;for(const k in Q)for(let t=1;t<4;t++){for(let i=0;i<4000;i++){const q=Q[k](t);for(const s of q.steps||[])if(!Number.isInteger(s.ans)||s.ans<0||/undefined|NaN/.test(s.ask+s.hint)){bad++;console.log(k,t,JSON.stringify(q));break}if(/undefined|NaN/.test(q.text+q.en))bad++;if(q.tray&&Object.values(q.tray).some(v=>v<1||v>20)){bad++}if(bad>5)process.exit()}
+const q=Q[k](t),q2=Q[k](t);for(const z of[q,q2])console.log(k,t,z.text,'|',(z.steps||[]).map(s=>s.ask+'='+s.ans).join(' ; ')||JSON.stringify(z.tray||z.word))}
+console.log('bad',bad,WORDS(245318),WORDS(2150));for(const k of['math','w'])for(let i=0;i<3000;i++){const j=jumpQ(k,i%10);if(new Set(j.o).size!=3||!j.o.includes(j.a))console.log('J',j)}
