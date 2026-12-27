@@ -498,6 +498,7 @@ function submit(){if(!O||O.done)return;if(!O.val.trim())return say(O.it.id);cons
  if(r==='near')O.hint=!/[.?!]$/.test(O.val.trim())?'The letters are right! Add the end mark ( . or ? ).':'The letters are right! Check the capital letters and the end mark.';
  else{const df=diff(O.it,O.val),g=df.some(x=>x[1]==='gap');O.df=O.tries===1?df.filter(x=>x[1]!=='gap'):df;O.dv=O.val;
   O.hint=O.tries===1?(ar?(df.some(x=>x[1]==='bad')?'صححي الجزء الأحمر':'ينقصك شيء. اسمعي مرة أخرى'):(df.some(x=>x[1]==='bad')?'Fix the red part.':'Something is missing. Listen again.')):RULE[O.l][O.it.i]+(g?(ar?' (الخط الأصفر: ينقص حرف هنا)':' (Yellow line: a letter is missing here.)'):'')}
+ if(O.it.t==='w'&&O.it.m&&O.c.ty!=='tran')O.hint+=ar?` · المعنى: <bdi>${O.it.m}</bdi>`:` · Meaning: <bdi>${O.it.m}</bdi>`;
  draw();card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');if(O.tries===1&&O.c.ty!=='tran')setTimeout(()=>O&&!O.done&&say(O.it.id,1),350)}
 function stat(k,first){const z=S.stat[k]=S.stat[k]||{n:0,f:0};z.n++;if(first)z.f++}
 function reveal(){const id=O.it.id;stat(O.l[0]+O.it.i,0);S.miss[id]=(S.miss[id]||0)+1;if(O.c.par)S.par[O.l]++;O.done='so';O.pay=0;O.msg=O.l==='ar'?'هكذا تكتب، وستعود إليك مرة أخرى':'This is how we write it. You will see it again.';if(!cur.st.chest)board(cur.st,O.it.a,'#ffd34d');else{O.msg='الصندوق ما زال مغلقا. حاولي مرة أخرى';}save();draw();if(cur.st.chest){const b=$('#nx');b.innerHTML='جملة أخرى <small>Another one</small>';b.onclick=()=>{sfx.tap();newQ()}}setTimeout(()=>O&&O.done&&say(id),400)}
