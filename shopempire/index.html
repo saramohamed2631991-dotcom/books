@@ -363,7 +363,7 @@ function movePlayer(dt){let ix=joy.x+((key.ArrowRight||key.KeyD)?1:0)-((key.Arro
  pl.x=nx;pl.z=nz;if(l>.1){const t=Math.atan2(dx,dz);let d=((t-pl.ry+Math.PI*3)%(Math.PI*2))-Math.PI;pl.ry+=d*Math.min(1,dt*12);if(!course&&!drag)cy-=ix*dt*.9}
  if(jumpQd>0)jumpQd-=dt;pl.co=pl.air?Math.max(0,(pl.co||0)-dt):.1;if(jumpQd>0&&pl.co>0&&pl.vy<=0){pl.vy=course?12.6:11.5;pl.air=1;pl.co=0;jumpQd=0;sfx.jump()}
  pl.vy-=(course?24:27)*dt;const py=pl.y;pl.y+=pl.vy*dt;const[g,o]=groundAt(pl.x,pl.z,Math.max(py,pl.y));
- if(pl.y<=g&&pl.vy<=0){pl.y=g;if(o&&o.tr){pl.vy=21;pl.air=1;sfx.boing();puff(new T.Vector3(pl.x,1,pl.z),'#ffd34d')}else{if(pl.air&&course)landed(o);pl.vy=0;pl.air=0}}else pl.air=pl.y>g+.05?1:0;
+ if(pl.y<=g&&pl.vy<=0){pl.y=g;if(o&&o.tr){pl.vy=21;pl.air=1;sfx.boing();puff(new T.Vector3(pl.x,1,pl.z),'#ffd34d')}else{pl.vy=0;pl.air=0;if(course)landed(o)}}else pl.air=pl.y>g+.05?1:0;
  if(course&&pl.y<course.y-9)respawn();
  P.g.position.set(pl.x,pl.y,pl.z);P.g.rotation.y=pl.ry;P.upd(dt,pl.sp,pl.air)}
 const cpos=new T.Vector3(0,8,24),clook=new T.Vector3(0,2,10);let tm=0,fpsN=0,fpsT=0,near=null,off={x:0,y:0};
