@@ -1,0 +1,192 @@
+#0
+=The Lost Shoe|الحذاء الضائع
+Omar could find only one shoe. He looked under his bed. He looked behind the door. Then he heard a funny sound outside. A small goat had the shoe in its mouth! Omar ran after it and laughed.
+?Where did Omar look first?|under his bed|in the kitchen|on the roof
+?Who had the shoe?|a small goat|his brother|a big bird
+*goat=ماعز|laughed=ضحك|behind=خلف
+=A Cake for Grandma|كعكة لجدتي
+Sara and her mother made a cake. Sara forgot to add the sugar. The cake looked very nice. Grandma took one bite and smiled. "It is the best bread I ever had," she said. Everyone laughed and ate it with honey.
+?What did Sara forget?|the sugar|the eggs|the milk
+?What did they eat with it?|honey|cheese|soup
+*forgot=نسيت|bite=قضمة|honey=عسل
+=The Slow Race|السباق البطيء
+Our teacher made a very strange race. The last bike to cross the line would win. We all rode as slowly as we could. Many children fell off their bikes. Huda did not fall. She came last, so she won the race!
+?Who wins this race?|the last bike|the first bike|the red bike
+?What did many children do?|fell off their bikes|went home early|rode very fast
+*strange=غريب|cross=يعبر|slowly=ببطء
+#1
+=The Orange Thief|سارق البرتقال
+Every morning, one orange was missing from our tree. My brother wanted to catch the thief. We sat by the window and waited. At six o'clock, we saw a clever black bird. It pushed the orange until it fell to the ground. Then its three babies came to eat.
+?What was missing every morning?|one orange|one apple|a basket
+?Who was the thief?|a clever black bird|a hungry boy|a grey rabbit
+*missing=ناقص، مفقود|thief=لص|pushed=دفع
+=How Bees Talk|كيف يتحدث النحل
+Bees cannot speak, but they can dance. When a bee finds flowers, it flies back home. It dances to show the other bees the way. The dance tells them where to go and how far. Then all the bees fly to the flowers. Allah gave this small insect an amazing gift.
+?What does a bee do to show the way?|it dances|it sings|it sleeps
+?What does the dance tell the bees?|where to go and how far|when to sleep|who is the queen
+*insect=حشرة|amazing=مدهش|gift=هدية
+=The Scarecrow's Hat|قبعة الفزاعة
+Uncle Sami put an old hat in his field to scare the birds. One week later, the hat was moving. He walked to it slowly and looked inside. There was a nest with four tiny eggs in it! The birds were not afraid at all. Uncle Sami laughed and went to buy a new hat.
+?What was inside the hat?|a nest with four eggs|a sleeping cat|some old money
+?What did Uncle Sami do next?|bought a new hat|moved the nest|cut the grass
+*scare=يخيف|nest=عش|tiny=صغير جدا
+#2
+=The Wrong Bus|الحافلة الخطأ
+Maryam was reading a good book at the bus stop. A bus came and she got on without looking. After ten minutes, nothing outside looked right. Maryam did not cry. She went to the driver and told him her address. He called another bus and waited with her. Now she always checks the number before she gets on.
+?Why did Maryam get on the wrong bus?|she did not look|she was late|it was dark
+?What does she always check now?|the number|her shoes|the weather
+*without=بدون|address=عنوان|checks=تتحقق
+=Wind Power|قوة الريح
+The wind is strong, and it can work for us. Long ago, windmills turned heavy stones to make flour. Today, tall white windmills make electricity. The wind pushes the long blades around and around. Inside, a machine turns this movement into power. The power travels through wires to our homes. The wind is clean, and it never runs out.
+?What did old windmills make?|flour|paper|glass
+?How does the power travel?|through wires|in trucks|on boats
+*flour=دقيق|blades=شفرات|wires=أسلاك
+=The Baker's Mistake|خطأ الخباز
+One night, a baker was very tired. He made two hundred loaves in the shape of a moon. "Oh no! Nobody will buy these," he said. In the morning, the children saw them in the window. They loved the shape and called their friends. By noon, the shop was empty. Now people travel from far away to buy moon bread.
+?What shape were the loaves?|a moon|a star|a fish
+?When was the shop empty?|by noon|at night|after a week
+*loaves=أرغفة|shape=شكل|empty=فارغ
+#3
+=The Boat in the Garden|القارب في الحديقة
+Yusuf wanted to be a sailor, but he lived far from the sea. So he built a small boat from old wood in the garden. His neighbours thought it was silly. That winter, it rained for five days and the street became a river. Yusuf's boat was the only one in town! He carried bread and milk to every house. Nobody laughed at the boat again.
+?What did Yusuf want to be?|a sailor|a farmer|a doctor
+?What did he carry to the houses?|bread and milk|books and pens|wood and nails
+*sailor=بحار|neighbours=الجيران|silly=سخيف
+=Sleeping Dolphins|الدلافين النائمة
+How does a dolphin sleep in the water? It must come up to breathe, or it will die. So only half of its brain goes to sleep. The other half stays awake and watches. It keeps one eye open to look for danger. After about two hours, the two halves change places. This is one of the wonders of the sea.
+?How much of its brain sleeps?|only half|all of it|none of it
+?Why does it keep one eye open?|to look for danger|to find its toys|to see the moon
+*breathe=يتنفس|brain=دماغ|danger=خطر
+=The Honest Fisherman|الصياد الأمين
+A fisherman found a gold ring inside a big fish. He could sell it and buy a new boat. His own boat was old and had a hole in it. But he asked everyone in the village about the ring. At last, an old woman began to cry with joy. The ring belonged to her mother. The next morning, the whole village came to fix his boat.
+?Where was the ring?|inside a big fish|under a rock|in the sand
+?What did the village do?|fixed his boat|bought the ring|ate the fish
+*honest=أمين|joy=فرح|belonged to=كان ملكا لـ
+#4
+=The Tallest Trees|أطول الأشجار
+Some trees in America are taller than a building with thirty floors. They are called redwoods. A few of them are very, very old. Their bark is so thick that fire cannot easily hurt them. They drink water from the ground, and from the fog too. Many animals live high up in the branches and never come down. Yet each giant tree began as a seed smaller than a bean.
+?What are the tall trees called?|redwoods|palm trees|sunflowers
+?What did each tree begin as?|a tiny seed|a big rock|a green leaf
+*bark=لحاء الشجرة|thick=سميك|fog=ضباب
+=The Map Was Upside Down|الخريطة المقلوبة
+Adam said he was the best map reader in the class. He led his friends through the forest for an hour. They passed a broken tree, and then they passed it again. "This tree is following us!" said Ali. Hana looked at the map and started to laugh. Adam was holding it upside down! He turned it around, and they found the camp in five minutes.
+?What did they pass two times?|a broken tree|a stone bridge|a red tent
+?What was wrong?|the map was upside down|the map was old|the camp was closed
+*led=قاد|following=يتبع|upside down=مقلوب
+=The Night Watch|حراسة الليل
+Salma could not sleep in the tent. Something was scratching the food box outside. She woke up her cousin, and they looked through a small hole. Two bright eyes looked back at them! It was only a baby fox, and it was hungry. The girls stayed quiet and did not go near it. After a while, its mother called from the hill, and it ran to her. In the morning, they put the food box in the car.
+?What was outside the tent?|a baby fox|a big bear|a lost child
+?Where did they put the food box?|in the car|in a tree|under the tent
+*scratching=يخدش|quiet=هادئ|hill=تل
+#5
+=A Drink in the Desert|شربة ماء في الصحراء
+There is a small beetle that lives in a very dry desert. It almost never rains there, but fog comes from the sea. Early in the morning, the beetle climbs a hill of sand. It stands on its head and lifts its back into the wind. Tiny drops of water collect on its body. The drops slide down slowly into its mouth. Scientists copied this idea to collect water from fog. We can learn a lot from a small creature that Allah made.
+?How does the beetle stand?|on its head|on one leg|on its side
+?What did scientists copy?|the beetle's idea|the beetle's colour|the beetle's food
+*beetle=خنفساء|collect=يتجمع، يجمع|creature=مخلوق
+=The Camel Who Said No|الجمل الذي رفض
+Khalid was in a hurry to cross the valley before night. Suddenly, his camel stopped and would not move. Khalid pulled the rope, but the camel sat down. He was angry and sat beside it. Ten minutes later, he heard a loud noise. A great flood of water rushed through the valley in front of them! Khalid hugged the camel's neck and thanked Allah. Since that day, he has listened when his camel says no.
+?What did the camel do?|stopped and sat down|ran very fast|drank the water
+?What rushed through the valley?|a great flood|a sand storm|a herd of goats
+*valley=واد|flood=سيل، فيضان|rushed=اندفع
+=Stars for a Map|النجوم خريطة
+Long ago, travellers crossed the desert at night because the days were too hot. They had no phones and no road signs. How did they find their way? They looked up at the stars. One star always stays above the north. If you find it, you can find every other direction. Muslim scientists made beautiful tools to measure the stars. Many stars still have Arabic names today.
+?Why did they travel at night?|the days were too hot|they liked the moon|the camels were asleep
+?Which star did they look for?|the one above the north|the smallest one|the red one
+*direction=اتجاه|measure=يقيس|tools=أدوات
+#6
+=The Ice Hotel|فندق الجليد
+In the north of Sweden, there is a hotel made of ice. The walls are ice, and the beds are ice too. Guests sleep in thick, warm bags on top of soft skins. It is colder than your freezer inside, but nobody freezes. Every spring, the hotel melts and runs back into the river. Every winter, artists build it again with new rooms. No two years are ever the same. Would you like to spend one night there?
+?What happens to the hotel in spring?|it melts|it opens|it grows
+?Who builds it again?|artists|farmers|sailors
+*guests=ضيوف|melts=يذوب|artists=فنانون
+=The Missing Mitten|القفاز المفقود
+Lina lost one green mitten in the snow. She looked for it for two days and then gave up. A week later, she saw a tiny bird near the old wall. It was sitting in something soft and green. The bird had made a bed from her mitten! Lina wanted it back because her hand was cold. Then she looked at the bird again and changed her mind. She knitted a new one that night, and it was purple.
+?What did the bird make?|a bed from the mitten|a hole in the wall|a loud noise
+?What colour was the new mitten?|purple|green|white
+*mitten=قفاز|gave up=استسلمت|knitted=حاكت
+=Hidden in White|مختبئ في البياض
+The Arctic fox changes its coat two times every year. In winter, its fur is white like the snow. In summer, it becomes brown like the rocks. This helps it hide from bigger animals. Its small ears keep the heat inside its body. It wraps its thick tail around itself like a blanket. The fox can hear a mouse moving under the snow. It jumps high into the air and dives down, nose first!
+?What colour is its fur in summer?|brown|white|orange
+?What does it use like a blanket?|its thick tail|dry leaves|the soft snow
+*fur=فرو|hide=يختبئ|wraps=يلف
+#7
+=The Island That Was Born|جزيرة ولدت
+Many years ago, some fishermen near Iceland saw black smoke on the sea. They thought a ship was on fire. They came closer and saw that the sea itself was boiling! A volcano was growing under the water. After a few days, a new island appeared above the waves. The island was hot, black and empty. Later, the wind and the birds brought seeds to it. Today, plants grow there and many birds build their nests.
+?What did the fishermen see first?|black smoke|a green island|a big whale
+?What brought the seeds?|the wind and the birds|the fishermen|a small ship
+*boiling=يغلي|appeared=ظهر|waves=أمواج
+=The Dinosaur Joke|نكتة الديناصور
+Hamza painted a chicken bone and buried it in the garden. He told his sister, "I think there is a dinosaur here!" Noor dug for an hour and found the bone. She was so excited that she called the museum. A scientist came, and Hamza wanted to hide. "This is a chicken," said the scientist with a smile. Then he saw another stone in the hole and stopped smiling. It was a real fossil of an ancient sea shell! Hamza's joke had found a true treasure.
+?What did Hamza bury?|a chicken bone|a gold coin|a toy car
+?What was the real treasure?|a fossil of a sea shell|a dinosaur egg|an old painting
+*buried=دفن|fossil=أحفورة|ancient=قديم جدا
+=Rules of the Mountain|قواعد الجبل
+The guide gave every climber three rules. Stay together, drink water, and listen to the mountain. Bilal thought the last rule was funny. At noon, the birds suddenly stopped singing. The guide lifted her hand and told everyone to stop. A moment later, rocks fell across the path in front of them. "The birds felt it before we did," she said. Bilal did not laugh anymore. He wrote the third rule on the first page of his notebook.
+?Which rule was funny to Bilal?|listen to the mountain|drink water|stay together
+?What fell across the path?|rocks|trees|snow
+*guide=مرشدة|climber=متسلق|path=ممر
+#8
+=The Accidental Invention|اختراع بالصدفة
+A scientist was trying to make a very strong glue. Instead, he made a glue that was very weak. It could stick to paper, but it came off easily. For years, nobody knew what to do with it. Then his friend had a problem with his book. The small papers he used to mark the pages kept falling out. He put the weak glue on them, and it worked perfectly. That is how sticky notes were invented. Sometimes a mistake is only an answer that is waiting for its question.
+?What was wrong with the glue?|it was very weak|it was too strong|it was very hot
+?What was invented?|sticky notes|a new pencil|a paper plane
+*glue=غراء|weak=ضعيف|instead=بدلا من ذلك
+=The Robot Who Cleaned Too Much|الروبوت الذي نظف كثيرا
+Reem built a robot to clean her room. She told it, "Put away everything on the floor." The robot put away the toys, the books and the socks. Then it put away the carpet and the chair. When Reem came home, her room was completely empty. Even her bed was standing in the garden! She was not angry with the robot, because it had followed her words exactly. She sat down and wrote better instructions. This time, she read them three times before she pressed the button.
+?What was standing in the garden?|her bed|the robot|the table
+?What did Reem write?|better instructions|a long letter|a sad story
+*completely=تماما|instructions=تعليمات|pressed=ضغطت
+=The Train Under the Sea|القطار تحت البحر
+There is a tunnel under the sea between England and France. Workers started digging from both sides at the same time. They used huge machines with sharp metal teeth. Some of the machines were longer than two football fields. How could the two teams meet in the middle? They used lasers and satellites to stay on the right path. When they finally met, they shook hands through a small hole. Today, the train crosses under the sea in about half an hour.
+?Where is the tunnel?|between England and France|between Egypt and Sudan|under a mountain
+?What did the teams do when they met?|shook hands|had a race|closed the hole
+*tunnel=نفق|sharp=حاد|satellites=أقمار صناعية
+#9
+=The Stone That Spoke|الحجر الذي تكلم
+For hundreds of years, nobody could read the writing of ancient Egypt. The walls were full of birds, eyes and snakes, but their meaning was lost. Then soldiers found a broken black stone near the city of Rosetta. The same message was written on it in three different scripts. One of them was Greek, and scholars could read Greek. They compared the scripts word by word for many years. At last, a young Frenchman solved the puzzle. Suddenly, the silent walls began to tell their stories.
+?How many scripts were on the stone?|three|two|ten
+?Which script could the scholars read?|Greek|Chinese|Spanish
+*scripts=خطوط، كتابات|compared=قارنوا|solved=حل
+=The Forgotten City|المدينة المنسية
+In the desert of Jordan, there is a city cut into pink rock. Its name is Petra. You must walk through a long, narrow path between high cliffs. Then, suddenly, a huge building appears in front of you. The people of Petra were clever with water. They cut channels in the rock and saved every drop of rain. Traders came with camels that carried spices and silk. Later, the traders found other roads, and the city became quiet. Now visitors from all over the world walk through it again.
+?What colour is the rock?|pink|blue|black
+?What did the camels carry?|spices and silk|water and wood|gold and glass
+*narrow=ضيق|cliffs=منحدرات صخرية|channels=قنوات
+=The Honest Merchant|التاجر الصادق
+A merchant sold cloth in a busy market. One day, his helper sold a piece with a small tear in it. The helper did not tell the buyer about the tear. When the merchant heard this, he closed his shop at once. He walked from inn to inn, asking about the traveller. After three hours, he found him at the city gate. He told him the truth and gave him half of the money back. The traveller was surprised. "I came here to buy cloth," he said, "but I will go home with a story about you."
+?What was wrong with the cloth?|it had a small tear|it was too short|it was wet
+?How much money did he give back?|half of it|all of it|none of it
+*merchant=تاجر|cloth=قماش|truth=حقيقة
+#10
+=Footprints on the Moon|آثار أقدام على القمر
+Many years ago, two people walked on the moon for the first time. Their footprints are probably still there today. On Earth, wind and rain quickly wash footprints away. The moon has no wind and no rain. It has no sound either, because there is no air to carry it. If you shouted there, nobody would hear you. You could also jump much higher than you can at home. That is because the moon pulls you down with less power. From the moon, the Earth looks like a small blue ball in the dark.
+?Why are the footprints still there?|there is no wind or rain|the ground is hot|people protect them
+?What does the Earth look like?|a small blue ball|a red star|a white cloud
+*footprints=آثار أقدام|probably=على الأرجح|pulls=يجذب
+=The Quiet Astronaut|رائدة الفضاء الهادئة
+Dana was the quietest member of the space team. When the others talked, she listened. One evening, a red light began to flash on the wall. Everyone spoke at the same time, and nobody could think. Dana closed her eyes and listened to the machines. One fan had a different sound from the others. She opened the panel and found a small sock inside it! The fan started again, and the red light went off. The captain laughed and said, "From now on, we will all be a little quieter."
+?What did Dana find in the panel?|a small sock|a broken wire|a red pen
+?How did she find the problem?|she listened to the machines|she read a book|she asked the captain
+*flash=يومض|panel=لوحة|captain=قائد
+=Why the Sky Is Blue|لماذا السماء زرقاء
+Sunlight looks white, but it is really made of many colours. You can see them when there is a rainbow. When sunlight enters our air, it hits tiny parts that we cannot see. Blue light is scattered in every direction more than red light. So when you look up, blue light comes to your eyes from everywhere. In the evening, the sun is low and its light travels through more air. Most of the blue is lost on the way, and we see orange and red. On the moon there is no air, so the sky is black even in the daytime.
+?What is sunlight made of?|many colours|only blue|only white
+?What colour is the sky on the moon?|black|orange|green
+*scattered=يتشتت|enters=يدخل|direction=اتجاه
+#11
+=The Girl Who Read to the Sea|الفتاة التي قرأت للبحر
+Jana was too shy to read aloud in class. Her voice always became smaller and smaller until it disappeared. So every afternoon, she took her book to the beach and read to the sea. The waves were loud, and she had to read louder. The sea never laughed when she made a mistake. Week after week, her voice grew stronger. One day, an old fisherman stopped pulling his nets. "Please don't stop," he said, "I want to know what happens next." The following morning, Jana put up her hand before anyone else.
+?Where did Jana practise?|at the beach|in her room|in the library
+?Why did she have to read louder?|the waves were loud|the fisherman was far|her book was long
+*shy=خجول|disappeared=اختفى|nets=شباك
+=A University from Long Ago|جامعة من زمن بعيد
+One of the oldest universities in the world is in the city of Fez, in Morocco. It began more than a thousand years ago. People say that a Muslim woman called Fatima built it. When her father died, he left her a lot of money. She could have bought a palace, but she chose to build a mosque and a place for learning. Students came from many countries to study there. They learned language, mathematics, medicine and the stars. Its library still keeps very old and precious books. A good gift can continue for hundreds of years.
+?In which country is Fez?|Morocco|Turkey|India
+?What did Fatima choose to build?|a mosque and a place for learning|a palace with a garden|a big market
+*universities=جامعات|precious=ثمين|continue=يستمر
+=The Last Page|الصفحة الأخيرة
+Hiba borrowed an exciting mystery book from the library. She read it at breakfast, on the bus and under her blanket. But when she reached the end, the last page was missing! She could not sleep because she did not know who had taken the painting. The next day, she asked the librarian for help. The librarian smiled and gave her a pencil and an empty page. "Many readers have written their own ending," she said. Hiba opened the envelope at the back of the book. There were many different endings inside, and Hiba added hers with a proud smile.
+?What was missing from the book?|the last page|the cover|the first word
+?What did the librarian give her?|a pencil and an empty page|a new book|a cup of tea
+*borrowed=استعارت|mystery=لغز|envelope=ظرف
