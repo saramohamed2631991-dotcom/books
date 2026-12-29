@@ -28,4 +28,4 @@ function chest(x,y,s,t){ // treasure chest full of books, standing on (x,y)
  g.restore()}
 function flower(x,y,c,k){line(x,y,x,y-20*k,'#1E7A4C',4*k);for(let i=0;i<5;i++){const a=i*1.257;circ(x+Math.cos(a)*7*k,y-24*k+Math.sin(a)*7*k,5.5*k);paint(c,null)}circ(x,y-24*k,4.5*k);paint('#FFD84D',null)}
 function cloud(x,y,k,c){g.fillStyle=c;g.beginPath();for(const[a,b,r]of[[-50,8,28],[0,-6,42],[50,8,30]]){g.moveTo(x+(a+r)*k,y+b*k);g.arc(x+a*k,y+b*k,r*k,0,7)}g.roundRect(x-76*k,y+8*k,152*k,28*k,14*k);g.fill()}
-function bubble(x,y,r,ch,c){circ(x,y,r);g.fillStyle=c;g.fill();circ(x-r*.35,y-r*.4,r*.2);paint('rgba(255,255,255,.7)',null);g.fillStyle='#fff';g.font=`700 ${r*1.05}px Naskh`;g.textAlign='center';g.textBaseline='middle';g.fillText(ch,x,y+r*.02)}
+function bubble(x,y,r,ch,c){circ(x,y,r);g.fillStyle=c;g.fill();g.beginPath();g.arc(x,y,r*.84,3.5,4.4);paint(null,'rgba(255,255,255,.55)',r*.1);g.fillStyle='#fff';g.font=`700 ${r*1.05}px Naskh`;g.textAlign='center';g.textBaseline='middle';g.fillText(ch,x,y+r*.02)}
