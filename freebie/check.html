@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>check</title><pre id=o>start
+</pre><script>
+const L=(s)=>o.textContent+=s+"\n";(async()=>{for(const [n,u] of [["alpha","b8a5da_35e688c710514031b9cdb4425fa50943"],["puzzle","b8a5da_ea817386a81a49638a9bb20153e28d77"],["stories","b8a5da_38b361884e644f138edfd598d57346fc"]])for(const b of ["https://docs.wixstatic.com/ugd/","https://www.arabicschoolforkids.com/_files/ugd/"]){try{const r=await fetch(b+u+".pdf");const x=await r.blob();L(n+" "+b.slice(8,20)+" "+r.status+" "+(x.size/1e6).toFixed(2)+"MB")}catch(e){L(n+" "+b.slice(8,20)+" FAIL "+e)}}L("done")})()
+</script>
