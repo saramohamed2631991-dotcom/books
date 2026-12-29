@@ -1,0 +1,14 @@
+/* ---------- collect the samples ---------- */
+function startHunt(ci){const qs=CH[ci].ls.flatMap(l=>l.p.flatMap(p=>p.q.filter(q=>q.k==='s'))),R3=shuf(qs.flatMap(q=>q.o.map((b,i)=>({t:b[0],q:q.q,ok:b[1],no:q.o.filter((x,j)=>j!==i).flatMap(x=>x[1])})))).filter(r=>r.ok.length>1).slice(0,3);
+ course={hunt:1,ci,rs:R3,n:-1,x:-CX,y:0,miss:0,need:R3.reduce((a,r)=>a+r.ok.length,0),pf:[{x:-CX,z:-7,w:30,d:28,top:0}],all:[],it:[],cp:[-CX,0,1]};document.body.classList.add('jumping','hunting');pl.bx=pl.x;pl.bz=pl.z+5;
+ const g=grp(scene),b=new B(),c=SH[ci];b.add(28,1,26,-CX,-.52,-7,c.c,.3);b.add(26.6,.06,24.6,-CX,.0,-7,c.c2);for(let i=0;i<13;i++)for(let j=0;j<12;j++)if((i+j)%2)b.add(2.04,.02,2.04,-CX-12.3+i*2.05,.04,-18.3+j*2.05,'#ffffff');for(let i=0;i<14;i++)for(const q of[-1,1]){b.add(.4,1.1,.4,-CX+q*13.6,.5,-19+i*1.9,i%2?'#ffd34d':'#fff',.1)}for(let i=0;i<15;i++)b.add(.4,1.1,.4,-CX-13.3+i*1.9,.5,-19.6,i%2?'#ffd34d':'#fff',.1);
+ for(let i=0;i<10;i++)b.add(5,4+i%3,5,-CX-24+i*5.4,-1,-34-(i%2)*5,['#a7e58c','#b9ec9f','#97d97c'][i%3],1);g.add(b.mesh());course.all.push(g);
+ pl.x=-CX;pl.z=1;pl.y=.1;pl.vy=0;pl.ry=Math.PI;cy=0;cp=.62;cpos.set(-CX,12,14);clook.set(-CX,1,-4);say('hunt');huntRound()}
+function huntRound(){const c=course;c.it.forEach(k=>scene.remove(k.g));c.it=[];if(++c.n>=c.rs.length)return endCourse(1);const r=c.rs[c.n];c.left=r.ok.length;c.wait=TEST?0:.8;
+ const L=shuf(r.ok.map(t=>[t,1]).concat(shuf(r.no).slice(0,Math.max(3,7-r.ok.length)).map(t=>[t,0]))),n=L.length;
+ L.forEach(([t,ok],i)=>{const g=new T.Group(),b=new B(),col=CL[i%8];oct(b,1.5,.24,.14,col,.06);oct(b,1.1,.2,.32,'#ffffff',.05);g.add(b.mesh());const s=sprite(textTex(t,{w:448,h:150,bg:dark(col,.72),bd:'#fff',r:44,fs:84}),4,1.34);s.position.y=2.3;g.add(s);const cc=Math.min(4,Math.ceil(n/2)),row=i<cc?0:1,k=row?i-cc:i,m=row?n-cc:cc;const x=c.x+(k-(m-1)/2)*5.6+(row?1.2:0),z=row?-14.5:-7.5;g.position.set(x,0,z);scene.add(g);c.all.push(g);c.it.push({g,s,ok,t,x,z,ph:i*1.7})});hq()}
+function hq(){const c=course,r=c.rs[c.n];$('#jq').innerHTML=`<b><small>اجمعي</small> ${r.t}</b><span>بقي ${N(c.left)}</span>`}
+function courseStep(dt){const c=course;if(!c.hunt||c.end)return;if(c.wait>0)c.wait-=dt;
+ for(const k of c.it){if(k.off)continue;k.ph+=dt;const x=k.x+Math.sin(k.ph*.8)*.8,z=k.z+Math.cos(k.ph*.6)*1;k.g.position.set(x,0,z);k.s.position.y=2.3+Math.sin(k.ph*2)*.12;const d=Math.hypot(x-pl.x,z-pl.z);
+  if(k.hot&&d>2.2)k.hot=0;
+  if(d<1.35&&pl.y<1.2&&!k.hot&&c.wait<=0){if(k.ok){k.off=1;k.g.visible=false;c.left--;sfx.coin();burst(new T.Vector3(x,1.4,z),CONF,18,8);addCoins(1);if(c.left<=0){sfx.ok();huntRound();return}hq()}else{k.hot=1;c.miss++;sfx.no();toast(`«${k.t}» ليست من: ${c.rs[c.n].t}`,1700);P.set('sad');setTimeout(()=>P&&P.set('smile'),1200);const a=Math.atan2(pl.x-x,pl.z-z);pl.x+=Math.sin(a)*1.6;pl.z+=Math.cos(a)*1.6;pl.vy=6;pl.air=1}}}}
