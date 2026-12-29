@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>This Month's Free Game</title><link rel="stylesheet" href="../base.css"><style>
+body{background:#0E8C9B}.t{position:absolute;text-align:center}
+.wide .t{left:300px;width:700px;top:20px}.tall .t{left:0;width:100%;top:20px}
+.ar{font-size:36px;line-height:1.25;color:#FFE58A;text-shadow:0 3px 0 rgba(10,50,70,.5)}
+h1{margin:0;font-weight:800;font-size:64px;line-height:1;color:#fff;-webkit-text-stroke:11px #0B4F6C;paint-order:stroke fill}
+p{margin:8px 0 0;display:inline-block;font-weight:700;font-size:25px;line-height:1.2;background:#FFD45C;border-radius:30px;padding:7px 24px 5px;box-shadow:0 4px 0 rgba(10,50,70,.4)}
+.tall h1{text-wrap:balance;font-size:47px;-webkit-text-stroke-width:9px}.tall .ar{font-size:34px}.tall p{font-size:21px}
+</style></head><body><canvas id="c"></canvas><div id="stage"><div class="t"><div class="ar" lang="ar" dir="rtl">لُعْبَةُ الشَّهْرِ</div><h1>This Month’s Free Game</h1><p>It’s right below. Come and play!</p></div></div>
+<script>const cv=document.getElementById('c');</script><script src="../chars.js"></script><script src="../art.js"></script><script>
+const LAYS=[{name:'wide',w:1300,h:220,test:r=>r>=2.6},{name:'tall',w:440,h:380,test:()=>1}];
+run(LAYS,(t,w,h)=>{const L=-w/2,T=-h/2,B=h/2,n=LAY.name;g.fillStyle=lg(0,T,0,B,'#0B7C93','#19B3A6','#7ADBA6');g.fillRect(L,T,w,h);
+ const cs=['#FFD45C','#FF9CC8','#B79BF2','#FFFFFF'],R=rng(4);for(let i=0;i<30;i++){const x=L+R()*w,y=T+R()*h*.8,s=5+R()*9,q=t*.5+i;if(Math.abs(x)<(n=='wide'?350:215)&&y<(n=='wide'?999:20))continue;g.save();g.globalAlpha=.3;g.translate(x,y+Math.sin(q)*6);g.rotate(q*.4);i%3==0?star(0,0,s,s*.45):i%3==1?circ(0,0,s*.6):rr(-s*.6,-s*.6,s*1.2,s*1.2,3);paint(cs[i%4],null);g.restore()}
+ const gy=B-16;g.fillStyle=lg(0,gy-14,0,B,'#3FA953','#2A8A41');g.beginPath();g.moveTo(L,B);for(let x=L;x<=-L+8;x+=8)g.lineTo(x,gy-10+4*Math.sin(x/120));g.lineTo(-L,B);g.fill();
+ const j=Math.abs(Math.sin(t*3))*16;
+ const A=(x,s)=>drawAdam({t,x,y:gy,s,armL:-2.3+Math.sin(t*5)*.2,armR:-2.3-Math.sin(t*5)*.2,blink:blinkAt(t,0)}),F=(x,s)=>drawFatima({t,x,y:gy,s,armL:-2.3,armR:.1,blink:blinkAt(t,1.7)}),P=(x,s)=>drawPip({t,x,y:gy,s,air:j,wingL:-1+Math.sin(t*12)*.4,wingR:-1+Math.sin(t*12)*.4,blink:blinkAt(t,2.6)});
+ if(n=='wide'){A(-520,.36);P(-400,.27);F(430,.4);bubble(545,-20+Math.sin(t)*6,30,'ل','#7A4DB0')}else{A(-140,.27);P(0,.21);F(140,.3)}
+});</script></body></html>

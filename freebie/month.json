@@ -1,0 +1,10 @@
+{
+  "month": "January 2027",
+  "pack": "https://www.arabicschoolforkids.com/_files/archives/b8a5da_56426eb31ed94e3e87832e3a83fd3085.zip?dn=Free%20Books%20January%202027.zip",
+  "size": "47 MB",
+  "books": [
+    {"title": "My Arabic Alphabet Adventure", "topic": "Letters", "cover": "https://static.wixstatic.com/media/b8a5da_efd00d502caa46cdb934011f83408635~mv2.jpg", "pdf": "https://www.arabicschoolforkids.com/_files/ugd/b8a5da_35e688c710514031b9cdb4425fa50943.pdf"},
+    {"title": "Pip’s Arabic Puzzle Book", "topic": "Words & puzzles", "cover": "https://static.wixstatic.com/media/b8a5da_a2dc6a24bc09491c9e40af07c2f3fa48~mv2.jpg", "pdf": "https://www.arabicschoolforkids.com/_files/ugd/b8a5da_ea817386a81a49638a9bb20153e28d77.pdf"},
+    {"title": "Ten Bright Little Stories", "topic": "Stories", "cover": "https://static.wixstatic.com/media/b8a5da_291d93c4b6f44282976952bb8aad13b3~mv2.jpg", "pdf": "https://www.arabicschoolforkids.com/_files/ugd/b8a5da_38b361884e644f138edfd598d57346fc.pdf"}
+  ]
+}

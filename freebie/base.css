@@ -1,0 +1,10 @@
+@font-face{font-family:"Baloo 2";font-weight:600;font-display:swap;src:url(fonts/baloo-2-latin-600-normal.woff2)}
+@font-face{font-family:"Baloo 2";font-weight:700;font-display:swap;src:url(fonts/baloo-2-latin-700-normal.woff2)}
+@font-face{font-family:"Baloo 2";font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:"Naskh";font-weight:700;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Baloo 2",sans-serif;color:#3b2a4f}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#stage{position:fixed;left:50%;top:50%;transform-origin:0 0}
+.ar{font-family:Naskh,serif;font-weight:700}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:4px solid #6A3FB5;outline-offset:4px}
