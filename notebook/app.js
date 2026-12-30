@@ -125,6 +125,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(d.v){sfx.page();if(ov.style.display==='flex')ov.style.display='none';go(d.v)}else if(d.a){sfx.tap();ask(ALL[d.a])}else if(d.start){sfx.tap();start(ALL[d.start])}else if(d.o)answer(+d.o,b);else if('next'in d){sfx.tap();Z.i++;Z.i<3?quiz():finish()}else if('x'in d){sfx.tap();hide()}else if(d.cert){sfx.tap();cert(d.cert)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.style.display==='flex')hide()});
 $('#help').onclick=()=>{sfx.tap();how()};$('#fs').onclick=fs;
+/* full screen button on the cover too */
+(()=>{const c=$('#cover');if(!c||$('#fs0'))return;const st=document.createElement('style');st.textContent='#fs0{position:absolute;left:44px;top:20px;z-index:5;width:50px;height:50px;box-shadow:0 4px 0 #3d1f8c;cursor:pointer}#fs0:active{transform:translateY(3px);box-shadow:none}@media (max-width:480px){#fs0{left:36px;top:16px;width:44px;height:44px}}@media (max-height:360px){#fs0{left:auto;right:-6px;top:-2px;width:40px;height:40px}}';document.head.append(st);const b=document.createElement('button');b.type='button';b.id='fs0';b.className='ico';b.title='Full screen';b.setAttribute('aria-label','Full screen');b.textContent='⛶';b.onclick=fs;c.append(b)})();
+
 const sn=()=>$('#snd').textContent=mute?'🔇':'🔊';sn();$('#snd').onclick=()=>{mute=!mute;store.set('mute',mute);sn();sfx.tap()};
 $('#out').onclick=()=>{sfx.page();me=null;store.del('last');$('#nick').value='';$('#pin').value='';$('#book').style.display='none';$('#cover').style.display=''};
 /* ---------- drawing: sky, characters, confetti ---------- */
