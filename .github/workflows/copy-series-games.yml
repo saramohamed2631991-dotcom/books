@@ -1,0 +1,28 @@
+name: Copy series games from the website
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/series/wix_games.txt"
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy games
+        run: |
+          mkdir -p series/games
+          while read name id; do
+            [ -z "$name" ] && continue
+            curl -fsSL --retry 3 -A "Mozilla/5.0" "https://www-arabicschoolforkids-com.filesusr.com/html/b8a5da_$id.html" -o "series/games/$name.html" || echo "FAILED $name"
+          done < tools/series/wix_games.txt
+          ls series/games | wc -l; du -sh series/games
+      - name: Save
+        run: |
+          git config user.name "books-bot"
+          git config user.email "books-bot@users.noreply.github.com"
+          git add series/games
+          git commit -m "Copy series games from the website" || echo "nothing new"
+          git push
