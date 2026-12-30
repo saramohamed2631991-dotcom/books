@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Special Camel! – Desert Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:'Baloo 2',sans-serif;color:#3b2a4f;background:#FFF1DC}
+.ar{font-family:'Baloo Bhaijaan 2',sans-serif;direction:rtl}
+#app{position:relative;width:100%;min-height:100vh;overflow:hidden;background:linear-gradient(#C9A2E8 0,#FFE3C2 50%,#EDB866 100%)}
+#app.fs{position:fixed;inset:0;z-index:99999;overflow:auto}
+.combbg{position:absolute;inset:0;opacity:.35;pointer-events:none;background-image:radial-gradient(circle,#fff 0 5px,transparent 6px),repeating-linear-gradient(45deg,transparent 0 60px,rgba(255,255,255,.5) 60px 62px),repeating-linear-gradient(-45deg,transparent 0 60px,rgba(255,255,255,.5) 60px 62px);background-size:70px 70px,auto,auto}
+.top{position:relative;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.top img{height:54px;border-radius:12px;background:#F4F1EC;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.top .ttl{flex:1;min-width:0}
+.top .ttl b{display:block;font-size:clamp(15px,2.2vw,22px);line-height:1.1}
+.top .ttl span{font-size:clamp(12px,1.6vw,15px);opacity:.8}
+.btn-fs{border:0;background:#3b2a4f;color:#FFD84D;font:800 15px 'Baloo 2',sans-serif;padding:9px 14px;border-radius:30px;cursor:pointer;box-shadow:0 4px 0 #22172f;white-space:nowrap}
+.progress{position:relative;z-index:5;display:flex;justify-content:center;gap:4px;padding:0 10px 6px;flex-wrap:wrap}
+.cellp{width:22px;height:22px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:rgba(255,255,255,.6);transition:.3s;border:2px solid rgba(59,42,79,.15)}
+.cellp.on{background:radial-gradient(circle at 35% 35%,#FFFFFF 0 25%,#9FE3FF 60%,#3FA9E0 100%);border-color:#8A4A12}
+.cellp.cur{background:#fff;transform:scale(1.2)}
+.screen{position:relative;z-index:5;display:none;flex-direction:column;align-items:center;padding:8px 14px 24px;text-align:center}
+.screen.show{display:flex;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+.card{background:#fff;border-radius:28px;border:6px solid #D9822B;box-shadow:0 10px 0 rgba(138,74,18,.25);padding:16px;width:min(760px,100%)}
+h1{margin:4px 0;font-size:clamp(28px,5vw,52px);line-height:1;color:#fff;-webkit-text-stroke:2px #3b2a4f;paint-order:stroke;text-shadow:0 4px 0 #3b2a4f}
+.bigar{font-size:clamp(34px,6vw,64px);color:#8A4E26;margin:0}
+.lead{font-size:clamp(16px,2.3vw,21px);max-width:640px;margin:6px auto}
+.go{border:0;background:#22C55E;color:#fff;font:800 clamp(22px,3.4vw,32px) 'Baloo 2',sans-serif;padding:10px 40px;border-radius:50px;box-shadow:0 7px 0 #15803d;cursor:pointer;margin-top:12px}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 #15803d}
+.lvl{display:inline-block;background:#FF6F91;color:#fff;font-weight:800;border-radius:30px;padding:4px 18px;font-size:clamp(15px,2vw,19px);border:3px solid #fff;margin-bottom:6px}
+.q{font-size:clamp(20px,3vw,30px);font-weight:800;margin:4px 0 10px}
+canvas.pic{width:min(300px,62vw);height:auto;aspect-ratio:1;border-radius:24px;border:6px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.15);background:#E6F7FF}
+.qword{font-size:clamp(46px,10vw,100px);color:#8A4A12;line-height:1.3;margin:6px 0}
+.opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:12px}
+.opt{border:0;cursor:pointer;background:#FFF8E6;color:#3b2a4f;font:800 clamp(18px,2.6vw,26px) 'Baloo 2',sans-serif;padding:12px 22px;border-radius:22px;border:4px solid #E8B04A;box-shadow:0 6px 0 #E8B04A;min-width:150px;transition:transform .1s}
+.opt.ar{font-family:'Baloo Bhaijaan 2',sans-serif;font-size:clamp(30px,5vw,46px);padding:4px 26px}
+.opt.hex{min-width:clamp(140px,24vw,200px);height:clamp(110px,18vw,140px);border-radius:50%;border:5px solid #fff;box-shadow:0 6px 0 #8A4A12;background:linear-gradient(#FFFFFF,#FFE2B8);padding:0 14px;display:flex;align-items:center;justify-content:center;font-size:clamp(26px,4.4vw,40px)}
+.opt.picopt{padding:6px;min-width:0;background:#fff}
+.opt.picopt canvas{width:clamp(110px,22vw,170px);height:auto;aspect-ratio:1;display:block;border-radius:14px}
+.opt:active{transform:translateY(4px)}
+.opt.good{background:#BBF7D0!important;border-color:#22C55E!important;box-shadow:0 6px 0 #22C55E!important}
+.opt.hex.good{background:linear-gradient(#86EFAC,#22C55E)!important;border-color:#fff!important}
+.opt.bad{animation:shake .4s;opacity:.45}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.fb{min-height:40px;font-size:clamp(18px,2.6vw,24px);font-weight:800;margin-top:10px}
+.stage{width:min(760px,100%);aspect-ratio:16/7;border-radius:24px;border:6px solid #fff;margin:6px auto;display:block;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.stars{font-size:clamp(34px,6vw,54px);color:#FFB800;-webkit-text-stroke:2px #3b2a4f;letter-spacing:4px}
+input.name{font:700 22px 'Baloo 2',sans-serif;padding:10px 16px;border-radius:16px;border:4px solid #E8B04A;width:min(360px,90%);text-align:center;margin-top:8px}
+#cert{display:none;background:#FFFDF5;border:14px solid #D9822B;outline:6px solid #2E8B6E;outline-offset:-26px;border-radius:24px;padding:34px 30px;width:min(900px,100%);margin:12px auto;position:relative;text-align:center}
+#cert .ct{font-size:clamp(30px,5vw,52px);font-weight:800;color:#2E8B6E;margin:0;line-height:1}
+#cert .cn{font-size:clamp(30px,5vw,50px);font-weight:800;color:#8A4E26;border-bottom:4px dashed #E8B04A;display:inline-block;padding:0 20px;margin:6px 0}
+#cert img.lg{position:absolute;top:22px;left:26px;height:64px;border-radius:10px}
+#cert canvas{width:min(380px,80%);height:auto}
+@media (max-width:640px){#cert img.lg{position:static;display:block;margin:0 auto 8px;height:52px}#cert{padding:26px 16px}}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn2{border:0;background:#2E8BEA;color:#fff;font:800 20px 'Baloo 2',sans-serif;padding:10px 24px;border-radius:40px;box-shadow:0 6px 0 #1d5fa3;cursor:pointer;margin-top:10px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:100000}
+@media print{body *{visibility:hidden!important}#cert,#cert *{visibility:visible!important}#cert{position:fixed;left:0;top:0;width:100%;margin:0;display:block!important}.noprint{display:none!important}@page{size:landscape;margin:10mm}}
+</style></head><body>
+<div id="app"><div class="combbg"></div>
+<div class="top noprint"><img id="logo" alt="Arabic School for Kids"><div class="ttl"><b>The She-Camel of Prophet Salih</b><span>Animals in the Qur'an · Episode 9</span></div><button class="btn-fs" id="fsb">⛶ Full screen</button></div>
+<div class="progress noprint" id="prog"></div>
+
+<div class="screen show" id="s-start">
+  <div class="card">
+    <h1>The Special Camel!</h1>
+    <p class="bigar ar">لُعْبَةُ النَّاقَةِ</p>
+    <canvas id="c" class="stage" width="1520" height="665"></canvas>
+    <p class="lead">Fill the well with water! Every right answer adds a sparkling water drop. Answer 20 questions about the she-camel and the desert.</p>
+    <button class="go" id="startBtn">Start ▶</button>
+  </div>
+</div>
+
+<div class="screen" id="s-q">
+  <div class="card">
+    <div class="lvl" id="lvl"></div>
+    <div class="q" id="qtext"></div>
+    <div id="qmedia"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+  </div>
+</div>
+
+<div class="screen" id="s-end">
+  <div class="card">
+    <h1>Mashallah! Well done!</h1>
+    <div class="stars" id="stars"></div>
+    <p class="lead" id="score"></p>
+    <canvas id="endc" class="stage" width="1520" height="665"></canvas>
+    <p class="lead">Write your name to get your certificate:</p>
+    <input class="name" id="nm" placeholder="Your name" maxlength="28">
+    <div class="row"><button class="go" id="certBtn">🏅 My certificate</button><button class="btn2" id="again">↻ Play again</button></div>
+  </div>
+  <div id="cert">
+    <img class="lg" id="logo2" alt="">
+    <p class="ar" style="font-size:clamp(26px,4vw,40px);margin:0;color:#D9822B">شَهَادَةُ تَقْدِيرٍ</p>
+    <p class="ct">Certificate of Achievement</p>
+    <p class="lead" style="margin:6px 0">This certificate is proudly given to</p>
+    <div class="cn" id="cname"></div>
+    <p class="lead">for learning about the she-camel — <bdi class="ar">النَّاقَةُ</bdi> — and Surah Ash-Shams in <b>Animals in the Qur'an</b>, and the words:<span class="ar" style="display:block;font-size:1.25em;margin-top:4px">نَاقَةٌ · سَنَامٌ · حُوَارٌ · صَحْرَاءُ · رَمْلٌ</span></p>
+    <canvas id="certc" width="900" height="380"></canvas>
+    <div class="stars" id="cstars" style="font-size:40px"></div>
+    <p class="lead" style="margin:4px 0">Date: <span id="cdate"></span> · Arabic School for Kids</p>
+    <div class="row noprint"><button class="btn2" onclick="window.print()">🖨️ Print</button></div>
+  </div>
+</div>
+</div>
+<canvas id="confetti"></canvas>
+<script>
+window.LOGO_SRC = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACZAPADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6zooorI1CiiigAooooAKKKKACiiigAooooAKKKKACisnxHra6MsGbZp2m3EAPtAC474PrWlazLcW0VwgISVA6g9QCM1lGvCVR009VuayoTjTVRrR7ElFFFamQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUVR13WNL0LTX1LWL6GytEIBklOASegA6kn0FR+HNe0fxFp/2/RNQhvrcNsZozyjejA8g/WldXsaeynye0s+Xv0MD4jn95Yj/AGJP5iun0gY0myH/AE7x/wDoIrlviMf9Jsx/0yf+ddVpQ/4lVkP+neP/ANBFeThNcfW+R6mL/wBwo/Ms0VTn1XS4JjDNqVnHKDgo0ygg+/PFWYZoZl3QzRSr6o4YfpXsWPKdOaV2h9FFFIgKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDyX9odmtLrwpq19Zrf6LZ3kjXVoZQglchSuc9sBhnp2PWn/AAg1aS/128vNG+HL6LpWpt5l1f8A2k+WWQHbsUgAjJPCDHOabeWlj4k/aFudO8QhZ7fStOjk0y0l+5I5Cszbf4upbHfAz0r1oAkYAJwOMDoKxjHmk5HvYjExoYOGHcbycb3u0rN3Wl7N+fy6HF/EYfv7M+sTj9RXTWkRuNAggErxGWzVBIhwyZQDI9xXO/EhcCxkPC4kUntng4/n+Vb9osz+G4o4uJmsgqf7xj4/XFedhE1j63yMq7vgqFn1f5nn9noFrq8kth4esLVbO2Yxz6teoZJJ377B0roNF8AWOmXUN3Hql/8AaImDK0e2MD1GADkexqx8L57d/CVvaREC4tS6XMXRkfcckj3/AKVu6nqdhpgiOoXcVv5zhIw55Yk4GB1/GvabZeMx+KVWWHpt227t+fz8tC3RSngkelJUHhhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFH1rz3VPitpX2+bT/DOjat4ouoTiQ6fFmJT/v85/AY9DSclHc3oYWriG1Tje39bnoVFeSa18ZZ7G2azm8H6jpetylVt4NSkWOHDHG9m4IAPbv6iqfjaL4geHfC0nijWfiFNHfGSNLfT9Ptl8hpHPyxgnrxk5weneodVdNTvhk9a8VVajzaK+t/S19PM9mdlRPMkZUTpuYgD8zS9gexGQfUV4T4R8NHxd4w1bSviVd61NrtpEk8dt9pCQGFgOVC8ZBI4GAPzrebTrv4X+KtEXS9Rv7zwxrF2LK4s7qQym2lb7siNjgfl0I54oVRtXtoOrllOEvZKpedr7aPS+jv92mp1PxA8A6X4tmt783Vzpmr2oxb39qcOoByAw7gEkjoRk1jWXw78Sy6ha3GvfEnWb6C1lSVIIAYg7KQRuJPt6Z616QeCQeorC8Y+K9I8LWkUuovJJPOdttawLumnbp8o9M9z+p4omoR95nF/alXD0uVy91d0nb0bV0bkipJneisCc4Kgilrl/CnifUtV1abTdV8KajokotxcwvMwdHTOCCQPlbJ6fyroNRvLfT7KW8unKQxDLEDJ9gB3NCqQ5XPocdCp7dL2epk6v4R0zUr5r+M3Vlety09pIULe5HQ0mj+EtJ0+9F+/wBovrwfdnu5PMKn1A6CnarZR+J9Lsbiz1Ce1i3+arKpBYdORngjHFR+Jtbu9I1fTEEcZsbg7ZWYZbOQOD2wCD+dZTxappykvd0s+9z16csTUiqMKjvrddrdL/odDRkV478erbxfbeJtEv8Aw74m1LT4LuN7QW0V48MD3KZkQHHCmRA4DEHlRkYrltA+IniguYLrxdq2mXMUgikh1fTbe4iWTsjSqqkZ7bsZ7E0q+MpUXaX4anDSw1SqrxPouivG9K+JfjKe6+x6ZpWkeM54ziVdKhntyn+9Id0K8+rV7DbtI9vE80JgkZFZ4iwYoxHK5HBweMjrW1KrGrHmjsZ1Kbpy5ZD6KKK0ICiiigAooooAKKKKACiiigAooooAKxfGfifSvCWhyatq0rLEDsiiTmSZz0RB3P6AcmtqvMrG3Xxl8aNRvL0CbS/Carb2kTDKNdNyzkeo5/IVMm1ojrwdGFSTlU+GKu/yt82ct438SfEjxDHY6B/ZFroVv4i3RWtsZD9peMckux+4pHB4HcdK7v4Mazptx4fm8P22kDQtR0dvJvtPzkhv+emerbjnk859sVQ+LMqaH428F+MbsN/Z1ncy2d3J1EQlBw5/X8qh1+4sbf46eFb7RLuCa51S2lt9RSBw4khC5R2x7DIPcKKyV4ybbPam4YnCxpwgoppyur7xvo+/u9+pDpmj6Z4p+Mfjmy8QwJcFLOC0t4ZOTHAwGXT0OcHI6ZrL8I6PqXjT4RyaJFqKLe+H9aZNNuphuRxCcor+2GxntgV33jT4feHfFd3Hf363lrfpGIvtVlcGKRk/utwQw+o9q2/DWh6Z4c0aHSNIthb2kOSq7izMxOSzE8kk96pU9dTmnmUFSi6bfMuWya0XKrO2vX0OR8D+HfFb+N73xj4yOnRXr2Qsbe3snLKEzlmJ9+w9+1d+QCOQDjnBGaKK0jGyseViMRKvPmlpZWVtkkcT4e1TU9Z+KniCNL2VNI0aBLMWwPySTtyXI9eGwfTiqHiXwL4m1Dx9L4m0zxHY2Z2LHbedamWS3QLghQflB6nd7mrer+E/ENj4pvvEfg3V7O1k1EA3tnfRFopHA4YEdD/LnsazbrTPEOvXp0jxT8QtKs42YRSabpBWOWRiM7GLHPIGcc/SuOSbXLNO9+587Ui3H2dWDb5m072XlrfsX/hNrWs6jeeItN1LVv7YttNukitr4IF8wkNuHHBxgfn6EVrfEyOd/DYaIEok6tLjsuDg/QHFbHh/RtN0HS4tM0m1S2tY+Qo5LHuzHqSfU1eZVZSrAMpGCCMgiqqYd1MO6Unuj2srlPBuEp+84u/9MxdJ13QBptvHHqVrCscSpslfYy4HTBrB8X6hbeILyw0jSmNzJ525pEHygYwcHuAMknpwK3Ljwh4fmkMn2JoiTyIpWVfy6D8K0NL0rTtLVlsLRISwwzclm+pPNcssPi60PZVOVR62vc9mGJwdCftqfM5dE7WT/UwvixpM2q+AdRjsl3X1kq39ljqZoD5ij/gQVl/4FXkl5oMPjvW9Hs9Jkjt5b+ze7uLllYq1iFUiKVFILo8jouM5GGIxzX0MDhgcZwc1wvwv8Dy+EtQ12eeaKWOe4EGmBCSYbFWaREPo2+Rs+yrW9fBRq1qdX+W/zOGjinTpTp/zWLvw5tpvDWi2HgvV9WsLvU7eCWe2jtonjDWiyBVOG6lNwUnrjbn1rrO1ZfijQ7fX9MFpNc3VpLHIs1td2smya2lX7rqeh91OVYZBBFZsesa/pUz2uuaFdX9pBbBxq2mIJROyoNwa2B3xszbsKu8dORXcchAb/wAX6jqPiCLSZNCtP7Nu44LS2vI3keVQgZpJWR8xiTcAny5AUkg5wNbw7rsOrT6jZPBJa6hpk6wXkDjgMyhldD/FG4yVbgnByARiuU1jVfA1zq9j4gMfiK21YsUSbT9MvYrmZYiMxzKsfzoNw4cHvtPWjw14V8SSTa7LfeLPFthBcTRw6c0t5BJcrFGXJlP7sqocvgIQWCqM4JwGB6FRXN3sfirSZpb+2vxr9hHEWfTpLRUu22p0hlUhWdiOjgDk8jpWtoGr6fr2jWusaXP59ndJvicqVPXBVlPKsCCCp5BBFAF6iiikMKKKKACiiigAorn/ABP428JeGbyCz1/xDYadczgNHFK53bScBiADtX3OBW/CyTLG8LpIkgBR1YFWB6EEdQc9atwlFJtaMhVIybSeqFrifhlo2qaPrnjU6hZvDDe6211azEgieNlJyMHPGQOa8x8W/tE3trr91ZaB4dsprK2maITXcr75tpILBVwFBI46nHWtnwH+0DpOsapBpniPSDoslxII0uop/Ntwx4UPkBkyeM8gd67Z5RilBVHHQ5qOeYZc1BS+LT7nc9k1Gys9RsZrG/tYbq1nXZLDKu5XHoRWF4T8C+E/C11LdaFo8VrcSgq0rSNI4U9VBYnaD6Ct6/urbT7Sa8vriK2t4FLSyysFVAO5NZ3hvxP4f8SJM2hatbX/AJBAlEZIZM9CVYA4PrjFec7X13PUhKuqUuRvk62vb59DXorO1rWbXS/LWVJJZHBIRMdPUk9Kzk8W2ZYB7O6QeuVOPwrz6+b4KhUdOpUSaCGErVI80Y6HRUVwXxH+IB8PW9gNKt4LmW8RpRJPkRxopAPAwS2ffjFdd4bvptV8P6fqVxbG2murdJXh5+QkZxzz7100sVSqycYO9tfvKq4OtSpRrTVk72+RfrHk8LeG5NXOsPodi2oGdbk3Ji+cygYD59cf402Xxb4Xi1FdOk8Q6aLtn2CPzwTu/ukjgH2JrJ8X+PrHw7qr6c+mXt3LGitI0bIqpuGQOTnpWkp07XbPJr4jDRjzVGrJ+up2FFYXhLxXpHiaB2sJXSeMAy20oAkQevow9xVnxN4g0vw7YC81ScorkrFGi7pJT6KP5noKrnjbmvobLEUnT9qpLl7mpRWH4P8AEtn4mtbma2t5rZreQI8c7KWAIyG46D/CvJfHfxtvhqU1p4TitY7SFin224j8xpiONyKThV9Cck9eKl1YqPNc9DLMFVzR/wCzarv0PdqK8++DHiDxrr1jcy+KtN8u22I9nemAQGfJORsHUYwQ2B1712mo6rYaeQt1cBXIyEUbmx9BUzxFOnD2k3ZeegV8JUo1nR3a7al2iub1zxpouk6I+qSmeVRKIUhVMSO5BIHPAGATk8U3/hM9NbwHJ4ujhnNuiH9w2A/mbtmwnp94jn0OaiGMoTV4zTVr/IFgsQ0nyPV2+fY6jfJ/z0f/AL6NNrmPhz4s/wCEt0u5uXsls57aYRSRpIXU5GVIJAPrW7NqWmwXK202o2UU7HaInuEVyfTBOc1rTqwqQU4vRmGIpyw1R06ujRarndBWS18aeI7L7eJoJUtb+K2wc2zSK8bgcY2u0QYAd9xPWujwc4wc+lZzXGiW2qyM91p0OoXCpC+6ZFlkCbtqkZycbmwPc1pdLcylKMd2aFFc/wDEPxZp/gnwvca9qccsqRusUUEWA80jH5UBPA7kk9AKr/DLxrp3jzw1/bWn289qY52t57eYhmikABxkcEEMCD71r7Cp7P2tvd2uZ+3p+09lf3t7HUUUUVkbBTZZIoY3mncJFGpeRieFUDJP5A06uF+PmsSaJ8JdcuISRNcxrZRkdjMwQn8i1a0abq1IwXVmVaoqVOU30R8leKtXvPFXizV9eZJJZLyaW6KgZKQr0Bx/CqBa+nv2WvEP9sfDm302aTdc6LcfZGycnyj88R+mCV/4DivAPhj4A8YeLLa/vfC81tawwA2c0k1z5W9XTLRjg5BXGfriuk+CV3rPgb4o6t4UvoPKvLy0msmhDAj7SkZkhIPfPIHrvFfXZjTpVqEqMGrws7dT4/LalWjXVaadp3V+hy/wjPhM/EJf+E2jtJNHMV0zm7z5SyDLKWA69CAO5IqDxDpekeK/iRJpHw6065jsL6ZYbSN88ZHzyAHlIxywB6AdulM+D3hePxn470zQ7szrayLJPdtCQHWNFJPPbLYXPqa1PGNtc/Cr4yStoxnjj024jubTexYy27qCVY/xAjep9cV0ylFV5KEnz8ui6HPFSdBSnFcnNv1PXf2mNVNtpuieFopi4Yfabj/bEYCR5+p3Nj/CuD+D2syeHPiLpc9yXhtr0C2mLcAxy/cb6Btpz9al+LF1c+J/i1e21lGXczxafaRng5AAwf8AgTNUHjzwH4v8N6fb6lrbQS26lLSOaC580w4B8tcYGAMHHvX5pUlJ1HPsf0NgKFCll9PB1JJOpHbq77HvPjsY1WDOc+Tgj6MaytTl0+Qx/YLOa3AHz+ZLu3f4VDDrP/CReHNA1x/vXNmFnx2kjbbIPzBq3rc2mTzxrpVk0CDIPGDIe3Ffn+cR/wBpru61a0a1e2x4GHhKnGEJJ3V0+ys+pjfFO8l8P6R4fso7XTrm6d5bkvc26zBcFflXPQEsMn2rO+Lvj64vND0rTNNdrVNQsI7y9ZCQdrZAiBHIXgk+owPWmfHKOa1m8OxT9YtPfP1DLn+lc/8AEzw5d6XpfhzVSjG1n0q3t3kHSOVQSAfTKkEeuDX1FKU6alTgrJKKt20Pn+LIuGS06sPilJ3a7Xd/0NjwT8ItR1BLLUNauIbGxkCzG2QEzsvBAPZMjHqRXo3xD8Ep4kmXUrG5Wz1RF2FmzsmUdA2OQR2PPHBrkvCHxhmubyw0zWdGBeaSO3N1bS4+ZiFDGMj1Izg/QV6+RgkehxXs4WnQlTahr3Pl8vwuBr4dwpap797nj/h/wl4p8N6pH4gns7ZkscySpbXQZ5o8YdQuMH5cntnbS/ESw1fxF4xMmj2s+pW8VvDHbPGP3UZZQ7FmPAPzA/l9K9fHXnkdxWH4M09tM027tCJABqVyU3gjKFxsx7BcAewrV4dW5FsXLKYKCw8W+V6v5f5/oZHh3wlcaF4G1XT4ZRPq1/bTF5EJx5hjZUVSewz17kk182eBbzTtJ8W6Vea7aNNZWlwv2mEpkqV45Xvtbkr3xX1t4i1ix0DQ7vWdSd0tLSPzJSiFmxnHAHfJFeDfFbXvhv4m0WXVdJt7q38RtKgA+zGIyDPzGX+FhjOG65qa0IxSs9j9C4UToUpYaNNunKyuunr957pca3aS+HDrWm3UN5BIgME0bbkck4H5HqO3SuS0jTbrWbqVvOxj5pZn5JJ/ma4X9nqLUL/RPE+nIXa0QwSwqfuifLFgPQlQufwrutG1a50p5FjjV0c/vI3BBBH8jXyWe1ITxlH61f2VunfX/gDeCeDlVo0XeSe/lZMyfjRpUGl+D7BImaR31AF3bgn922OOwrl7fxLo6/CSfws/2sahJMZQRDmPPmqwG7PoK6n4xakdV8D2c3kGIpqio4zkZ8t8YNUtN8M6OPgpca4dKil1R7OaX7Q4LOuJCAV7DCiu6EISk/qllDk/D/M7cLVjDB0/rN2/adLb+fkc5oes32gfDLW7nT5Wgnv9ShtFmU4aMeUxYqexxxntms7w38PNW1/wre+I4pbWOGNZGiSUFnuSnL89uhGT1IroItFlvfgJeXcUZZ4NVa+XaM740ARj9ACx/wCAmmeEviFY6P8ADG78PPb3B1FUmjtCqZjcSkncW7bdx478YrpowjywVV6cuh+acWOlUzur9Ydo209UV9K8davb/CO6sIbuYXMd7HaQXO4+ZHBIhcgHrkbSAewb2FZXh/4e6prfhG98Sxy2scESSPFHICz3Hl5389uhAJ6kVa0nwxdzfBnVdZWJtq38VxENvLwxKY3Ye3znn/ZNaXhj4g2OlfC278OPb3B1IRzQ2zKmY3WUk7i3bbuPHfAxWis2vbPS2h85FRm4fW5acmhxPj/XrzU/gzp2n3dxJMbDXFjjZzkmJrd2QEnrtIbHtj0r0L9j1WHg7X2J+U6ogH1EK5/mK4DxT4cvv+FGNri20jQf23HKWC5xAsTReZ/u7mIzXNfDr4n+JvBFhPp+hHTZba4n8+RLiDzPn2hcggg4wo4r7zKqFTFZPGnD4r/qVhsT9XxFOrXvblPtOiuc+GniVvGHgbTPEUln9jku0bzIgSVDKxUlSeSpIyK6OvDnBwk4y3R9pCanFSjswqh4g0bS/EGkT6RrNjFe2NwAJYZM4ODkEEcggjII6VfoqU3F3RTSkrMyfCfhvRPCukDStAsEsrTzGlZAzMWdurMzHJPAqOTwn4ck8XJ4tfR7Z9bSIRLeMCWUAEAgZxuwcbsZxW1RV+1ndyvq9yPZQso20Rl6R4d0DR768vtK0awsbq9bdczQQhHlOc8n0zzgYGao+KPA/hXxNq2n6prmkRXl3YEGCQsy5AOQrgHDqG5APeuiooVWalzJu4OlBx5WlY59vBXhdvFQ8UHSIv7WEnm+eGbBkxjftzjdjvitPXdJ07XNKn0rVbVbqznAEkbEjODkEEcgggHIq7RWVkdLr1ZNNyd1trt6Gbb6Fo9vpFvpFvp8ENjbjEMMYwI/oeuTk5PfNS2Wk6dZyCS3tI0kHRzlmH0Jq7QASQB1PArGWFoyn7RwXN3tqL21RprmepkeKPDuh+ILeH+27VZY7V/MRzKY9nqCwI+U45B4NV77xF4KmtpNPvtf8NvAy7JLea/gKkDsVLVwGm6JbfFPxj4k1HxS0l54e0PUX0vTNJErLAzxqDJPKFI3MSwx6fhWf8NPAHgm98cfEGwvPC2lXNtpurQwWcUsGVgQxElV56Z5rZU4pt21ZE6kpwUJO6XQ9C8NeEPASXEGu6Bp2nTlHJguILjz41YHBK4YrkHj2rrKqaJpOnaLpkOmaNp0FjYw58qC3j2ouTk4Huck07+0LD+1F0r7dbf2g0RmW081fOMYON+zrtz3pRhGOkVYyp0oUlaCS9CzS84z26UjAgEEEH0NeeeBC/8Awuz4lxKW2Y0yTYCdu4xSZbHTJwMn2FUXc9AniinheCeJJYpFKujqGVgeoIPBFcbc/CjwBcT+afDscRJyUgnkjUn/AHQa0fEcXjdvGHh5tCm02Pw8rv8A20s6AzFf4dmefYY79eK5/wDaHLp8OYZULK6a5pjI6kgqftKDII6daTinujejia1C/spOPo7HbaHo+l6Fpyafo9hBY2qEsIolwMnqT3J9zS32ladeyebc2iPJ/eGQT9cdan1C+sbS8ggu722t5buYxWySyqjTP12oCfmOOwqaoq0KdWPLOKa8yFVnzc13cz77RNJvdIfSbqwhksXILQkEDIOc565z3q1aWtta2UdlbW8cVtFGIkiVflVAMYx6VNRTjShD4VYHUm1ZvzIrW1trW0S0tbeGC3RdqRRoAij0x0xzXLTfDXwPLd/aW0CFTu3GNJXWIn3QHH4V11FEqcJbo56tGnW1qRT9RkUMMNultFDHHAieWsSoAirjG0DpjHauUl+GngeS7+0nw/CpzkxpK6xE+6A4x7V11FEqcZfEriqUKVSynFO3kMihiit1t4oo0hVPLWNVAQLjG3HTGO1c3qnw88CamD9t8H6JISdxK2ixkn/gGK6eitoTlD4XYuVKElZq5FaW1vZ2sVpaQRW9vCgSKKJAqIo6AAdBUtFFS3cpKwUUUUhhRRRQAUUUUAFFFFABRyDkHBHSiigDg/CvhrxH4c8V+MhYy6edD1hzqVg0pJeC9ddroyDkx8Ak55GMc5rhfhjF8Sm8feNVtLrwmlx/bEA1ppY52Uv5f/LuAOm3P3sc+1e7cd8474rjvh34X1XQtZ8W6rrN1YzXGu6r9qjFpvCpEqbUzu5DHPI56deadxWPJ/G17d6nq3ivXbjWtQ020XxD/wAI8Zba7eH7Nbw2ryxYIPy77kxlj36dCab4oXTfE1x4P8Ra7DcLeweB7rVNUktbh7a4l8pU8rLrggFvM+u49sV3/iv4WXOq6prX9l+KpdK0bxFIkus6cbFJ/NkGMvE7H92zADPB9q1bP4X+FrPQtZ0u3GoM2rWJsJbu6vHuZ4oMELHGz/dRSchRxxTuKw74TXC6f4A8JaLq2rfaNZu9IF2iTSlpZU4ZiCeSFEiDk15h42t9Jf4lfEq68R3l1/Ylvb2IfTrZ2STUbt4mW2jG35mwd5CjgkgnIFeofD7wPd+HrldQ1vxDJr+owWKaZZym2ECW1onIRUBOXYgbnJ5wBwKp+IPhla61qviq/n1eeCTW3sZ7V4YgJLC4tQ2yVTn5/mbOMDjIpAcp4TttY0v4g/CjRtdvJW1SPw1fLeoZCWA2gqr+pXAXnutcv4qgbxb8Pn+J+q3dzNdXXiO2t9LtTMwgsbRbxYwqx5xvYAlmOTzXfXvws8R3ut23ie5+ItyfEqLJby3q6aoiW2dNhjhi3fu2ALHcSfmYkjgVA/wavBoNx4XtvHeoQeHEuftmn2X2KN5IJwQymSUnMiKw3bQF55JphYqfGD7Zc/Fm31zSbG3v5PAmmrqt5BKTmUSysfLTsriNHcH1AB4Ner6Xrekal9mWwv4JnurGPUIYg37xrZ/uybf7pJxn1rzCb4Pa/Lf319/ws3U4ZdaGNdENkiJdgjBCLuwg2/KM5IGeea7rwL4I0PwdDKNLF1PczRRwy3d5MZZmijGI4geixqOiKABSY0dLRRRSGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/2Q==';
+// shared helpers — everything is a pure function of time
+const W = 1920, H = 1080;
+const cv = document.getElementById('c');
+let g = cv.getContext('2d');
+function gSwap(c) { g = c; }
+const OUT = '#3b2a4f';
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const ease = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+const easeOut = p => 1 - Math.pow(1 - p, 3);
+function spring(t, k = 170, d = 26) {
+  if (t <= 0) return 0;
+  const w0 = Math.sqrt(k), z = d / (2 * w0);
+  if (z < 1) {
+    const wd = w0 * Math.sqrt(1 - z * z);
+    return 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + (z * w0 / wd) * Math.sin(wd * t));
+  }
+  return 1 - Math.exp(-w0 * t) * (1 + w0 * t);
+}
+function track(t, keys, k = 170, d = 26) {
+  let v = keys[0][1];
+  for (let i = 1; i < keys.length; i++) v += (keys[i][1] - keys[i - 1][1]) * spring(t - keys[i][0], k, d);
+  return v;
+}
+function hash(n) { n = Math.imul(n ^ 0x9E3779B9, 0x85EBCA6B); n ^= n >>> 13; n = Math.imul(n, 0xC2B2AE35); n ^= n >>> 16; return (n >>> 0) / 4294967296; }
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// pop-in scale with overshoot: 0 before t0
+const pop = (t, t0, k = 260, d = 16) => spring(t - t0, k, d);
+const win = (t, a, b, fi = 0.25, fo = 0.25) => Math.min(clamp((t - a) / fi), clamp((b - t) / fo));
+
+// drawing primitives
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function circ(x, y, r) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); }
+function ell(x, y, rx, ry, rot = 0) { g.beginPath(); g.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, Math.PI * 2); }
+function poly(pts) { g.beginPath(); g.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]); g.closePath(); }
+function paint(fill, stroke = OUT, lw = 5) { if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(); } }
+function line(x1, y1, x2, y2, c = OUT, lw = 5) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.strokeStyle = c; g.lineWidth = lw; g.lineCap = 'round'; g.stroke(); }
+function star(x, y, r1, r2, n = 5, rot = 0) { g.beginPath(); for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n - Math.PI / 2, r = i % 2 ? r2 : r1; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); }
+function heart(x, y, s) { g.beginPath(); g.moveTo(x, y + s * 0.3); g.bezierCurveTo(x, y, x - s * 0.5, y, x - s * 0.5, y + s * 0.3); g.bezierCurveTo(x - s * 0.5, y + s * 0.6, x, y + s * 0.8, x, y + s); g.bezierCurveTo(x, y + s * 0.8, x + s * 0.5, y + s * 0.6, x + s * 0.5, y + s * 0.3); g.bezierCurveTo(x + s * 0.5, y, x, y, x, y + s * 0.3); }
+const AR_FONT = '"DejaVu Sans"', EN_FONT = 'Poppins, "DejaVu Sans"';
+function txt(s, x, y, size, color, opts = {}) {
+  g.save();
+  const ar = /[؀-ۿ]/.test(s);
+  g.direction = ar ? 'rtl' : 'ltr';
+  g.font = `${opts.weight || 'bold'} ${size}px ${ar ? AR_FONT : EN_FONT}`;
+  g.textAlign = opts.align || 'center'; g.textBaseline = opts.base || 'middle';
+  if (opts.stroke) { g.lineWidth = opts.lw || size * 0.16; g.strokeStyle = opts.stroke; g.lineJoin = 'round'; g.strokeText(s, x, y); }
+  if (opts.shadow) { g.fillStyle = opts.shadow; g.fillText(s, x + size * 0.04, y + size * 0.06); }
+  g.fillStyle = color; g.fillText(s, x, y);
+  g.restore();
+}
+function measure(s, size) { const ar = /[؀-ۿ]/.test(s); g.save(); g.font = `bold ${size}px ${ar ? AR_FONT : EN_FONT}`; const w = g.measureText(s).width; g.restore(); return w; }
+
+// Pip the parrot, facing camera. Feet at (0,0), ~430 units tall.
+// o: {x,y,s,mouth,blink,lookX,lookY,wingL,wingR,glass,sq,tilt,brow,t}
+function pipWing(side, ang, t) {
+  g.save(); g.translate(side * 92, -200); g.rotate(side * ang);
+  g.beginPath(); g.moveTo(0, -10);
+  g.bezierCurveTo(side * 60, 10, side * 62, 120, side * 18, 150);
+  g.bezierCurveTo(side * 0, 130, side * -20, 60, 0, -10); paint('#2FAE48');
+  // feather tips
+  g.beginPath(); g.moveTo(side * 48, 90); g.bezierCurveTo(side * 54, 130, side * 30, 160, side * 14, 152); g.bezierCurveTo(side * 6, 130, side * 20, 100, side * 48, 90); paint('#2E7FEA', OUT, 4);
+  g.beginPath(); g.moveTo(side * 52, 60); g.quadraticCurveTo(side * 30, 70, side * 8, 60); paint(null, '#FFD84D', 6);
+  g.restore();
+}
+function drawGlass(x, y, rot, s = 1) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  rr(-10, 40, 20, 90, 9); paint('#B5733F');
+  circ(0, 0, 52); paint('rgba(190,235,255,0.55)', OUT, 6); circ(0, 0, 46); paint(null, '#FFB547', 10);
+  g.beginPath(); g.arc(-8, -8, 28, Math.PI * 1.1, Math.PI * 1.6); paint(null, '#ffffff', 7);
+  g.restore();
+}
+function drawPip(o) {
+  const t = o.t || 0;
+  g.save(); g.translate(o.x, o.y);
+  // ground shadow
+  const air = o.air || 0;
+  g.save(); g.globalAlpha = 0.22 * (1 - Math.min(1, air / 300)); ell(0, 6, 120 * o.s * (1 - air / 900), 18 * o.s); paint('#000', null); g.restore();
+  g.translate(0, -air);
+  g.scale(o.s * (1 + (o.sq || 0)), o.s * (1 - (o.sq || 0)));
+  g.rotate(o.tilt || 0);
+  const bob = Math.sin(t * 3.1) * 4;
+  // tail
+  g.save(); g.translate(0, -60);
+  for (const [a, c] of [[-0.35, '#FF4D4D'], [0.35, '#2E7FEA'], [0, '#FFB52E']]) { g.save(); g.rotate(a + Math.sin(t * 2) * 0.04); g.beginPath(); g.moveTo(-18, 0); g.quadraticCurveTo(-22, 70, 0, 95); g.quadraticCurveTo(22, 70, 18, 0); g.closePath(); paint(c); g.restore(); }
+  g.restore();
+  // feet
+  for (const sx of [-38, 38]) { g.save(); g.translate(sx, -6); for (const a of [-0.5, 0, 0.5]) { g.save(); g.rotate(a); rr(-7, -4, 14, 26, 7); paint('#FF9F1C', OUT, 4); g.restore(); } g.restore(); }
+  g.translate(0, bob);
+  // body
+  ell(0, -140, 108, 128); paint('#3DC456');
+  ell(0, -112, 70, 88); paint('#C9F27E', null);
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(-22 + i * 22, -110 + (i % 2) * 18, 14, 0.2, Math.PI - 0.2); paint(null, '#A7D95C', 4); }
+  // wings
+  pipWing(-1, o.wingL || 0, t); pipWing(1, o.wingR || 0, t);
+  // head
+  g.save(); g.translate(0, -300); g.rotate((o.headTilt || 0));
+  // crest
+  for (const [a, c, l] of [[-0.45, '#FF4D4D', 70], [0.45, '#FF4D4D', 70], [-0.15, '#FFB52E', 90], [0.15, '#FF9F1C', 84]]) {
+    g.save(); g.translate(0, -88); g.rotate(a + Math.sin(t * 2.4 + a * 3) * 0.08);
+    g.beginPath(); g.moveTo(-14, 10); g.quadraticCurveTo(-18, -l * 0.6, 0, -l); g.quadraticCurveTo(18, -l * 0.6, 14, 10); g.closePath(); paint(c); g.restore();
+  }
+  circ(0, 0, 104); paint('#46CF5E');
+  // white face patches
+  ell(-44, -6, 46, 52); paint('#F6FFF0', null); ell(44, -6, 46, 52); paint('#F6FFF0', null);
+  // eyes
+  const bl = clamp(o.blink || 0), lx = (o.lookX || 0) * 11, ly = (o.lookY || 0) * 9;
+  for (const sx of [-44, 44]) {
+    g.save(); g.translate(sx, -14);
+    g.scale(1, Math.max(0.08, 1 - bl));
+    circ(0, 0, 33); paint('#FFFFFF', OUT, 5);
+    circ(lx, ly, 20); paint('#2B1E3A', null);
+    circ(lx - 7, ly - 8, 7); paint('#FFFFFF', null); circ(lx + 7, ly + 6, 3); paint('#FFFFFF', null);
+    g.restore();
+  }
+  // brows
+  const br = o.brow || 0;
+  for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 44, -38 - br * 10, 30, Math.PI * 1.2 + (sx > 0 ? 0.1 : -0.1), Math.PI * 1.8 + (sx > 0 ? 0.1 : -0.1)); paint(null, '#1F7A32', 6); }
+  // cheeks
+  circ(-74, 34, 16); paint('rgba(255,110,140,0.55)', null); circ(74, 34, 16); paint('rgba(255,110,140,0.55)', null);
+  // beak + mouth
+  const m = clamp(o.mouth || 0) * 38;
+  if (m > 1.5) { ell(0, 50 + m * 0.5, 25, m * 0.5 + 5); paint('#7A1A2A', OUT, 4); ell(0, 54 + m * 0.8, 13, Math.max(2, m * 0.22)); paint('#FF6B81', null); }
+  g.beginPath(); g.moveTo(-26, 48 + m); g.quadraticCurveTo(0, 74 + m, 26, 48 + m); g.quadraticCurveTo(0, 42 + m, -26, 48 + m); g.closePath(); paint('#F08A12');
+  g.beginPath(); g.moveTo(-34, 20); g.quadraticCurveTo(0, -6, 34, 20); g.quadraticCurveTo(30, 42, 0, 56); g.quadraticCurveTo(-30, 42, -34, 20); g.closePath(); paint('#FFB627');
+  circ(-10, 20, 3.5); paint('#C9771A', null); circ(10, 20, 3.5); paint('#C9771A', null);
+  g.beginPath(); g.moveTo(-18, 14); g.quadraticCurveTo(0, 4, 18, 14); paint(null, '#FFE08A', 4);
+  g.restore();
+  if (o.glass > 0.01) { g.save(); g.globalAlpha = clamp(o.glass); drawGlass(150, -230 - Math.sin(t * 2.2) * 10, -0.5 + Math.sin(t * 1.6) * 0.15, 1.15); g.restore(); }
+  g.restore();
+}
+
+// ADAM — Arabic School for Kids boy character. Front-facing. Feet at (0,0), ~470 units tall at s=1 (Pip is ~430).
+// o: {x,y,s,t,mouth(0-1),blink(0-1),lookX,lookY(-1..1),armL,armR(rad; 0 = down, negative = raise outward),
+//     walk(0/1), brow(-1 sad .. 1 surprised), headTilt, smile(0-1), air(px jump), sq(squash)}
+const ADAM = {
+  skin: '#E8B48A', skinSh: '#D49A6E', hair: '#3B2416', hairHi: '#5E3B22',
+  iris: '#6B3E1E', shirt: '#3FA9F5', shirtSh: '#2D8FD8', collar: '#FFFFFF', star: '#FFD84D',
+  pants: '#2B3F6B', pantsSh: '#22324F', shoe: '#FF5C5C', sole: '#FFFFFF', bag: '#FF9F1C', bagSh: '#E0820A', line: '#3b2a4f'
+};
+function adamArm(side, ang, t) {
+  const A = ADAM;
+  g.save(); g.translate(side * 78, -232); g.rotate(side * ang);
+  rr(-17, -6, 34, 62, 16); paint(A.shirt, A.line, 5);            // sleeve
+  rr(-12, 50, 24, 50, 12); paint(A.skin, A.line, 5);             // forearm
+  circ(0, 104, 16); paint(A.skin, A.line, 5);                    // hand
+  g.beginPath(); g.arc(side * -6, 100, 6, 0, Math.PI); paint(null, A.skinSh, 3);
+  g.restore();
+}
+function drawAdam(o) {
+  const A = ADAM, t = o.t || 0;
+  g.save(); g.translate(o.x, o.y);
+  const air = o.air || 0;
+  g.save(); g.globalAlpha = 0.22 * (1 - Math.min(1, air / 300)); ell(0, 6, 110 * o.s, 16 * o.s); paint('#000', null); g.restore();
+  g.translate(0, -air); g.scale(o.s * (1 + (o.sq || 0)), o.s * (1 - (o.sq || 0)));
+  const wk = o.walk ? Math.sin(t * 9) : 0, bob = o.walk ? Math.abs(Math.sin(t * 9)) * -8 : Math.sin(t * 2.6) * 2;
+  // legs + shoes
+  for (const s of [-1, 1]) {
+    const lift = o.walk ? Math.max(0, s * wk) * 18 : 0;
+    g.save(); g.translate(s * 34, -lift);
+    rr(-24, -150, 48, 128, 18); paint(A.pants, A.line, 5);
+    rr(-24, -150, 14, 128, 8); paint(A.pantsSh, null);
+    g.beginPath(); g.moveTo(-30, -10); g.quadraticCurveTo(-30, -36, 0, -36); g.quadraticCurveTo(s * 34 + 4, -34, s * 40, -10); g.lineTo(s * 40, 0); g.lineTo(-30 * s * 0 - 30, 0); g.closePath();
+    rr(-32, -34, 66, 30, 15); paint(A.shoe, A.line, 5); rr(-34, -10, 70, 12, 6); paint(A.sole, A.line, 4);
+    g.restore();
+  }
+  g.translate(0, bob);
+  // backpack behind body
+  rr(-70, -290, 140, 140, 30); paint(A.bag, A.line, 5);
+  // torso (t-shirt)
+  g.beginPath(); g.moveTo(-74, -250); g.quadraticCurveTo(-84, -170, -66, -132); g.lineTo(66, -132); g.quadraticCurveTo(84, -170, 74, -250); g.quadraticCurveTo(0, -282, -74, -250); g.closePath(); paint(A.shirt, A.line, 6);
+  g.beginPath(); g.moveTo(-70, -240); g.quadraticCurveTo(-78, -180, -64, -140); g.lineTo(-40, -140); g.quadraticCurveTo(-52, -190, -46, -248); g.closePath(); paint(A.shirtSh, null);
+  rr(-72, -146, 144, 16, 8); paint(A.pants, A.line, 4);               // waistband
+  for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s * 64, -252); g.quadraticCurveTo(s * 50, -200, s * 54, -150); paint(null, A.bagSh, 9); }   // backpack straps
+  star(-26, -196, 18, 8); paint(A.star, A.line, 3);                   // chest star badge
+  // arms
+  adamArm(-1, o.armL || 0, t); adamArm(1, o.armR || 0, t);
+  // neck + collar
+  rr(-20, -280, 40, 30, 10); paint(A.skin, A.line, 5);
+  g.beginPath(); g.moveTo(-34, -262); g.quadraticCurveTo(0, -236, 34, -262); paint(null, A.collar, 8);
+  // head
+  g.save(); g.translate(0, -340); g.rotate(o.headTilt || 0);
+  for (const s of [-1, 1]) { ell(s * 98, 4, 18, 24); paint(A.skin, A.line, 5); ell(s * 98, 4, 8, 12); paint(A.skinSh, null); }  // ears
+  ell(0, 0, 100, 96); paint(A.skin, A.line, 6);
+  g.beginPath(); g.ellipse(0, 40, 80, 46, 0, 0.15, Math.PI - 0.15); paint(null, 'rgba(212,154,110,0.35)', 10); // jaw shade
+  // hair: big clumps + highlight band + fringe
+  g.beginPath(); g.moveTo(-100, 4); g.bezierCurveTo(-118, -90, -40, -128, 10, -118); g.bezierCurveTo(70, -122, 116, -80, 100, 4);
+  g.bezierCurveTo(88, -40, 60, -54, 40, -50); g.bezierCurveTo(40, -36, 20, -30, 6, -42); g.bezierCurveTo(-10, -30, -36, -32, -40, -48); g.bezierCurveTo(-64, -44, -88, -30, -100, 4); g.closePath(); paint(A.hair, A.line, 5);
+  g.beginPath(); g.moveTo(-60, -86); g.quadraticCurveTo(-10, -112, 50, -92); paint(null, A.hairHi, 9);
+  g.beginPath(); g.moveTo(14, -116); g.quadraticCurveTo(30, -146, 54, -136); g.quadraticCurveTo(36, -128, 30, -112); g.closePath(); paint(A.hair, A.line, 4);  // cowlick
+  // eyes
+  const bl = clamp(o.blink || 0), lx = (o.lookX || 0) * 9, ly = (o.lookY || 0) * 7;
+  for (const s of [-1, 1]) {
+    g.save(); g.translate(s * 38, 12); g.scale(1, Math.max(0.08, 1 - bl));
+    ell(0, 0, 26, 30); paint('#FFFFFF', A.line, 5);
+    circ(lx, ly + 2, 17); paint(A.iris, '#3E2410', 3); circ(lx, ly + 2, 9); paint('#1E120A', null);
+    circ(lx - 6, ly - 5, 6); paint('#FFFFFF', null); circ(lx + 6, ly + 8, 2.6); paint('#FFFFFF', null);
+    g.restore();
+  }
+  const br = o.brow || 0;
+  for (const s of [-1, 1]) { g.save(); g.translate(s * 38, -30 - br * 9); g.rotate(s * (br < 0 ? 0.28 : -0.06)); rr(-20, -5, 40, 10, 5); paint(A.hair, null); g.restore(); }
+  // nose + cheeks
+  g.beginPath(); g.arc(0, 40, 9, 0.2, Math.PI - 0.2); paint(null, A.skinSh, 5);
+  circ(-62, 52, 14); paint('rgba(255,120,120,0.35)', null); circ(62, 52, 14); paint('rgba(255,120,120,0.35)', null);
+  // mouth
+  const m = clamp(o.mouth || 0), sm = o.smile === undefined ? 1 : o.smile;
+  if (m > 0.08) {
+    g.beginPath(); g.moveTo(-22, 64); g.quadraticCurveTo(0, 64 + 6 * sm, 22, 64); g.quadraticCurveTo(0, 70 + m * 34, -22, 64); g.closePath(); paint('#7A1A2A', A.line, 4);
+    ell(0, 66 + m * 22, 10, Math.max(2, m * 7)); paint('#FF7A8A', null);
+    rr(-12, 63, 24, 6, 3); paint('#FFFFFF', null);
+  } else { g.beginPath(); g.arc(0, 54 - 6 * (1 - sm), 22, 0.25 * sm + 0.1, Math.PI - 0.25 * sm - 0.1); paint(null, A.line, 5); }
+  g.restore();
+  g.restore();
+}
+
+// FATIMA — Adam's little cousin (about 5). Purple hijab. Front-facing. Feet at (0,0), ~400 units tall at s=1
+// (Adam ~470, Pip ~430). Drawn from SVG paths with Path2D, scaled by FK.
+// o: {x,y,s,t,mouth(0-1),blink(0-1),lookX,lookY(-1..1),armL,armR(rad; 0 = down, negative = raise outward),
+//     walk(0/1), brow(-1 sad .. 1 surprised), headTilt, smile(1 happy, 0 neutral, -1 sad), air(px jump), sq(squash)}
+const FATIMA = {
+  skin: '#D9A177', skinSh: '#BF845C', line: '#3b2a4f',
+  hij: '#9B6BD0', hijSh: '#7A4DB0', hijHi: '#C3A2EC', band: '#64389A',
+  iris: '#5A3420', irisRim: '#2E1A0F', top: '#FFF8EE', topSh: '#EADCC8',
+  jean: '#8DB8E0', jeanSh: '#6E9CC9', jeanLine: '#4F7DAD', fly: '#E9A6D6', flyLine: '#B9629F',
+  shoe: '#F06E9C', shoeSh: '#C94F7C', blush: 'rgba(229,128,127,0.55)', smiley: '#FFD84A'
+};
+const FK = 0.58;
+const FP = {}; // cached Path2D shapes
+function fpath(k, d) { return FP[k] || (FP[k] = new Path2D(d)); }
+function fp(k, d, fill, stroke, lw) { const p = fpath(k, d); if (fill) { g.fillStyle = fill; g.fill(p); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw || 5; g.lineJoin = 'round'; g.lineCap = 'round'; g.stroke(p); } }
+function fatimaArm(side, ang) {
+  const F = FATIMA;
+  g.save(); g.translate(420 + side * 82, 525); g.rotate(side * ang);
+  rr(-21, -10, 42, 135, 20); paint(F.top, F.line, 8);
+  rr(-21, -10, 12, 130, 8); paint(F.topSh, null);
+  rr(-23, 112, 46, 17, 7); paint(F.topSh, F.line, 5);       // cuff
+  circ(0, 148, 21); paint(F.skin, F.line, 5);                // hand
+  g.beginPath(); g.arc(side * -6, 146, 8, 0.2, Math.PI - 0.2); paint(null, F.skinSh, 3);
+  g.restore();
+}
+function fatimaEye(x, o) {
+  const F = FATIMA, bl = clamp(o.blink || 0), lx = (o.lookX || 0) * 7, ly = (o.lookY || 0) * 6;
+  g.save(); g.translate(x, 352);
+  if (bl > 0.92) { g.beginPath(); g.moveTo(-20, 4); g.quadraticCurveTo(0, 18, 20, 4); paint(null, F.irisRim, 5); g.restore(); return; }
+  g.scale(1, Math.max(0.08, 1 - bl));
+  ell(0, 0, 20, 25); paint('#FFFFFF', F.line, 2.5);
+  ell(lx, 4 + ly, 15, 19); paint(F.iris, F.irisRim, 3);
+  ell(lx, 6 + ly, 8, 10); paint(F.irisRim, null);
+  circ(lx - 6, -4 + ly, 5.5); paint('#FFFFFF', null); circ(lx + 6, 12 + ly, 2.6); paint('#FFFFFF', null);
+  g.beginPath(); g.moveTo(-21, -12); g.quadraticCurveTo(0, -30, 21, -14); paint(null, F.irisRim, 4.5);   // upper lash line
+  g.restore();
+}
+function drawFatima(o) {
+  const F = FATIMA, t = o.t || 0;
+  g.save(); g.translate(o.x, o.y);
+  const air = o.air || 0;
+  g.save(); g.globalAlpha = 0.22 * (1 - Math.min(1, air / 300)); ell(0, 6, 92 * o.s, 14 * o.s); paint('#000', null); g.restore();
+  g.translate(0, -air); g.scale(o.s * (1 + (o.sq || 0)), o.s * (1 - (o.sq || 0)));
+  g.scale(FK, FK); g.translate(-420, -895);
+  const wk = o.walk ? Math.sin(t * 9) : 0, bob = o.walk ? Math.abs(Math.sin(t * 9)) * -12 : Math.sin(t * 2.6) * 3;
+  // legs (loose light-blue jeans) + pink shoes
+  for (const s of [-1, 1]) {
+    const lift = o.walk ? Math.max(0, s * wk) * 26 : 0;
+    g.save(); g.translate(0, -lift);
+    if (s < 0) {
+      fp('legL', 'M340,680 L328,880 Q368,892 410,880 L418,700Z', F.jean, F.jeanLine, 7);
+      line(392, 700, 392, 875, 'rgba(110,156,201,0.5)', 10);
+      g.save(); g.translate(372, 790); g.rotate(-0.21);
+      fp('fly', 'M0,0 C-30,-34 -38,-4 -22,6 C-36,14 -24,32 0,10 C24,32 36,14 22,6 C38,-4 30,-34 0,0Z', F.fly, F.flyLine, 2.5);
+      line(0, -8, 0, 16, '#8A3C76', 4); circ(-14, -8, 4); paint('rgba(255,255,255,0.8)', null); circ(14, -8, 4); paint('rgba(255,255,255,0.8)', null);
+      g.restore();
+      fp('shoeL', 'M318,882 Q330,860 372,866 Q412,870 412,892 Q365,905 318,896Z', F.shoe, F.shoeSh, 6);
+    } else {
+      fp('legR', 'M422,700 L430,880 Q472,892 512,880 L500,680Z', F.jean, F.jeanLine, 7);
+      line(490, 700, 496, 875, 'rgba(110,156,201,0.5)', 10);
+      fp('shoeR', 'M430,892 Q430,870 470,866 Q512,860 524,882 L524,896 Q477,905 430,892Z', F.shoe, F.shoeSh, 6);
+    }
+    g.restore();
+  }
+  g.translate(0, bob);
+  // long modest tunic
+  fp('tunic', 'M330,505 Q420,488 510,505 L548,712 Q420,736 292,712Z', F.top, F.line, 8);
+  fp('hem', 'M300,700 Q420,722 540,700 L545,712 Q420,734 296,712Z', F.topSh, null);
+  fp('tunSh', 'M510,520 L540,705 Q510,712 500,620Z', F.topSh, null);
+  circ(420, 640, 24); paint(F.smiley, '#E0A800', 3);                                   // smiley print
+  circ(412, 634, 3); paint('#7A4A00', null); circ(428, 634, 3); paint('#7A4A00', null);
+  g.beginPath(); g.moveTo(410, 646); g.quadraticCurveTo(420, 656, 430, 646); paint(null, '#7A4A00', 3);
+  heart(378, 668, 18); paint(F.hij, null); heart(462, 600, 14); paint(F.hij, null);
+  // arms (behind the hijab drape)
+  fatimaArm(-1, o.armL || 0); fatimaArm(1, o.armR || 0);
+  // head + hijab
+  g.save(); g.translate(420, 470); g.rotate(o.headTilt || 0); g.translate(-420, -470);
+  fp('hijBack', 'M300,330 C295,195 545,195 540,330 C548,420 545,480 530,545 Q420,575 310,545 C295,480 292,420 300,330Z', F.hijSh, F.line, 8);
+  fp('face', 'M325,330 C325,250 515,250 515,330 C515,400 470,455 420,455 C370,455 325,400 325,330Z', F.skin, F.line, 5);
+  fp('faceSh', 'M330,370 Q340,440 420,452 Q370,430 345,370Z', 'rgba(191,132,92,0.5)', null);
+  fp('hijFrame', 'M300,345 C295,205 545,205 540,345 C545,420 520,470 500,500 Q470,470 505,420 C520,380 515,300 500,275 C470,235 370,235 340,275 C325,300 320,380 335,420 C370,470 340,500 340,500 C320,470 296,420 300,345Z', F.hij, F.line, 8);
+  fp('band', 'M340,268 Q420,228 500,268', null, F.band, 12);
+  fp('hijHi', 'M318,300 Q326,246 382,226', null, F.hijHi, 10);
+  fp('drape', 'M330,430 Q420,500 510,430 Q545,480 548,540 Q420,590 292,540 Q295,480 330,430Z', F.hij, F.line, 8);
+  fp('fold1', 'M345,470 Q420,520 495,470', null, F.hijSh, 5);
+  fp('fold2', 'M380,500 Q420,530 460,500', null, 'rgba(122,77,176,0.7)', 4);
+  ell(368, 392, 20, 11); paint(F.blush, null); ell(472, 392, 20, 11); paint(F.blush, null);
+  fatimaEye(380, o); fatimaEye(460, o);
+  const br = o.brow || 0;   // brows: + raises (surprised), - tilts inner ends up (sad)
+  for (const s of [-1, 1]) {
+    g.save(); g.translate(420 + s * 40, 308 - br * 9); g.rotate(s * (br < 0 ? 0.25 : -0.04));
+    g.beginPath(); g.moveTo(-18, 4); g.quadraticCurveTo(0, -8, 18, 4); paint(null, F.line, 8); g.restore();
+  }
+  g.beginPath(); g.moveTo(416, 372); g.quadraticCurveTo(420, 384, 426, 378); paint(null, F.skinSh, 4);   // nose
+  // mouth: open shape ONLY while speaking; still shape otherwise
+  const m = clamp(o.mouth || 0), sm = o.smile === undefined ? 1 : o.smile;
+  if (m > 0.08) {
+    g.beginPath(); g.moveTo(400, 404); g.quadraticCurveTo(421, 404 + 6 * Math.max(0, sm), 442, 404); g.quadraticCurveTo(421, 410 + m * 30, 400, 404); g.closePath(); paint('#B84A5A', F.line, 3.5);
+    ell(421, 408 + m * 18, 10, Math.max(2, m * 6)); paint('#F08A9A', null);
+  } else {
+    g.beginPath(); g.moveTo(398, 408); g.quadraticCurveTo(421, 408 + 20 * sm, 444, 408); paint(null, F.line, 4.5);
+  }
+  g.restore();
+  g.restore();
+}
+
+const blinkAt = (t, k0) => { const P = 3.4, k = Math.floor((t + k0) / P), bt = k * P + hash(k + 7 + k0 * 10) * 2.2 - k0; const d = Math.abs(t - bt - 0.07); return d < 0.07 ? 1 - d / 0.07 : 0; };
+// ===== Animals in the Qur'an — Ep1 The Bee: art (pure functions of time) =====
+const OUTL = '#3b2a4f';
+function grad(x0, y0, x1, y1, stops) { const gr = g.createLinearGradient(x0, y0, x1, y1); stops.forEach(([p, c]) => gr.addColorStop(p, c)); return gr; }
+function rgrad(x, y, r0, r1, stops) { const gr = g.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(([p, c]) => gr.addColorStop(p, c)); return gr; }
+
+// ---------- sky, sun, clouds, hills ----------
+function sky(top, bot, h = H) { g.fillStyle = grad(0, 0, 0, h, [[0, top], [1, bot]]); g.fillRect(0, 0, W, h); }
+function sun(x, y, r, t, col = '#FFE066') {
+  g.save(); g.globalAlpha = 0.25; circ(x, y, r * 1.9 + Math.sin(t * 2) * 6); paint(col, null); g.restore();
+  g.save(); g.translate(x, y); g.rotate(t * 0.15); for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); rr(-6, r + 14, 12, 34, 6); paint(col, null); } g.restore();
+  circ(x, y, r); paint(col, '#F5B700', 5);
+}
+function cloud(x, y, s, a = 1) { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); g.beginPath(); g.arc(-60, 10, 40, Math.PI * 0.5, Math.PI * 1.5); g.arc(-15, -25, 55, Math.PI, Math.PI * 2); g.arc(50, -5, 45, Math.PI * 1.3, Math.PI * 0.5); g.closePath(); paint('#FFFFFF', 'rgba(150,170,210,0.5)', 4); g.restore(); }
+function clouds(t, y0 = 140) { for (let i = 0; i < 5; i++) { const x = ((i * 470 + t * (14 + i * 3)) % 2400) - 240; cloud(x, y0 + (i % 3) * 55, 0.8 + (i % 2) * 0.35, 0.95); } }
+function hills(y, c1, c2) {
+  g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= W; x += 40) g.lineTo(x, y - 60 - 50 * Math.sin(x / 260) - 30 * Math.sin(x / 120 + 1)); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); paint(c1, null);
+  g.beginPath(); g.moveTo(0, y + 70); for (let x = 0; x <= W; x += 40) g.lineTo(x, y + 40 - 35 * Math.sin(x / 300 + 2) - 20 * Math.sin(x / 90)); g.lineTo(W, H); g.lineTo(0, H); g.closePath(); paint(c2, null);
+}
+function grassTufts(y, t, n = 40, col = '#3E9F3A') { for (let i = 0; i < n; i++) { const R = rng(i + 90), x = R() * W, yy = y + R() * 120, sw = Math.sin(t * 1.8 + i) * 4; g.beginPath(); g.moveTo(x - 10, yy); g.quadraticCurveTo(x - 6 + sw, yy - 26, x - 2 + sw * 1.5, yy - 34); g.moveTo(x, yy); g.quadraticCurveTo(x + 2 + sw, yy - 30, x + 6 + sw * 1.5, yy - 42); g.moveTo(x + 10, yy); g.quadraticCurveTo(x + 8 + sw, yy - 22, x + 14 + sw, yy - 28); paint(null, col, 5); } }
+
+
+const LOGO = new Image(); LOGO.onload = () => { window.LOGO_READY = true; }; LOGO.src = window.LOGO_SRC;
+// ---------- flowers ----------
+const FCOL = [['#FF6FA8', '#FFD84D'], ['#FFFFFF', '#FFC21A'], ['#9B6BD0', '#FFE680'], ['#FF8A3D', '#7A3B12'], ['#FF4D5E', '#FFD84D'], ['#5AB4FF', '#FFF2A8']];
+function flower(x, y, h, k, t, s = 1) {
+  const sw = Math.sin(t * 1.6 + k * 1.3) * 0.05;
+  g.save(); g.translate(x, y); g.scale(s, s); g.rotate(sw);
+  g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(10, -h * 0.5, 0, -h); paint(null, '#2F8F3A', 9);
+  g.save(); g.translate(4, -h * 0.4); g.rotate(-0.7); ell(22, 0, 26, 11); paint('#4CBF4A', '#2F8F3A', 3); g.restore();
+  g.save(); g.translate(2, -h * 0.62); g.rotate(0.6 + Math.PI); ell(20, 0, 22, 9); paint('#4CBF4A', '#2F8F3A', 3); g.restore();
+  g.translate(0, -h); const [pc, cc] = FCOL[k % FCOL.length]; const np = 6 + (k % 3);
+  for (let i = 0; i < np; i++) { g.save(); g.rotate(i * Math.PI * 2 / np + k); ell(0, -27, 15, 27); paint(pc, OUTL, 3.5); g.restore(); }
+  circ(0, 0, 16); paint(cc, OUTL, 3.5); for (let i = 0; i < 5; i++) { circ(Math.cos(i * 1.3) * 7, Math.sin(i * 1.3) * 7, 2.4); paint('rgba(120,60,0,0.45)', null); }
+  g.restore();
+}
+function flowerBed(y, t, n, x0 = 0, x1 = W, seed = 3, s = 1) { for (let i = 0; i < n; i++) { const R = rng(i + seed * 50); flower(x0 + (x1 - x0) * (i + R() * 0.6) / n, y + R() * 50, 90 + R() * 80, i + seed, t, s * (0.85 + R() * 0.3)); } }
+
+// ===== Animals in the Qur'an — Ep9 The She-Camel: desert art =====
+function palm(x, y, s, t) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.moveTo(-18, 0); g.quadraticCurveTo(-40, -250, 20, -480); g.lineTo(50, -476); g.quadraticCurveTo(10, -250, 22, 0); g.closePath(); paint('#B98252', OUTL, 6);
+  for (let i = 0; i < 9; i++) line(-28 + i * 1, -50 - i * 48, 22 + i * 3, -54 - i * 48, 'rgba(59,42,79,0.35)', 4);
+  g.translate(36, -478);
+  for (let i = 0; i < 7; i++) { const a = -Math.PI + i * Math.PI / 6 + Math.sin(t * 1.2 + i) * 0.05; g.save(); g.rotate(a); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(110, -60, 230, 40); g.quadraticCurveTo(110, -10, 0, 18); g.closePath(); paint(i % 2 ? '#3E9F3A' : '#57B947', OUTL, 5); g.restore(); }
+  circ(-10, 14, 18); paint('#7A4B22', OUTL, 4); circ(18, 20, 18); paint('#8A5526', OUTL, 4);
+  g.restore();
+}
+// front water layer to hide the lower part of a whale at the surface
+// ===================== Ep9 The She-Camel of Prophet Salih — art =====================
+// She-camel faces right (dir=1). Body side view, head turned toward the viewer (one eye each side of the nose).
+const CAM = { body: '#D9A35F', light: '#ECC68E', dark: '#B5793A', pad: '#8A5A2E' };
+const CALF = { body: '#E8C08A', light: '#F6DDB4', dark: '#C8955A', pad: '#9C6A3A' };
+function CAMELBLINK(t, k) { const P = 3.1, n = Math.floor((t + k) / P), bt = n * P + hash(n * 3 + 11 + k * 7) * 1.8 - k, d = Math.abs(t - bt - 0.08); return d < 0.08 ? 1 - d / 0.08 : 0; }
+function camelLeg(x, y0, len, ang, C, front) {
+  g.save(); g.translate(x, y0); g.rotate(ang);
+  const k = len * 0.55;
+  g.beginPath(); g.moveTo(-40, -40); g.bezierCurveTo(-42, k * 0.4, -18, k * 0.8, -13, k); g.lineTo(13, k); g.bezierCurveTo(20, k * 0.75, 40, k * 0.35, 38, -40); g.closePath(); paint(C.body, OUTL, 5);
+  g.beginPath(); g.moveTo(-10, k); g.quadraticCurveTo(-12, len * 0.8, -9, len - 6); g.lineTo(9, len - 6); g.quadraticCurveTo(12, len * 0.8, 10, k); g.closePath(); paint(C.body, OUTL, 4.5);
+  ell(0, k, 16, 13); paint(C.dark, OUTL, 4);
+  g.beginPath(); g.moveTo(-30, len + 6); g.quadraticCurveTo(-30, len - 16, 0, len - 14); g.quadraticCurveTo(34, len - 16, 36, len + 6); g.closePath(); paint(C.pad, OUTL, 4); line(4, len - 10, 4, len + 4, 'rgba(59,42,79,0.5)', 3);
+  g.restore();
+}
+function camelHead(C, o) {
+  const bl = o.blink || 0, chew = o.chew ? Math.sin(o.t * 9) * 4 : 0, lash = o.lashes || 0;
+  // ears
+  for (const sx of [-1, 1]) { g.save(); g.translate(sx * 52, -48); g.rotate(sx * (0.5 + Math.sin(o.t * 1.3 + sx) * 0.08)); ell(0, 0, 13, 22); paint(C.body, OUTL, 4); ell(0, 2, 6, 13); paint(C.pad, null); g.restore(); }
+  // head + long muzzle (front view)
+  g.beginPath(); g.moveTo(-50, -60); g.quadraticCurveTo(0, -92, 50, -60); g.quadraticCurveTo(62, -10, 44, 40); g.quadraticCurveTo(40, 96, 0, 104 + chew * 0.3); g.quadraticCurveTo(-40, 96, -44, 40); g.quadraticCurveTo(-62, -10, -50, -60); g.closePath();
+  paint(grad(0, -90, 0, 104, [[0, C.body], [1, C.light]]), OUTL, 5);
+  // tuft of hair on top
+  for (let i = 0; i < 5; i++) { ell(-20 + i * 10, -78 - (i % 2) * 6, 9, 12, (i - 2) * 0.3); paint(C.dark, null); }
+  // muzzle
+  ell(0, 62 + chew * 0.2, 36, 34); paint(C.light, OUTL, 4);
+  // nostrils (slits that can close)
+  const ns = o.nose === undefined ? 1 : o.nose;
+  for (const sx of [-1, 1]) { g.save(); g.translate(sx * 15, 50); g.rotate(sx * 0.45); ell(0, 0, 9, 2 + 5 * ns); paint(ns > 0.15 ? '#4a2f22' : null, OUTL, 3.5); g.restore(); }
+  // split upper lip + mouth
+  g.beginPath(); g.moveTo(0, 62); g.lineTo(0, 80 + chew * 0.3); paint(null, OUTL, 3.5);
+  g.beginPath(); g.moveTo(-20, 82 + chew * 0.3); g.quadraticCurveTo(0, 94 + chew * 0.5, 20, 82 + chew * 0.3); paint(null, OUTL, 4);
+  // eyes: one each side of the nose, soft lids + long lashes
+  for (const sx of [-1, 1]) {
+    g.save(); g.translate(sx * 27, -16);
+    ell(0, 0, 15, 17); paint('#FFFFFF', OUTL, 4);
+    circ(sx * 1 + (o.lookX || 0) * 4, 3, 9.5); paint('#3a2418', null); circ(sx * 1 + 3, -1, 3.5); paint('#FFFFFF', null);
+    if (bl > 0.02) { g.save(); ell(0, 0, 15, 17); g.clip(); g.fillStyle = C.dark; g.fillRect(-20, -20, 40, 38 * bl); g.restore(); }
+    const ly = lerp(-15, 15, bl);
+    g.beginPath(); g.ellipse(0, ly + 13, 17, 14, 0, Math.PI * 1.08, Math.PI * 1.92); paint(null, OUTL, 6);
+    for (let i = 0; i < 3; i++) { const a = Math.PI * (1.2 + i * 0.3), px = Math.cos(a) * 17, py = ly + 13 + Math.sin(a) * 14; line(px, py, px * 1.35 + sx * 2, py - 10, OUTL, 3.5); }
+    if (lash > 0) { g.save(); g.globalAlpha = lash; for (let i = 0; i < 3; i++) { const a = Math.PI * (1.25 + i * 0.25), px = Math.cos(a) * 17, py = ly + 13 + Math.sin(a) * 14; line(px * 1.1, py - 4, px * 1.6, py - 16, '#6B3E22', 3); } g.restore(); }
+    g.restore();
+  }
+  // cheeks
+  for (const sx of [-1, 1]) { g.save(); g.globalAlpha = 0.25; ell(sx * 34, 18, 10, 7); paint('#FF8E8E', null); g.restore(); }
+}
+// o: {t,x,y,s,dir,walk(0/1),drink 0..1,blink,chew,calf,lashes,nose,look,sign}
+function drawCamel(o) {
+  const C = o.calf ? CALF : CAM, t = o.t, dir = o.dir || 1;
+  const ph = (o.walk ? t * 4.2 : 0) + (o.ph || 0), bob = o.walk ? Math.abs(Math.sin(ph)) * -6 : Math.sin(t * 1.4) * 1.5;
+  g.save(); g.translate(o.x, o.y); g.scale(o.s * dir, o.s); g.translate(0, bob);
+  if (o.sign) { g.save(); g.globalAlpha = 0.35 * o.sign; circ(0, -330, 360); paint(rgrad(0, -330, 40, 360, [[0, 'rgba(255,240,170,1)'], [1, 'rgba(255,240,170,0)']]), null); g.restore(); }
+  const legLen = o.calf ? 250 : 290, top = -legLen;
+  // shadow
+  g.save(); g.globalAlpha = 0.18; ell(10, 6, 220, 22); paint('#000', null); g.restore();
+  const sw = a => o.walk ? Math.sin(ph + a) * 0.32 : 0;
+  // far legs (darker)
+  const far = { body: C.dark, dark: C.dark, pad: C.pad };
+  camelLeg(-110, top + 10, legLen - 8, sw(Math.PI), far); camelLeg(120, top + 10, legLen - 8, sw(0), far);
+  // tail
+  g.save(); g.translate(-185, top - 30); g.rotate(0.25 + Math.sin(t * 2.2) * 0.12); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-18, 60, -8, 120); paint(null, OUTL, 13); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-18, 60, -8, 120); paint(null, C.dark, 7); ell(-8, 128, 11, 20); paint(C.pad, OUTL, 3.5); g.restore();
+  // neck (S-curve) and head: drink lowers the head to the ground
+  const dr = clamp(o.drink || 0), nb = [120, top - 60];
+  const hx = lerp(285, 340, dr) + (o.look || 0) * 6, hy = lerp(top - 215, -60, dr) + (o.walk ? Math.sin(ph * 2) * 5 : Math.sin(t * 1.1) * 3);
+  const c1x = lerp(300, 290, dr), c1y = lerp(top - 40, top - 30, dr), c2x = lerp(250, 380, dr), c2y = lerp(top - 160, top + 60, dr);
+  const BZ = (p, a, b, c, d) => (1 - p) ** 3 * a + 3 * (1 - p) ** 2 * p * b + 3 * (1 - p) * p * p * c + p ** 3 * d, NP = 28, pts = [];
+  for (let i = 0; i <= NP; i++) { const p = i / NP; pts.push([BZ(p, nb[0], c1x, c2x, hx), BZ(p, nb[1], c1y, c2y, hy), lerp(52, 30, p)]); }
+  for (const [px, py, r] of pts) { circ(px, py, r + 5); paint(OUTL, null); }
+  for (const [px, py, r] of pts) { circ(px, py, r); paint(C.body, null); }
+  g.save(); g.globalAlpha = 0.35; for (const [px, py, r] of pts) { circ(px + r * 0.25, py + r * 0.3, r * 0.45); paint(C.light, null); } g.restore();
+  // near legs
+  camelLeg(-140, top + 8, legLen, sw(0), C); camelLeg(150, top + 8, legLen, sw(Math.PI), C);
+  // body + hump
+  const hh = o.calf ? 70 : 125;
+  g.beginPath(); g.moveTo(-190, top - 30);
+  g.quadraticCurveTo(-200, top - 110, -120, top - 125);
+  g.bezierCurveTo(-90, top - 125 - hh, 40, top - 125 - hh, 70, top - 120);
+  g.quadraticCurveTo(150, top - 115, 175, top - 75);
+  g.quadraticCurveTo(195, top - 20, 150, top + 20);
+  g.quadraticCurveTo(0, top + 55, -150, top + 25);
+  g.quadraticCurveTo(-200, top + 5, -190, top - 30); g.closePath();
+  paint(grad(0, top - 125 - hh, 0, top + 50, [[0, C.body], [0.7, C.body], [1, C.light]]), OUTL, 6);
+  // soft fur texture + hump highlight
+  g.save(); g.globalAlpha = 0.22; ell(-30, top - 140 - hh * 0.45, 70, hh * 0.32, -0.1); paint('#FFF3D6', null); g.restore();
+  for (let i = 0; i < 6; i++) { const R = rng(i + 41); g.beginPath(); const fx = -150 + R() * 280, fy = top - 60 + R() * 60; g.moveTo(fx, fy); g.quadraticCurveTo(fx + 8, fy + 6, fx + 16, fy); paint(null, 'rgba(120,70,30,0.35)', 3); }
+  g.save(); g.translate(hx, hy); g.scale(dir, 1); g.scale(o.calf ? 0.82 : 0.8, o.calf ? 0.82 : 0.8); g.rotate(lerp(0, 0.25, dr) * dir);
+  camelHead(C, o); g.restore();
+  g.restore();
+}
+// ---------- desert world ----------
+function desertSky(t, hz = 600, a = '#8FD3FF', b = '#FFF1CC') { g.fillStyle = grad(0, 0, 0, hz, [[0, a], [1, b]]); g.fillRect(0, 0, W, hz + 4); }
+function dunes(t, y = 640, cols = ['#F2C276', '#E9AE5C', '#DA9A47']) {
+  cols.forEach((c, k) => { const yy = y + k * 90; g.beginPath(); g.moveTo(0, H); g.lineTo(0, yy); for (let x = 0; x <= W; x += 40) g.lineTo(x, yy - 40 * Math.sin(x / (420 - k * 60) + k * 2.1) - 22 * Math.sin(x / 170 + k)); g.lineTo(W, H); g.closePath(); paint(c, null);
+    g.save(); g.globalAlpha = 0.25; g.beginPath(); for (let x = 0; x <= W; x += 40) g.lineTo(x, yy + 8 - 40 * Math.sin(x / (420 - k * 60) + k * 2.1) - 22 * Math.sin(x / 170 + k)); paint(null, '#FFF3D6', 5); g.restore(); });
+  // sand ripples
+  g.save(); g.globalAlpha = 0.25; for (let i = 0; i < 26; i++) { const R = rng(i + 70), x = R() * W, yy = y + 140 + R() * 300; g.beginPath(); g.moveTo(x - 50, yy); g.quadraticCurveTo(x, yy - 10, x + 50, yy); paint(null, '#B97D3E', 4); } g.restore();
+}
+function farMountains(y, col = '#C98A5C', col2 = '#B3714A') {
+  g.beginPath(); g.moveTo(0, y); [[0, 40], [160, -120], [300, -40], [470, -190], [640, -60], [820, -150], [1000, -30], [1200, -170], [1400, -60], [1600, -200], [1780, -70], [1920, -130], [1920, 40]].forEach(([x, dy]) => g.lineTo(x, y + dy)); g.lineTo(1920, y + 60); g.lineTo(0, y + 60); g.closePath(); paint(col, null);
+  g.save(); g.globalAlpha = 0.45; g.beginPath(); g.moveTo(470, y - 190); g.lineTo(560, y - 60); g.lineTo(470, y - 40); g.closePath(); paint(col2, null); g.beginPath(); g.moveTo(1600, y - 200); g.lineTo(1700, y - 70); g.lineTo(1600, y - 50); g.closePath(); paint(col2, null); g.restore();
+}
+function desert(t, o = {}) {
+  desertSky(t, 700, o.a || '#8FD3FF', o.b || '#FFF1CC'); sun(o.sx || 1560, o.sy || 170, 70, t, o.sun || '#FFE066');
+  for (let i = 0; i < 3; i++) cloud(((i * 700 + t * 10) % 2400) - 240, 150 + i * 40, 0.7, 0.8);
+  farMountains(620); dunes(t, o.y || 680);
+}
+function well(x, y, s, t, water = 1) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  // posts + bar + rope + bucket
+  rr(-130, -260, 26, 260, 8); paint('#9A6A3C', OUTL, 5); rr(104, -260, 26, 260, 8); paint('#9A6A3C', OUTL, 5); rr(-150, -280, 300, 30, 12); paint('#B98252', OUTL, 5);
+  line(0, -250, 0, -150 + Math.sin(t * 1.5) * 6, '#7A5530', 5); rr(-26, -150 + Math.sin(t * 1.5) * 6, 52, 44, 8); paint('#9A6A3C', OUTL, 4);
+  // stone ring
+  g.beginPath(); g.ellipse(0, -40, 150, 40, 0, 0, Math.PI * 2); paint('#2E6FA8', OUTL, 5);
+  if (water) { g.save(); g.globalAlpha = 0.6; ell(-30 + Math.sin(t * 2) * 10, -44, 40, 8); paint('#BFE6FF', null); g.restore(); }
+  g.beginPath(); g.moveTo(-150, -40); g.lineTo(-150, 40); g.quadraticCurveTo(0, 90, 150, 40); g.lineTo(150, -40); g.quadraticCurveTo(0, 10, -150, -40); g.closePath(); paint('#C9B49A', OUTL, 5);
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) { rr(-140 + i * 48 + (j % 2) * 22, -20 + j * 32 + Math.sin(i) * 3, 42, 26, 8); paint(j ? '#B5A086' : '#D8C6AE', 'rgba(59,42,79,0.6)', 3); }
+  g.restore();
+}
+function trough(x, y, s, t) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.moveTo(-160, -60); g.lineTo(160, -60); g.lineTo(130, 0); g.lineTo(-130, 0); g.closePath(); paint('#9A6A3C', OUTL, 5);
+  g.beginPath(); g.ellipse(0, -60, 158, 16, 0, 0, Math.PI * 2); paint('#4FB3EA', OUTL, 4);
+  g.save(); g.globalAlpha = 0.6; ell(-40 + Math.sin(t * 2) * 20, -62, 50, 5); paint('#E6F7FF', null); g.restore();
+  g.restore();
+}
+function rockHomes(x, y, s, t, mood = 0) {
+  // homes carved in a rocky mountain, nobody drawn
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.moveTo(-320, 0); g.lineTo(-260, -220); g.lineTo(-120, -300); g.lineTo(40, -260); g.lineTo(180, -320); g.lineTo(320, -160); g.lineTo(340, 0); g.closePath(); paint(mood ? '#A67B66' : '#D08C5E', OUTL, 6);
+  g.save(); g.globalAlpha = 0.3; g.beginPath(); g.moveTo(-120, -300); g.lineTo(-60, -40); g.lineTo(-200, 0); g.closePath(); paint('#8E4F2E', null); g.restore();
+  const doors = [[-200, -60], [-90, -150], [40, -70], [160, -180], [230, -60], [-30, -230]];
+  for (const [dx, dy] of doors) { g.beginPath(); g.moveTo(dx - 26, dy + 30); g.lineTo(dx - 26, dy - 4); g.quadraticCurveTo(dx, dy - 36, dx + 26, dy - 4); g.lineTo(dx + 26, dy + 30); g.closePath(); paint('#5A3424', OUTL, 4); rr(dx - 36, dy + 26, 72, 10, 4); paint('#E0A878', OUTL, 3); }
+  g.restore();
+}
+function bucket(x, y, s, full = 1) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.moveTo(-40, -60); g.lineTo(40, -60); g.lineTo(30, 0); g.lineTo(-30, 0); g.closePath(); paint('#5AB4FF', OUTL, 4);
+  g.beginPath(); g.ellipse(0, -60, 40, 9, 0, 0, Math.PI * 2); paint(full ? '#BFE9FF' : '#3E8FD0', OUTL, 4);
+  g.beginPath(); g.moveTo(-38, -58); g.quadraticCurveTo(0, -110, 38, -58); paint(null, OUTL, 4);
+  g.restore();
+}
+function waterDrop(x, y, s, col = '#4FB3EA') { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(0, -60); g.bezierCurveTo(30, -20, 44, 0, 44, 22); g.arc(0, 22, 44, 0, Math.PI); g.bezierCurveTo(-44, 0, -30, -20, 0, -60); g.closePath(); paint(col, OUTL, 5); ell(-14, 10, 8, 14, -0.3); paint('rgba(255,255,255,0.7)', null); g.restore(); }
+function crossOut(x, y, r) { g.save(); g.translate(x, y); line(-r, -r, r, r, '#FF4D5E', r * 0.22); line(r, -r, -r, r, '#FF4D5E', r * 0.22); g.restore(); }
+function fatBlobs(x, y, s, t) { g.save(); g.translate(x, y); g.scale(s, s); for (let i = 0; i < 9; i++) { const R = rng(i + 5); ell(-90 + R() * 180, -40 + R() * 80 + Math.sin(t * 2 + i) * 3, 26 + R() * 16, 22 + R() * 12); paint(i % 2 ? '#FFE27A' : '#FFD24D', '#D9A520', 3); } g.restore(); }
+function sandStorm(t, a, x0 = 700) {
+  if (a <= 0) return; g.save(); g.globalAlpha = 0.35 * a; g.fillStyle = '#E9B46A'; g.fillRect(0, 0, W, H); g.restore();
+  g.save(); g.globalAlpha = a;
+  for (let i = 0; i < 120; i++) { const R = rng(i + 300), sp = 500 + R() * 700, x = W - ((t * sp + R() * 2600) % 2600) + 300, y = R() * H; line(x, y, x + 30 + R() * 50, y - 4, 'rgba(201,138,70,0.6)', 3 + R() * 3); }
+  for (let k = 0; k < 4; k++) { const y = 200 + k * 220; g.beginPath(); for (let x = 0; x <= W; x += 30) g.lineTo(x, y + Math.sin(x * 0.006 + t * 4 + k) * 40); paint(null, 'rgba(255,240,210,0.5)', 10); }
+  g.restore();
+}
+function footPrint(x, y, s, a = 1) { g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(s, s); ell(0, 0, 34, 26); paint('rgba(150,95,45,0.35)', null); ell(-12, -2, 12, 18); paint('rgba(150,95,45,0.25)', null); ell(12, -2, 12, 18); paint('rgba(150,95,45,0.25)', null); g.restore(); }
+function fountain(x, y, s, t, on = 0) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  rr(-40, -260, 80, 260, 16); paint('#9FB8C9', OUTL, 5); rr(-90, -300, 180, 50, 24); paint('#C4D6E2', OUTL, 5); circ(0, -300, 14); paint('#7E97A8', OUTL, 4);
+  if (on > 0) { g.save(); g.globalAlpha = on; g.beginPath(); g.moveTo(0, -310); g.quadraticCurveTo(-30, -400, -70, -310); paint(null, '#6EC6FF', 12); g.beginPath(); g.moveTo(0, -310); g.quadraticCurveTo(-30, -400, -70, -310); paint(null, '#DFF4FF', 4); for (let i = 0; i < 3; i++) { const q = (t * 2 + i / 3) % 1; circ(-70 + q * 10, -310 + q * 20, 5); paint('#6EC6FF', null); } g.restore(); }
+  g.restore();
+}
+function bowl(x, y, s, full = 0) { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(-70, -36); g.lineTo(70, -36); g.quadraticCurveTo(64, 0, 0, 0); g.quadraticCurveTo(-64, 0, -70, -36); g.closePath(); paint('#FF8FB1', OUTL, 5); g.beginPath(); g.ellipse(0, -36, 70, 12, 0, 0, Math.PI * 2); paint(full > 0 ? '#7FD0FF' : '#E66A92', OUTL, 4); g.restore(); }
+function waterCup(x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); g.moveTo(-34, -80); g.lineTo(34, -80); g.lineTo(26, 0); g.lineTo(-26, 0); g.closePath(); paint('#FFD84D', OUTL, 4); g.beginPath(); g.ellipse(0, -80, 34, 8, 0, 0, Math.PI * 2); paint('#7FD0FF', OUTL, 3); g.restore(); }
+function parkBG(t) {
+  sky('#8ED8FF', '#E8F8FF', 700); sun(1680, 160, 64, t); clouds(t, 130);
+  hills(640, '#8ADF66', '#6CCB4F'); g.fillStyle = '#7ACB5A'; g.fillRect(0, 820, W, 260); grassTufts(840, t, 40, '#4E9F3A');
+  // shady tree + bench
+  g.save(); g.translate(1720, 860); rr(-24, -300, 48, 300, 14); paint('#8A5A2E', OUTL, 5); for (const [cx, cy, r] of [[-90, -330, 120], [80, -350, 130], [0, -440, 130]]) { circ(cx, cy, r); paint('#4CBF4A', OUTL, 5); } g.restore();
+  rr(1320, 760, 260, 24, 10); paint('#C98A4E', OUTL, 4); rr(1340, 784, 18, 60, 6); paint('#8A5A2E', OUTL, 4); rr(1544, 784, 18, 60, 6); paint('#8A5A2E', OUTL, 4);
+}
+// next-episode clue: a fly and a mosquito silhouette (tiny flying insects)
+function flySil(x, y, s, t) { g.save(); g.translate(x, y); g.scale(s, s); const C = '#3b2a4f'; g.save(); g.globalAlpha = 0.45; ell(-26, -34, 34, 18, -0.5 + Math.sin(t * 40) * 0.2); paint('#BFD8F0', C, 3); ell(26, -34, 34, 18, 0.5 - Math.sin(t * 40) * 0.2); paint('#BFD8F0', C, 3); g.restore(); ell(0, 0, 30, 40); paint(C, null); circ(0, -44, 22); paint(C, null); for (const sx of [-1, 1]) { circ(sx * 14, -50, 11); paint('#7A2E2E', null); for (let i = 0; i < 3; i++) line(sx * 20, -10 + i * 16, sx * 46, 4 + i * 18, C, 4); } g.restore(); }
+function mosqSil(x, y, s, t) { g.save(); g.translate(x, y); g.scale(s, s); const C = '#3b2a4f'; g.save(); g.globalAlpha = 0.45; ell(-20, -20, 40, 12, -0.4 + Math.sin(t * 50) * 0.25); paint('#D8E8F6', C, 3); ell(20, -20, 40, 12, 0.4 - Math.sin(t * 50) * 0.25); paint('#D8E8F6', C, 3); g.restore(); ell(0, 20, 10, 48); paint(C, null); circ(0, -34, 13); paint(C, null); line(0, -40, 0, -80, C, 4); for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) line(sx * 6, -8 + i * 12, sx * 70, 30 + i * 30, C, 3); g.restore(); }
+// transition: a warm sand gust sweeps across
+function sandWipe(t, tc) {
+  const p = (t - tc) / 0.45; if (p <= -1 || p >= 1) return;
+  const xB = lerp(-100, 4540, (p + 1) / 2), xA = xB - 2600, edge = (x0, y) => x0 + Math.sin(y * 0.01 + t * 6) * 70;
+  g.save(); g.beginPath(); for (let y = 0; y <= H; y += 40) g.lineTo(edge(xB, y), y); for (let y = H; y >= 0; y -= 40) g.lineTo(edge(xA, y), y); g.closePath(); g.clip();
+  g.fillStyle = grad(0, 0, 0, H, [[0, '#FFD98A'], [1, '#E39B45']]); g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 40; i++) { const R = rng(i + 23), x = xA + R() * 2600, y = R() * H; g.beginPath(); g.moveTo(x - 60, y); g.quadraticCurveTo(x, y - 18, x + 60, y); paint(null, 'rgba(255,248,225,0.7)', 6); }
+  g.restore();
+  for (const x0 of [xA, xB]) { g.beginPath(); for (let y = 0; y <= H; y += 40) g.lineTo(edge(x0, y), y); paint(null, '#FFF3D6', 22); }
+}
+
+(function () {
+const $ = id => document.getElementById(id);
+$('logo').src = window.LOGO_SRC; $('logo2').src = window.LOGO_SRC;
+// ---------- sound effects only (Web Audio, no music, no voices) ----------
+let AC = null;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+function tone(type, f0, f1, dur, vol, delay = 0) { const a = ac(); if (!a) return; const t = a.currentTime + delay, o = a.createOscillator(), gn = a.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur); gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + 0.01); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(gn).connect(a.destination); o.start(t); o.stop(t + dur + 0.02); }
+function stomp(vol = 0.25, delay = 0) { tone('sine', 120, 45, 0.3, vol, delay); }
+function buzz(dur = 0.7, vol = 0.07, delay = 0) { const a = ac(); if (!a) return; const t = a.currentTime + delay, o = a.createOscillator(), lfo = a.createOscillator(), lg = a.createGain(), f = a.createBiquadFilter(), gn = a.createGain(); o.type = 'sawtooth'; o.frequency.value = 225; lfo.frequency.value = 6; lg.gain.value = 14; lfo.connect(lg).connect(o.frequency); f.type = 'lowpass'; f.frequency.value = 900; gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol, t + 0.08); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(f).connect(gn).connect(a.destination); o.start(t); lfo.start(t); o.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05); }
+const SFX = {
+  click: () => tone('sine', 900, 600, 0.08, 0.15),
+  good: () => { tone('sine', 420, 1500, 0.16, 0.3); tone('triangle', 1200, 900, 0.06, 0.12, 0.12); },
+  bad: () => { tone('square', 180, 110, 0.22, 0.08); },
+  pop: () => tone('sine', 500, 1600, 0.12, 0.25),
+  party: () => { for (let i = 0; i < 10; i++) tone('sine', 400 + Math.random() * 300, 1400 + Math.random() * 600, 0.12, 0.18, i * 0.09); }
+};
+// ---------- pictures ----------
+const W0 = 600;
+function ring(x, y, r, t) { g.save(); g.setLineDash([16, 12]); g.lineDashOffset = -t * 40; circ(x, y, r + Math.sin(t * 5) * 6); paint(null, '#FF5C8A', 10); g.restore(); }
+function drawPicG(w, t) {
+  const sky6 = (a = '#8FD3FF', b = '#FFF1CC') => { g.fillStyle = grad(0, 0, 0, 380, [[0, a], [1, b]]); g.fillRect(0, 0, 600, 600); };
+  const sand6 = (y = 420) => { g.fillStyle = '#EDB866'; g.beginPath(); g.moveTo(0, 600); g.lineTo(0, y); g.quadraticCurveTo(200, y - 40, 360, y); g.quadraticCurveTo(480, y + 30, 600, y - 10); g.lineTo(600, 600); g.closePath(); g.fill(); };
+  if (w === 'camel') { sky6(); sun(500, 90, 40, t); sand6(); drawCamel({ t, x: 270, y: 560, s: 0.62, blink: CAMELBLINK(t, 0) }); }
+  if (w === 'hump') { sky6('#FFE0A8', '#FFF6E4'); sand6(470); drawCamel({ t, x: 300, y: 640, s: 0.78, blink: CAMELBLINK(t, 1) }); g.save(); g.globalAlpha = 0.6 + 0.4 * Math.sin(t * 4); ell(250, 175, 135, 95); paint(null, '#FF4D5E', 10); g.restore(); }
+  if (w === 'calf') { sky6('#BDE7FF', '#FFF6E4'); sand6(450); drawCamel({ t, x: 280, y: 560, s: 0.82, calf: 1, blink: CAMELBLINK(t, 2) }); }
+  if (w === 'desert') { sky6(); sun(470, 110, 50, t); g.save(); g.scale(600 / 1920, 600 / 1920); g.translate(0, 900); farMountains(620); dunes(t, 680); g.restore(); g.fillStyle = '#E9AE5C'; g.fillRect(0, 520, 600, 80); g.beginPath(); g.moveTo(0, 600); g.lineTo(0, 330); g.quadraticCurveTo(150, 260, 300, 330); g.quadraticCurveTo(450, 400, 600, 300); g.lineTo(600, 600); g.closePath(); paint('#F2C276', null); g.beginPath(); g.moveTo(0, 600); g.lineTo(0, 450); g.quadraticCurveTo(200, 380, 380, 450); g.quadraticCurveTo(500, 500, 600, 440); g.lineTo(600, 600); g.closePath(); paint('#DA9A47', null); palm(470, 470, 0.45, t); }
+  if (w === 'sand') { g.fillStyle = grad(0, 0, 0, 600, [[0, '#F7D38E'], [1, '#E3A551']]); g.fillRect(0, 0, 600, 600); for (let i = 0; i < 140; i++) { const R = rng(i + 9); circ(R() * 600, R() * 600, 2 + R() * 4); paint(i % 3 ? '#C98A46' : '#FFF0CC', null); } for (let j = 0; j < 6; j++) { g.beginPath(); for (let x = 0; x <= 600; x += 20) g.lineTo(x, 80 + j * 95 + Math.sin(x * 0.02 + j) * 14); paint(null, 'rgba(160,100,40,0.35)', 6); } g.save(); g.translate(300, 330); ell(0, 60, 170, 50); paint('#E9AE5C', OUTL, 5); g.beginPath(); g.moveTo(-170, 60); g.quadraticCurveTo(-60, -110, 0, -110); g.quadraticCurveTo(70, -110, 170, 60); paint('#F2C276', OUTL, 5); for (let i = 0; i < 4; i++) { const q = (t * 0.8 + i / 4) % 1; circ(-20 + i * 20, -110 + q * 120, 5); paint('#C98A46', null); } g.restore(); }
+}
+const live = new Set();
+function picCanvas(w, cls) { const c = document.createElement('canvas'); c.width = c.height = 300; c.className = cls || ''; c.dataset.w = w; live.add(c); return c; }
+function renderPic(c, t) { const x = c.getContext('2d'); x.setTransform(0.5, 0, 0, 0.5, 0, 0); const keep = g; gSwap(x); drawPicG(c.dataset.w, t); gSwap(keep); }
+// ---------- animated scenes (start/end/certificate) ----------
+const cMain = $('c'), cEnd = $('endc'), cCert = $('certc');
+function scene(ctx, t, cheer) {
+  const keep = g; gSwap(ctx); ctx.setTransform(1520 / 1920, 0, 0, 665 / 840, 0, 0);
+  g.fillStyle = grad(0, 0, 0, 560, [[0, '#9A7BD8'], [0.55, '#F2A6C4'], [1, '#FFE0A8']]); g.fillRect(0, 0, 1920, 560);
+  sun(1600, 150, 60, t, '#FFE066'); for (let i = 0; i < 3; i++) cloud(((i * 600 + t * 20) % 2300) - 200, 100 + i * 40, 0.7, 0.85);
+  farMountains(470, '#C98A7C', '#AE6E64'); dunes(t, 520);
+  well(820, 800, 0.6, t); palm(1820, 800, 0.6, t);
+  const cx = cheer ? 1300 : 1260 + Math.sin(t * 0.4) * 60;
+  drawCamel({ t, x: cx, y: 800, s: 0.55, blink: CAMELBLINK(t, 0), look: -1 });
+  drawCamel({ t, x: cx + 260, y: 805, s: 0.3, calf: 1, ph: 1, blink: CAMELBLINK(t, 2) });
+  if (cheer) sparkles(1300, 260, t, 7, 260);
+  const up = cheer ? { armL: -2.5, armR: -2.5, air: Math.abs(Math.sin(t * 6)) * 16 } : { armR: -2.4 + Math.sin(t * 6) * 0.4 };
+  drawPip({ t, x: 140, y: 820, s: 0.62, mouth: 0, blink: blinkAt(t, 1), lookX: 0.5, lookY: 0, wingL: cheer ? -2.5 : 0.1, wingR: cheer ? -2.5 : 0.1, brow: cheer ? 1 : 0, air: cheer ? Math.abs(Math.sin(t * 6 + 1)) * 16 : 0 });
+  drawFatima(Object.assign({ t, x: 360, y: 820, s: 0.86, mouth: 0, blink: blinkAt(t, 2), lookX: 0.5, armL: 0.1, armR: 0.1, smile: 1 }, up));
+  drawAdam(Object.assign({ t, x: 560, y: 820, s: 0.86, mouth: 0, blink: blinkAt(t, 0), lookX: 0.5, armL: 0.1, armR: 0.1, smile: 1 }, cheer ? up : {}));
+  gSwap(keep);
+}
+function sparkles(x, y, t, n = 5, r = 60) { for (let i = 0; i < n; i++) { const q = ((t * 0.8 + i / n) % 1); g.save(); g.globalAlpha = Math.sin(Math.PI * q); star(x + Math.cos(i * 2.4) * r * q, y - 20 - q * 60 + Math.sin(i * 1.7) * r * 0.4, 14, 6, 4); paint('#FFE066', '#F5B700', 2); g.restore(); } }
+function certArt(t) {
+  const x = cCert.getContext('2d'), keep = g; gSwap(x); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 900, 380);
+  circ(720, 190, 175); paint(rgrad(720, 190, 20, 175, [[0, '#FFF3D6'], [1, '#F2C276']]), '#FFFFFF', 6);
+  g.save(); circ(720, 190, 172); g.clip(); g.fillStyle = grad(0, 20, 0, 370, [[0, '#C9A2E8'], [1, '#FFE0A8']]); g.fillRect(540, 10, 360, 370); g.fillStyle = '#EDB866'; g.fillRect(540, 300, 360, 90); drawCamel({ t, x: 690, y: 330, s: 0.34, blink: 0, look: -1 }); g.restore();
+  drawPip({ t, x: 80, y: 370, s: 0.5, mouth: 0, blink: 0, wingL: -2.5, wingR: -2.5, brow: 1 });
+  drawFatima({ t, x: 230, y: 372, s: 0.72, mouth: 0, blink: 0, armL: -2.5, armR: -2.5, smile: 1 });
+  drawAdam({ t, x: 400, y: 372, s: 0.72, mouth: 0, blink: 0, armL: -2.5, armR: -2.5, smile: 1 });
+  gSwap(keep);
+}
+// ---------- questions ----------
+const WORDS = { camel: ['نَاقَةٌ', 'she-camel'], hump: ['سَنَامٌ', 'hump'], calf: ['حُوَارٌ', 'baby camel'], desert: ['صَحْرَاءُ', 'desert'], sand: ['رَمْلٌ', 'sand'] };
+const KEYS = Object.keys(WORDS);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick3 = k => shuffle([k].concat(shuffle(KEYS.filter(x => x !== k)).slice(0, 2)));
+const FACTS = [
+  ['Which surah tells us about the she-camel of Prophet Salih?', ['Surah Ash-Shams', 'Surah As-Saffat', 'Surah Al-Fil'], 'The she-camel is in Surah Ash-Shams — سُورَةُ الشَّمْسِ'],
+  ['What is the number of Surah Ash-Shams?', ['91', '37', '100'], 'Surah Ash-Shams is surah number 91.'],
+  ['What was the she-camel for the people?', ['A special sign', 'A toy', 'A race camel'], 'The she-camel was a special sign for them.'],
+  ['What did Prophet Salih tell his people?', ['Leave her alone and do not hurt her', 'Ride her every day', 'Hide her water'], 'They were told to leave her alone and not to hurt her (Al-A\'raf 7:73).'],
+  ['How did they share the water?', ['She had her day, and they had their day', 'She never drank', 'They drank it all'], 'She had her own day to drink, and the people had theirs (Ash-Shu\'ara 26:155).'],
+  ['Who was kept safe?', ['Prophet Salih and the believers', 'Nobody', 'Only the camels'], 'Allah saved Prophet Salih and those who believed with him (Hud 11:66).'],
+  ['What is inside a camel\'s hump?', ['Fat', 'Water', 'Sand'], 'The hump stores fat, not water!'],
+  ['How much can a very thirsty camel drink in a few minutes?', ['About 100 liters', 'One small cup', 'Nothing at all'], 'About 100 liters — like 10 big buckets!'],
+  ['How does a camel keep sand out of its eyes?', ['Two rows of long eyelashes', 'Sunglasses', 'It closes its ears'], 'Camels have two rows of long eyelashes, and they can close their noses too.'],
+  ['What is our lesson from the she-camel?', ['Take turns, share, and be kind to animals', 'Push to be first', 'Never give animals water'], 'We take turns, we share, and we give animals water. الْحَمْدُ لِلَّهِ'],
+];
+let Q = [];
+function buildQuiz() {
+  Q = [];
+  shuffle(KEYS).forEach(k => Q.push({ lv: 1, k }));
+  shuffle(KEYS).forEach(k => Q.push({ lv: 2, k }));
+  FACTS.forEach(f => Q.push({ lv: 3, f }));
+}
+let qi = 0, firstTry = 0, tries = 0;
+const prog = $('prog');
+function drawProg() { prog.innerHTML = ''; Q.forEach((_, i) => { const d = document.createElement('div'); d.className = 'cellp' + (i < qi ? ' on' : i === qi ? ' cur' : ''); prog.appendChild(d); }); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('show')); $(id).classList.add('show'); (document.getElementById('app')).scrollTop = 0; }
+const LV = { 1: 'Level 1 · Picture to word', 2: 'Level 2 · Word to picture', 3: 'Level 3 · Camel quiz' };
+function ask() {
+  const q = Q[qi]; drawProg(); tries = 0; live.clear(); live.add(cMain);
+  $('lvl').textContent = LV[q.lv]; $('fb').textContent = ''; const med = $('qmedia'), op = $('opts'); med.innerHTML = ''; op.innerHTML = '';
+  let correct;
+  if (q.lv === 1) { $('qtext').textContent = 'What is it in Arabic?'; med.appendChild(picCanvas(q.k, 'pic')); correct = q.k;
+    pick3(q.k).forEach(k => { const b = document.createElement('button'); b.className = 'opt ar hex'; b.textContent = WORDS[k][0]; b.onclick = () => answer(b, k === correct, WORDS[q.k][0] + ' means ' + WORDS[q.k][1]); op.appendChild(b); }); }
+  if (q.lv === 2) { $('qtext').textContent = 'Tap the right picture!'; const d = document.createElement('div'); d.className = 'qword ar'; d.textContent = WORDS[q.k][0]; med.appendChild(d); correct = q.k;
+    pick3(q.k).forEach(k => { const b = document.createElement('button'); b.className = 'opt picopt'; b.appendChild(picCanvas(k)); b.onclick = () => answer(b, k === correct, WORDS[q.k][0] + ' means ' + WORDS[q.k][1]); op.appendChild(b); }); }
+  if (q.lv === 3) { const [txt_, opts, why] = q.f; $('qtext').textContent = txt_; const c = picCanvas('camel', 'pic'); c.style.width = 'min(190px,40vw)'; med.appendChild(c);
+    shuffle(opts).forEach(o => { const b = document.createElement('button'); b.className = 'opt'; b.textContent = o; b.onclick = () => answer(b, o === opts[0], why); op.appendChild(b); }); }
+  show('s-q');
+}
+let locked = false;
+function answer(b, ok, why) {
+  if (locked || b.classList.contains('bad')) return;
+  if (ok) { locked = true; b.classList.add('good'); SFX.good(); if (tries === 0) firstTry++; const fb = $('fb'); fb.innerHTML = '🐪 Great job! ' + why.replace(/([؀-ۿ][؀-ۿً-ْ\s·]*)/g, '<bdi class="ar">$1</bdi>'); burst(12);
+    setTimeout(() => { locked = false; qi++; qi < Q.length ? ask() : finish(); }, 1700); }
+  else { tries++; b.classList.add('bad'); SFX.bad(); $('fb').textContent = 'Try again! 💛'; }
+}
+function finish() {
+  drawProg(); const n = Q.length, st = firstTry >= n - 1 ? 3 : firstTry >= n - 5 ? 2 : 1;
+  $('stars').textContent = '★'.repeat(st) + '☆'.repeat(3 - st); $('cstars').textContent = '★'.repeat(st);
+  $('score').textContent = 'The well is full of water! First-try answers: ' + firstTry + ' / ' + n;
+  live.clear(); live.add(cEnd); show('s-end'); SFX.party(); burst(120);
+}
+$('startBtn').onclick = () => { ac(); SFX.pop(); buildQuiz(); qi = 0; firstTry = 0; ask(); };
+$('again').onclick = () => { SFX.pop(); $('cert').style.display = 'none'; buildQuiz(); qi = 0; firstTry = 0; ask(); };
+$('certBtn').onclick = () => { SFX.pop(); const nm = $('nm').value.trim() || 'Little Star'; $('cname').textContent = nm; $('cdate').textContent = new Date().toLocaleDateString(); $('cert').style.display = 'block'; certArt(0.3); burst(60); setTimeout(() => $('cert').scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); };
+// ---------- full screen (with iPhone fallback) ----------
+const app = $('app');
+$('fsb').onclick = () => { SFX.click(); const d = document, el = app;
+  const isFs = d.fullscreenElement || d.webkitFullscreenElement || app.classList.contains('fs');
+  if (isFs) { if (d.exitFullscreen && d.fullscreenElement) d.exitFullscreen(); else if (d.webkitExitFullscreen && d.webkitFullscreenElement) d.webkitExitFullscreen(); app.classList.remove('fs'); $('fsb').textContent = '⛶ Full screen'; return; }
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (req) { try { const p = req.call(el); if (p && p.catch) p.catch(() => app.classList.add('fs')); } catch (e) { app.classList.add('fs'); } } else app.classList.add('fs');
+  $('fsb').textContent = '✕ Exit full screen'; };
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { app.classList.remove('fs'); $('fsb').textContent = '⛶ Full screen'; } });
+// ---------- confetti (visual only) ----------
+const cf = $('confetti'), cx = cf.getContext('2d'); let parts = [];
+function burst(n) { cf.width = innerWidth; cf.height = innerHeight; for (let i = 0; i < n; i++) parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * 0.45, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, r: 6 + Math.random() * 8, c: ['#FFD84D', '#FF6F91', '#22C55E', '#2E8BEA', '#E0782F'][i % 5], a: Math.random() * 6, life: 90 + Math.random() * 40, hex: false }); }
+function cfStep() { if (!parts.length) { cx.clearRect(0, 0, cf.width, cf.height); return; } cx.clearRect(0, 0, cf.width, cf.height); parts = parts.filter(p => (p.life -= 1) > 0); parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.4; p.a += 0.1; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.beginPath(); if (p.hex) { for (let i = 0; i < 6; i++) cx.lineTo(Math.cos(i * Math.PI / 3) * p.r, Math.sin(i * Math.PI / 3) * p.r); } else cx.rect(-p.r / 2, -p.r / 3, p.r, p.r * 0.66); cx.fill(); cx.restore(); }); }
+// ---------- main loop ----------
+live.add(cMain); const T0 = performance.now(); let lastF = 0;
+function loop(now) {
+  requestAnimationFrame(loop); if (now - lastF < 33) return; lastF = now; const t = (now - T0) / 1000;
+  live.forEach(c => { if (!c.isConnected || c.offsetParent === null) return; if (c === cMain) scene(cMain.getContext('2d'), t, false); else if (c === cEnd) scene(cEnd.getContext('2d'), t, true); else renderPic(c, t); });
+  cfStep();
+}
+const startLoop = () => requestAnimationFrame(loop);
+window.LOGO_READY ? startLoop() : (LOGO.onload = () => { window.LOGO_READY = true; startLoop(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {});
+})();
+</script>
+</body></html>
