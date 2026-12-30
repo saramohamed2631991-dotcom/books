@@ -58,3 +58,4 @@ main{position:relative;background:linear-gradient(var(--g),var(--g) 30px,var(--b
 @media (max-width:640px){header{min-height:206px;padding-top:16px;padding-right:64px}.ttl{max-width:100%}.cast{height:52%;width:72%;right:14px;bottom:8px}.bar{gap:8px}.pill{padding:6px 14px}.ep{padding:10px 8px 34px}}
 @media (max-height:430px) and (min-width:560px){header{min-height:132px}.game{height:calc(100vh - 20px);min-height:330px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:360px){.sub{display:none}}
