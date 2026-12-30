@@ -1,5 +1,5 @@
 (function(){
-var id=document.documentElement.getAttribute('data-series'),S=window.SERIES[id],B='../';
+var id=document.documentElement.getAttribute('data-series'),S=window.SERIES[id],B=document.documentElement.getAttribute('data-base')||'../';
 var L=S.e.filter(function(e){return e[2]}),R=document.documentElement.style,cur=null,tab=null,box=document.getElementById('scroll');
 R.setProperty('--a',S.th[0]);R.setProperty('--b',S.th[1]);R.setProperty('--g',S.th[2]);R.setProperty('--k',S.th[3]);
 if(S.tall)document.body.classList.add('tall');

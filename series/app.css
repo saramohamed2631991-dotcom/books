@@ -59,3 +59,4 @@ main{position:relative;background:linear-gradient(var(--g),var(--g) 30px,var(--b
 @media (max-height:430px) and (min-width:560px){header{min-height:132px}.game{height:calc(100vh - 20px);min-height:330px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:360px){.sub{display:none}}
+@media (max-width:430px){.bar .pill{font-size:14.5px;padding:5px 10px;border-width:3px;gap:5px}.bar .pill svg{width:12px}}
