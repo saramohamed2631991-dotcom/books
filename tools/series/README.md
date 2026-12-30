@@ -3,3 +3,7 @@
 - Add an episode: put the game in series/games/<name>-NN.html, then add or complete its line in series/data.js: [number, "Title", "YouTube id", "game file", season]. An id of null keeps the episode hidden until the video is on YouTube.
 - Friends of the Green Oasis = season 2 inside "desert" (games oasis-NN).
 - Say It With Adam plays the mp4 files in her Wix media (w:<id>): never delete those files there.
+
+## Wix embed code (use this one)
+`<!DOCTYPE html><body><script src="https://saramohamed2631991-dotcom.github.io/books/series/embed.js" data-series="fatima"></script></body>`
+The older iframe code (Wix > GitHub page > YouTube) showed a dark video when tested nested, so do not give it for series with videos. The map (world/) still uses the iframe code.
