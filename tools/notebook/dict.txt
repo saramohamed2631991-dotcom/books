@@ -1,0 +1,33 @@
+My Family|عَائِلَتِي|garden|أَبٌ=father=👨;أُمٌّ=mother=🧕;أَخٌ=brother=👦;أُخْتٌ=sister=👧;جَدٌّ=grandfather=👴;جَدَّةٌ=grandmother=👵;طِفْلٌ=baby=👶;عَائِلَةٌ=family=👨‍👩‍👧‍👦;بَيْتٌ=house=🏡
+My Body|جِسْمِي|candy|عَيْنٌ=eye=👁️;أُذُنٌ=ear=👂;أَنْفٌ=nose=👃;فَمٌ=mouth=👄;لِسَانٌ=tongue=👅;سِنٌّ=tooth=🦷;يَدٌ=hand=✋;قَدَمٌ=foot=🦶;سَاقٌ=leg=🦵
+Feelings|الْمَشَاعِرُ|sunny|سَعِيدٌ=happy=😊;حَزِينٌ=sad=😢;غَاضِبٌ=angry=😠;خَائِفٌ=scared=😨;مُتْعَبٌ=tired=😫;مُتَفَاجِئٌ=surprised=😮;نَائِمٌ=sleeping=😴;مَرِيضٌ=ill=🤒;مُتَحَمِّسٌ=excited=🤩
+Colours|الْأَلْوَانُ|candy|أَحْمَرُ=red=🔴;أَزْرَقُ=blue=🔵;أَصْفَرُ=yellow=🟡;أَخْضَرُ=green=🟢;بُرْتُقَالِيٌّ=orange=🟠;بَنَفْسَجِيٌّ=purple=🟣;بُنِّيٌّ=brown=🟤;أَسْوَدُ=black=⚫;أَبْيَضُ=white=⚪
+Numbers 1 to 9|الْأَرْقَامُ|sea|وَاحِدٌ=one=1️⃣;اِثْنَانِ=two=2️⃣;ثَلَاثَةٌ=three=3️⃣;أَرْبَعَةٌ=four=4️⃣;خَمْسَةٌ=five=5️⃣;سِتَّةٌ=six=6️⃣;سَبْعَةٌ=seven=7️⃣;ثَمَانِيَةٌ=eight=8️⃣;تِسْعَةٌ=nine=9️⃣
+Fruit|الْفَوَاكِهُ|garden|تُفَّاحٌ=apples=🍎;مَوْزٌ=bananas=🍌;بُرْتُقَالٌ=oranges=🍊;عِنَبٌ=grapes=🍇;فَرَاوِلَةٌ=strawberries=🍓;بِطِّيخٌ=watermelon=🍉;لَيْمُونٌ=lemons=🍋;أَنَانَاسٌ=pineapple=🍍;كَرَزٌ=cherries=🍒
+Vegetables|الْخُضْرَاوَاتُ|farm|جَزَرٌ=carrots=🥕;طَمَاطِمُ=tomatoes=🍅;خِيَارٌ=cucumber=🥒;بَصَلٌ=onions=🧅;ثُومٌ=garlic=🧄;بَطَاطِسُ=potatoes=🥔;بَاذِنْجَانٌ=aubergine=🍆;ذُرَةٌ=corn=🌽;فُلْفُلٌ=pepper=🫑
+Food|الطَّعَامُ|autumn|خُبْزٌ=bread=🍞;جُبْنٌ=cheese=🧀;بَيْضٌ=eggs=🥚;أَرُزٌّ=rice=🍚;حَسَاءٌ=soup=🍲;عَسَلٌ=honey=🍯;زُبْدَةٌ=butter=🧈;دَجَاجٌ=chicken=🍗;سَلَطَةٌ=salad=🥗
+Drinks and Sweets|الْمَشْرُوبَاتُ وَالْحَلْوَى|candy|مَاءٌ=water=💧;حَلِيبٌ=milk=🥛;عَصِيرٌ=juice=🧃;شَايٌ=tea=🍵;قَهْوَةٌ=coffee=☕;ثَلْجٌ=ice=🧊;شُوكُولَاتَةٌ=chocolate=🍫;بَسْكَوِيتٌ=biscuits=🍪;حَلْوَى=sweets=🍬
+In the Kitchen|فِي الْمَطْبَخِ|autumn|مِلْعَقَةٌ=spoon=🥄;طَبَقٌ=plate=🍽️;سِكِّينٌ=knife=🔪;وِعَاءٌ=bowl=🥣;مِلْحٌ=salt=🧂;مِقْلَاةٌ=pan=🍳;إِبْرِيقٌ=teapot=🫖;كُوبٌ=cup=☕;نَارٌ=fire=🔥
+At Home|فِي الْبَيْتِ|city|بَابٌ=door=🚪;نَافِذَةٌ=window=🪟;كُرْسِيٌّ=chair=🪑;سَرِيرٌ=bed=🛏️;أَرِيكَةٌ=sofa=🛋️;مِصْبَاحٌ=lamp=💡;مِرْآةٌ=mirror=🪞;مِفْتَاحٌ=key=🔑;صُورَةٌ=picture=🖼️
+Keeping Clean|النَّظَافَةُ|sea|صَابُونٌ=soap=🧼;فُرْشَاةُ أَسْنَانٍ=toothbrush=🪥;مِكْنَسَةٌ=broom=🧹;دَلْوٌ=bucket=🪣;إِسْفَنْجَةٌ=sponge=🧽;حَمَّامٌ=bathroom=🛁;مِشْطٌ=comb=🪮;سَلَّةُ مُهْمَلَاتٍ=bin=🗑️;فُقَاعَاتٌ=bubbles=🫧
+Clothes|الْمَلَابِسُ|candy|قَمِيصٌ=shirt=👕;سِرْوَالٌ=trousers=👖;فُسْتَانٌ=dress=👗;مِعْطَفٌ=coat=🧥;حِذَاءٌ=shoes=👟;جَوَارِبُ=socks=🧦;وِشَاحٌ=scarf=🧣;قُفَّازَاتٌ=gloves=🧤;نَظَّارَةٌ=glasses=👓
+At School|فِي الْمَدْرَسَةِ|city|مَدْرَسَةٌ=school=🏫;كِتَابٌ=book=📘;قَلَمٌ=pencil=✏️;حَقِيبَةٌ=bag=🎒;مِسْطَرَةٌ=ruler=📏;مِقَصٌّ=scissors=✂️;حَاسُوبٌ=computer=💻;دَفْتَرٌ=notebook=📓;أَلْوَانٌ=crayons=🖍️
+Animals on the Farm|حَيَوَانَاتُ الْمَزْرَعَةِ|farm|بَقَرَةٌ=cow=🐄;خَرُوفٌ=sheep=🐑;مَاعِزٌ=goat=🐐;حِصَانٌ=horse=🐎;حِمَارٌ=donkey=🫏;دَجَاجَةٌ=hen=🐔;دِيكٌ=rooster=🐓;بَطَّةٌ=duck=🦆;أَرْنَبٌ=rabbit=🐇
+Wild Animals|الْحَيَوَانَاتُ الْبَرِّيَّةُ|forest|أَسَدٌ=lion=🦁;نَمِرٌ=tiger=🐅;فِيلٌ=elephant=🐘;زَرَافَةٌ=giraffe=🦒;دُبٌّ=bear=🐻;ذِئْبٌ=wolf=🐺;ثَعْلَبٌ=fox=🦊;قِرْدٌ=monkey=🐒;غَزَالٌ=deer=🦌
+Sea Animals|حَيَوَانَاتُ الْبَحْرِ|sea|سَمَكَةٌ=fish=🐟;حُوتٌ=whale=🐋;دُلْفِينٌ=dolphin=🐬;قِرْشٌ=shark=🦈;أُخْطُبُوطٌ=octopus=🐙;سَرَطَانٌ=crab=🦀;سُلَحْفَاةٌ=turtle=🐢;فُقْمَةٌ=seal=🦭;صَدَفَةٌ=shell=🐚
+Birds|الطُّيُورُ|sunny|عُصْفُورٌ=bird=🐦;بُومَةٌ=owl=🦉;نَسْرٌ=eagle=🦅;بَبَّغَاءُ=parrot=🦜;حَمَامَةٌ=dove=🕊️;بِطْرِيقٌ=penguin=🐧;طَاوُوسٌ=peacock=🦚;بَجَعَةٌ=swan=🦢;كَتْكُوتٌ=chick=🐥
+Little Creatures|الْحَشَرَاتُ وَغَيْرُهَا|garden|نَحْلَةٌ=bee=🐝;نَمْلَةٌ=ant=🐜;فَرَاشَةٌ=butterfly=🦋;عَنْكَبُوتٌ=spider=🕷️;حَلَزُونٌ=snail=🐌;دُودَةٌ=worm=🪱;ذُبَابَةٌ=fly=🪰;بَعُوضَةٌ=mosquito=🦟;خُنْفُسَاءُ=beetle=🪲
+More Animals|حَيَوَانَاتٌ أُخْرَى|desert|جَمَلٌ=camel=🐪;قِطَّةٌ=cat=🐈;فَأْرٌ=mouse=🐁;ضِفْدَعٌ=frog=🐸;تِمْسَاحٌ=crocodile=🐊;ثُعْبَانٌ=snake=🐍;سِنْجَابٌ=squirrel=🐿️;قُنْفُذٌ=hedgehog=🦔;كَنْغَرٌ=kangaroo=🦘
+Weather|الطَّقْسُ|sea|شَمْسٌ=sun=☀️;غَيْمَةٌ=cloud=☁️;مَطَرٌ=rain=🌧️;ثَلْجٌ=snow=❄️;رِيحٌ=wind=💨;بَرْقٌ=lightning=⚡;قَوْسُ قُزَحٍ=rainbow=🌈;مِظَلَّةٌ=umbrella=☂️;مِيزَانُ حَرَارَةٍ=thermometer=🌡️
+Sky and Space|السَّمَاءُ وَالْفَضَاءُ|night|قَمَرٌ=moon=🌕;هِلَالٌ=crescent=🌙;نَجْمٌ=star=⭐;أَرْضٌ=earth=🌍;كَوْكَبٌ=planet=🪐;صَارُوخٌ=rocket=🚀;رَائِدُ فَضَاءٍ=astronaut=👨‍🚀;مِنْظَارٌ=telescope=🔭;لَيْلٌ=night=🌃
+Nature|الطَّبِيعَةُ|forest|شَجَرَةٌ=tree=🌳;وَرْدَةٌ=rose=🌹;وَرَقَةٌ=leaf=🍃;جَبَلٌ=mountain=⛰️;بَحْرٌ=sea=🌊;صَخْرَةٌ=rock=🪨;نَخْلَةٌ=palm tree=🌴;جَزِيرَةٌ=island=🏝️;بُرْكَانٌ=volcano=🌋
+Transport|وَسَائِلُ النَّقْلِ|city|سَيَّارَةٌ=car=🚗;حَافِلَةٌ=bus=🚌;قِطَارٌ=train=🚆;طَائِرَةٌ=aeroplane=✈️;سَفِينَةٌ=ship=🚢;قَارِبٌ=boat=⛵;دَرَّاجَةٌ=bicycle=🚲;شَاحِنَةٌ=lorry=🚚;مِرْوَحِيَّةٌ=helicopter=🚁
+Places|الْأَمَاكِنُ|city|مَسْجِدٌ=mosque=🕌;مُسْتَشْفَى=hospital=🏥;مَدِينَةٌ=city=🏙️;حَدِيقَةٌ=park=🏞️;شَاطِئٌ=beach=🏖️;صَحْرَاءُ=desert=🏜️;مَلْعَبٌ=stadium=🏟️;مَصْنَعٌ=factory=🏭;خَيْمَةٌ=tent=⛺
+Jobs|الْمِهَنُ|sunny|طَبِيبٌ=doctor=👨‍⚕️;مُعَلِّمٌ=teacher=👨‍🏫;طَبَّاخٌ=cook=👨‍🍳;مُزَارِعٌ=farmer=👨‍🌾;طَيَّارٌ=pilot=👨‍✈️;إِطْفَائِيٌّ=firefighter=👨‍🚒;عَامِلُ بِنَاءٍ=builder=👷;رَسَّامٌ=painter=👨‍🎨;عَالِمٌ=scientist=👨‍🔬
+Tools|الْأَدَوَاتُ|desert|مِطْرَقَةٌ=hammer=🔨;مِنْشَارٌ=saw=🪚;مِفَكٌّ=screwdriver=🪛;فَأْسٌ=axe=🪓;سُلَّمٌ=ladder=🪜;حَبْلٌ=rope=🪢;مِغْنَاطِيسٌ=magnet=🧲;بَطَّارِيَّةٌ=battery=🔋;قُفْلٌ=lock=🔒
+Play Time|وَقْتُ اللَّعِبِ|garden|كُرَةٌ=ball=⚽;طَائِرَةٌ وَرَقِيَّةٌ=kite=🪁;دُمْيَةُ دُبٍّ=teddy bear=🧸;أُحْجِيَةٌ=puzzle=🧩;كُرَةُ سَلَّةٍ=basketball=🏀;كُرَةُ الطَّائِرَةِ=volleyball=🏐;كُرَةُ الْمِضْرَبِ=tennis ball=🎾;زُحْلُوقَةٌ=slide=🛝;قَوْسٌ=bow=🏹
+Useful Things|أَشْيَاءُ مُفِيدَةٌ|sunny|هَاتِفٌ=telephone=📱;سَاعَةٌ=clock=🕰️;نُقُودٌ=money=💰;رِسَالَةٌ=letter=✉️;هَدِيَّةٌ=gift=🎁;صُنْدُوقٌ=box=📦;سَلَّةٌ=basket=🧺;خَرِيطَةٌ=map=🗺️;بُوصَلَةٌ=compass=🧭
+Our Faith|دِينُنَا|night|كَعْبَةٌ=the Kaʿbah=🕋;مَسْجِدٌ=mosque=🕌;مُصْحَفٌ=copy of the Qur’an=📖;دُعَاءٌ=du’a=🤲;تَمْرٌ=dates=🌴;هِلَالٌ=crescent=🌙;مِسْبَحَةٌ=prayer beads=📿;صَدَقَةٌ=charity=🪙;سَلَامٌ=peace=🕊️
+Times of Day|أَوْقَاتُ الْيَوْمِ|autumn|صَبَاحٌ=morning=🌅;ظُهْرٌ=noon=☀️;مَسَاءٌ=evening=🌆;لَيْلٌ=night=🌃;سَاعَةٌ=hour=🕒;يَوْمٌ=day=📅;غُرُوبٌ=sunset=🌇;مُنَبِّهٌ=alarm clock=⏰;نَوْمٌ=sleep=😴
+Actions 1|أَفْعَالٌ ١|garden|يَأْكُلُ=he eats=🍽️;يَشْرَبُ=he drinks=🥤;يَنَامُ=he sleeps=😴;يَقْرَأُ=he reads=📖;يَكْتُبُ=he writes=✍️;يَجْرِي=he runs=🏃;يَمْشِي=he walks=🚶;يَسْبَحُ=he swims=🏊;يَضْحَكُ=he laughs=😄
+Actions 2|أَفْعَالٌ ٢|forest|يَرَى=he sees=👀;يَسْمَعُ=he hears=👂;يَتَكَلَّمُ=he speaks=🗣️;يُفَكِّرُ=he thinks=🤔;يَبْكِي=he cries=😭;يَرْسُمُ=he draws=🎨;يَطْبُخُ=he cooks=🍳;يَرْكَبُ=he rides=🚴;يُصَلِّي=he prays=🕌

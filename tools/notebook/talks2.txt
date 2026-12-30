@@ -1,0 +1,225 @@
+# At the Airport|فِي الْمَطَارِ|✈️|city
+Y: هَلْ هَذِهِ [طَائِرَتُنَا] يَا آدَمُ؟ = Is this our plane, Adam?
+A: نَعَمْ، هَذِهِ طَائِرَتُنَا. = Yes, this is our plane.
+Y: أَيْنَ جَوَازُ [السَّفَرِ]؟ = Where is the passport?
+A: الْجَوَازُ فِي [حَقِيبَتِي]. = The passport is in my bag.
+Y: أَنَا مُتَحَمِّسٌ جِدًّا! = I am very excited!
+A: وَأَنَا أَيْضًا. لَا نَنْسَ دُعَاءَ [السَّفَرِ]. = Me too. Let’s not forget the travel du’a.
+W: طَائِرَةٌ=aeroplane=✈️; حَقِيبَةٌ=suitcase=🧳; تَذْكِرَةٌ=ticket=🎫; سَاعَةٌ=clock=🕒; مِقْعَدٌ=seat=💺; خَرِيطَةٌ=map=🗺️
+Q: إِلَى أَيْنَ تُحِبُّ أَنْ تُسَافِرَ؟ = Where would you like to travel?
+# Asking the Way|أَيْنَ الطَّرِيقُ؟|🧭|city
+P: يَا آدَمُ، أَيْنَ [الْمَكْتَبَةُ]؟ = Adam, where is the library?
+A: اِمْشِ إِلَى [الْأَمَامِ]، ثُمَّ إِلَى الْيَمِينِ. = Go straight ahead, then to the right.
+P: هَلْ هِيَ بِجَانِبِ [الْمَسْجِدِ]؟ = Is it next to the mosque?
+A: لَا، هِيَ أَمَامَ [الْحَدِيقَةِ]. = No, it is in front of the park.
+P: شُكْرًا لَكَ! = Thank you!
+A: عَفْوًا يَا بِيبْ. = You are welcome, Pip.
+W: طَرِيقٌ=road=🛣️; خَرِيطَةٌ=map=🗺️; بُوصَلَةٌ=compass=🧭; مَسْجِدٌ=mosque=🕌; حَدِيقَةٌ=park=🏞️; إِشَارَةُ مُرُورٍ=traffic light=🚦
+Q: أَيْنَ مَدْرَسَتُكَ؟ = Where is your school?
+# On the Train|فِي الْقِطَارِ|🚆|farm
+F: هَلْ هَذَا [الْمَقْعَدُ] فَارِغٌ؟ = Is this seat empty?
+G: نَعَمْ، اِجْلِسِي بِجَانِبِي يَا فَاطِمَةُ. = Yes, sit next to me, Fatima.
+F: اُنْظُرِي مِنَ [النَّافِذَةِ]! أَرَى جِبَالًا. = Look out of the window! I see mountains.
+G: مَا أَجْمَلَ [الْجِبَالَ]! = How beautiful the mountains are!
+F: مَتَى نَصِلُ؟ = When do we arrive?
+G: نَصِلُ بَعْدَ [سَاعَةٍ] إِنْ شَاءَ اللَّهُ. = We arrive in an hour, if Allah wills.
+W: قِطَارٌ=train=🚆; جَبَلٌ=mountain=⛰️; نَافِذَةٌ=window=🪟; تَذْكِرَةٌ=ticket=🎫; مَحَطَّةٌ=station=🚉; نَهْرٌ=river=🏞️
+Q: مَاذَا تَرَى مِنْ نَافِذَتِكَ؟ = What do you see from your window?
+# At the Hotel|فِي الْفُنْدُقِ|🏨|desert
+A: هَذِهِ [غُرْفَتُنَا] يَا يُوسُفُ. = This is our room, Yusuf.
+Y: السَّرِيرُ [كَبِيرٌ] وَنَاعِمٌ! = The bed is big and soft!
+A: لَا تَقْفِزْ عَلَى [السَّرِيرِ]! = Don’t jump on the bed!
+Y: آسِفٌ. أَيْنَ اتِّجَاهُ الْقِبْلَةِ؟ = Sorry. Which way is the qiblah?
+A: الْقِبْلَةُ مِنْ هُنَا. هَيَّا [نُصَلِّي]. = The qiblah is this way. Let’s pray.
+Y: ثُمَّ نَنَامُ، فَأَنَا مُتْعَبٌ. = Then we sleep, because I am tired.
+W: فُنْدُقٌ=hotel=🏨; سَرِيرٌ=bed=🛏️; مِفْتَاحٌ=key=🔑; مِصْبَاحٌ=lamp=💡; بَابٌ=door=🚪; حَمَّامٌ=bathroom=🛁
+Q: مَاذَا فِي غُرْفَتِكَ؟ = What is in your room?
+# At the Doctor|عِنْدَ الطَّبِيبِ|🩺|forest
+G: كَيْفَ تَشْعُرُ الْآنَ يَا يُوسُفُ؟ = How do you feel now, Yusuf?
+Y: [بَطْنِي] يُؤْلِمُنِي يَا جَدَّتِي. = My tummy hurts, Grandma.
+G: قَالَ الطَّبِيبُ: اِشْرَبْ مَاءً [كَثِيرًا]. = The doctor said: Drink lots of water.
+Y: هَلْ أَذْهَبُ إِلَى الْمَدْرَسَةِ [غَدًا]؟ = Shall I go to school tomorrow?
+G: لَا، يَجِبُ أَنْ [تَسْتَرِيحَ]. = No, you must rest.
+Y: حَسَنًا. اللَّهُمَّ اشْفِنِي. = All right. O Allah, heal me.
+W: طَبِيبٌ=doctor=👨‍⚕️; دَوَاءٌ=medicine=💊; مَاءٌ=water=💧; مُسْتَشْفَى=hospital=🏥; مِيزَانُ حَرَارَةٍ=thermometer=🌡️; ضِمَادَةٌ=plaster=🩹
+Q: مَاذَا تَقُولُ لِلْمَرِيضِ؟ = What do you say to someone who is ill?
+# Brush Your Teeth|نَظِّفْ أَسْنَانَكَ|🪥|sea
+A: لِمَاذَا أُنَظِّفُ [أَسْنَانِي] كُلَّ يَوْمٍ يَا جَدَّتِي؟ = Why do I clean my teeth every day, Grandma?
+G: لِكَيْ تَبْقَى أَسْنَانُكَ [قَوِيَّةً]. = So that your teeth stay strong.
+A: هَلِ الْحَلْوَى [مُضِرَّةٌ]؟ = Are sweets harmful?
+G: الْحَلْوَى الْكَثِيرَةُ مُضِرَّةٌ. = Too many sweets are harmful.
+A: سَآكُلُ [التُّفَّاحَ] بَدَلًا مِنْهَا. = I will eat apples instead.
+G: أَحْسَنْتَ! بَارَكَ اللَّهُ فِيكَ. = Well done! May Allah bless you.
+W: سِنٌّ=tooth=🦷; فُرْشَاةُ أَسْنَانٍ=toothbrush=🪥; حَلْوَى=sweets=🍬; تُفَّاحَةٌ=apple=🍎; مَاءٌ=water=💧; اِبْتِسَامَةٌ=smile=😁
+Q: مَتَى تُنَظِّفُ أَسْنَانَكَ؟ = When do you clean your teeth?
+# At the Shoe Shop|فِي مَتْجَرِ الْأَحْذِيَةِ|👟|candy
+G: أَيُّ حِذَاءٍ [يُعْجِبُكَ] يَا يُوسُفُ؟ = Which shoes do you like, Yusuf?
+Y: يُعْجِبُنِي الْحِذَاءُ [الْأَزْرَقُ]. = I like the blue shoes.
+G: هَلْ هُوَ مُرِيحٌ؟ = Are they comfortable?
+Y: لَا، هُوَ [ضَيِّقٌ]. = No, they are tight.
+G: جَرِّبْ هَذَا، إِنَّهُ [أَكْبَرُ]. = Try this pair, it is bigger.
+Y: هَذَا مُرِيحٌ! شُكْرًا يَا جَدَّتِي. = This one is comfortable! Thank you, Grandma.
+W: حِذَاءٌ=shoes=👟; جَوَارِبُ=socks=🧦; قَدَمٌ=foot=🦶; نُقُودٌ=money=💰; كِيسٌ=bag=🛍️; مِرْآةٌ=mirror=🪞
+Q: مَا لَوْنُ حِذَائِكَ؟ = What colour are your shoes?
+# At the Bakery|فِي الْمَخْبَزِ|🥐|autumn
+F: مَا هَذِهِ [الرَّائِحَةُ] الْجَمِيلَةُ؟ = What is this lovely smell?
+A: إِنَّهَا رَائِحَةُ الْخُبْزِ [السَّاخِنِ]. = It is the smell of hot bread.
+F: كَمْ [رَغِيفًا] نَشْتَرِي؟ = How many loaves shall we buy?
+A: نَشْتَرِي أَرْبَعَةَ أَرْغِفَةٍ. = We will buy four loaves.
+F: وَاحِدٌ لِجَارَتِنَا! = One is for our neighbour!
+A: فِكْرَةٌ [رَائِعَةٌ] يَا فَاطِمَةُ! = A wonderful idea, Fatima!
+W: خُبْزٌ=bread=🍞; رَغِيفٌ=loaf=🥖; بَيْضَةٌ=egg=🥚; زُبْدَةٌ=butter=🧈; خَبَّازٌ=baker=👨‍🍳; سَلَّةٌ=basket=🧺
+Q: مَاذَا تُحِبُّ أَنْ تَأْكُلَ مَعَ الْخُبْزِ؟ = What do you like to eat with bread?
+# At the Zoo|فِي حَدِيقَةِ الْحَيَوَانِ|🦁|forest
+Y: اُنْظُرْ! [الْأَسَدُ] نَائِمٌ. = Look! The lion is asleep.
+A: وَالزَّرَافَةُ تَأْكُلُ [الْأَوْرَاقَ]. = And the giraffe is eating leaves.
+Y: لِمَاذَا رَقَبَتُهَا طَوِيلَةٌ؟ = Why is her neck long?
+A: لِتَصِلَ إِلَى [أَعْلَى] الشَّجَرَةِ. = To reach the top of the tree.
+Y: مَا أَكْبَرَ [الْفِيلَ]! = How big the elephant is!
+A: سُبْحَانَ اللَّهِ الْخَالِقِ! = Glory be to Allah the Creator!
+W: أَسَدٌ=lion=🦁; زَرَافَةٌ=giraffe=🦒; فِيلٌ=elephant=🐘; قِرْدٌ=monkey=🐒; تِمْسَاحٌ=crocodile=🐊; نَمِرٌ=tiger=🐅
+Q: أَيُّ حَيَوَانٍ تُحِبُّ أَنْ تَرَى؟ = Which animal would you like to see?
+# On the Mountain|عَلَى الْجَبَلِ|⛰️|autumn
+P: هَلْ وَصَلْنَا إِلَى [الْقِمَّةِ]؟ = Have we reached the top?
+A: لَا، مَا زَالَ الطَّرِيقُ [طَوِيلًا]. = No, the way is still long.
+P: أَنَا أَطِيرُ وَأَنْتَ [تَمْشِي]! = I fly and you walk!
+A: اِنْتَظِرْنِي يَا بِيبْ! أُرِيدُ أَنْ أَشْرَبَ. = Wait for me, Pip! I want to drink.
+P: اِشْرَبْ وَاسْتَرِحْ قَلِيلًا. = Drink and rest a little.
+A: مِنْ هُنَا نَرَى [الْقَرْيَةَ] كُلَّهَا! = From here we can see the whole village!
+W: جَبَلٌ=mountain=⛰️; خَيْمَةٌ=tent=⛺; حَقِيبَةٌ=backpack=🎒; مَاءٌ=water=💧; صَخْرَةٌ=rock=🪨; نَسْرٌ=eagle=🦅
+Q: مَاذَا تَأْخُذُ مَعَكَ إِلَى الْجَبَلِ؟ = What do you take with you to the mountain?
+# Going Fishing|نَصِيدُ السَّمَكَ|🎣|sea
+Y: هَلْ يُوجَدُ [سَمَكٌ] هُنَا؟ = Are there fish here?
+A: نَعَمْ، لَكِنْ يَجِبُ أَنْ [نَنْتَظِرَ]. = Yes, but we must wait.
+Y: مَرَّتْ سَاعَةٌ كَامِلَةٌ! = A whole hour has passed!
+A: الصَّيْدُ يَحْتَاجُ إِلَى [الصَّبْرِ]. = Fishing needs patience.
+Y: اُنْظُرْ! الْخَيْطُ [يَتَحَرَّكُ]! = Look! The line is moving!
+A: الْحَمْدُ لِلَّهِ! سَمَكَةٌ كَبِيرَةٌ! = Praise be to Allah! A big fish!
+W: سَمَكَةٌ=fish=🐟; صِنَّارَةٌ=fishing rod=🎣; قَارِبٌ=boat=⛵; دَلْوٌ=bucket=🪣; مَوْجَةٌ=wave=🌊; دُودَةٌ=worm=🪱
+Q: مَتَى تَحْتَاجُ إِلَى الصَّبْرِ؟ = When do you need patience?
+# On the Phone|عَلَى الْهَاتِفِ|📞|city
+F: أَلُو، السَّلَامُ عَلَيْكُمْ. = Hello, peace be upon you.
+G: وَعَلَيْكُمُ السَّلَامُ. مَنْ [يَتَكَلَّمُ]؟ = And peace be upon you. Who is speaking?
+F: أَنَا فَاطِمَةُ. [اِشْتَقْتُ] إِلَيْكِ يَا جَدَّتِي! = It is Fatima. I miss you, Grandma!
+G: وَأَنَا أَيْضًا يَا حَبِيبَتِي. مَتَى [تَزُورِينَنِي]؟ = Me too, my dear. When will you visit me?
+F: يَوْمَ [الْجُمُعَةِ] إِنْ شَاءَ اللَّهُ. = On Friday, if Allah wills.
+G: أَهْلًا وَسَهْلًا بِكِ. = You are most welcome.
+W: هَاتِفٌ=telephone=📞; تَقْوِيمٌ=calendar=📅; بَيْتٌ=house=🏠; قَلْبٌ=heart=💚; هَدِيَّةٌ=gift=🎁; سَيَّارَةٌ=car=🚗
+Q: بِمَنْ تَتَّصِلُ كُلَّ أُسْبُوعٍ؟ = Whom do you call every week?
+# The New Pupil|التِّلْمِيذُ الْجَدِيدُ|🎒|sunny
+P: مَرْحَبًا يَا آدَمُ! أَنَا [جَدِيدٌ] فِي الْمَدْرَسَةِ. = Hello, Adam! I am new at the school.
+A: أَهْلًا بِكَ! هَلْ تَجْلِسُ [بِجَانِبِي]؟ = Welcome! Will you sit next to me?
+P: نَعَمْ، شُكْرًا. لَا أَعْرِفُ أَحَدًا هُنَا. = Yes, thank you. I do not know anyone here.
+A: سَأَكُونُ [صَدِيقَكَ]. = I will be your friend.
+P: مَا الدَّرْسُ [الْأَوَّلُ]؟ = What is the first lesson?
+A: الدَّرْسُ الْأَوَّلُ هُوَ الْقِرَاءَةُ. = The first lesson is reading.
+W: تِلْمِيذٌ=pupil=👦; مُعَلِّمٌ=teacher=👨‍🏫; كِتَابٌ=book=📘; حَقِيبَةٌ=bag=🎒; كُرْسِيٌّ=chair=🪑; جَرَسٌ=bell=🔔
+Q: كَيْفَ تُرَحِّبُ بِصَدِيقٍ جَدِيدٍ؟ = How do you welcome a new friend?
+# Homework Time|وَقْتُ الْوَاجِبِ|📝|candy
+A: عِنْدِي وَاجِبٌ [صَعْبٌ] يَا جَدَّتِي. = I have hard homework, Grandma.
+G: مَا [السُّؤَالُ]؟ = What is the question?
+A: كَمْ سَبْعَةٌ زَائِدُ خَمْسَةٍ؟ = How much is seven plus five?
+G: عُدَّ عَلَى [أَصَابِعِكَ]. = Count on your fingers.
+A: عَرَفْتُ! الْجَوَابُ اثْنَا عَشَرَ. = I know! The answer is twelve.
+G: مُمْتَازٌ! أَنْتَ [ذَكِيٌّ]، مَا شَاءَ اللَّهُ. = Excellent! You are clever, masha’Allah.
+W: وَاجِبٌ=homework=📝; قَلَمٌ=pencil=✏️; دَفْتَرٌ=notebook=📓; أَرْقَامٌ=numbers=🔢; مِسْطَرَةٌ=ruler=📏; فِكْرَةٌ=idea=💡
+Q: مَا أَصْعَبُ دَرْسٍ عِنْدَكَ؟ = What is your hardest subject?
+# I Am Scared|أَنَا خَائِفٌ|😨|night
+Y: سَمِعْتُ [صَوْتًا] فِي الظَّلَامِ يَا آدَمُ! = I heard a sound in the dark, Adam!
+A: لَا تَخَفْ. إِنَّهَا [الرِّيحُ] فَقَطْ. = Don’t be afraid. It is only the wind.
+Y: هَلْ تَبْقَى [مَعِي]؟ = Will you stay with me?
+A: نَعَمْ، هَيَّا نَقْرَأُ آيَةَ [الْكُرْسِيِّ]. = Yes, let’s recite Ayat al-Kursi.
+Y: الْآنَ أَشْعُرُ بِالْأَمَانِ. = Now I feel safe.
+A: اللَّهُ يَحْفَظُنَا دَائِمًا. = Allah always protects us.
+W: رِيحٌ=wind=💨; لَيْلٌ=night=🌃; مِصْبَاحٌ=lamp=💡; بَابٌ=door=🚪; قَمَرٌ=moon=🌙; سَرِيرٌ=bed=🛏️
+Q: مَاذَا تَفْعَلُ عِنْدَمَا تَخَافُ؟ = What do you do when you are scared?
+# I Am Angry|أَنَا غَاضِبٌ|😠|farm
+A: لِمَاذَا أَنْتَ [غَاضِبٌ] يَا يُوسُفُ؟ = Why are you angry, Yusuf?
+Y: لِأَنَّ بُرْجِي [سَقَطَ]! = Because my tower fell down!
+A: أَفْهَمُكَ. اِجْلِسْ وَخُذْ نَفَسًا [عَمِيقًا]. = I understand you. Sit down and take a deep breath.
+Y: حَسَنًا... أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ. = All right… I seek refuge in Allah from Satan.
+A: هَلْ أَنْتَ [أَفْضَلُ] الْآنَ؟ = Are you better now?
+Y: نَعَمْ. هَيَّا نَبْنِيهِ مَرَّةً أُخْرَى. = Yes. Let’s build it again.
+W: غَاضِبٌ=angry=😠; سَعِيدٌ=happy=😊; حَزِينٌ=sad=😢; مُكَعَّبٌ=cube=🧊; قَلْبٌ=heart=💚; مَاءٌ=water=💧
+Q: مَاذَا تَفْعَلُ عِنْدَمَا تَغْضَبُ؟ = What do you do when you are angry?
+# Sharing a Toy|نَلْعَبُ مَعًا|🧸|garden
+F: هَلْ أَلْعَبُ [بِدُبِّكَ] يَا يُوسُفُ؟ = May I play with your bear, Yusuf?
+Y: لَا! هَذَا دُبِّي أَنَا! = No! This is my bear!
+F: وَأَنَا سَأُعْطِيكَ [كُرَتِي]. = And I will give you my ball.
+Y: كُرَتُكِ جَمِيلَةٌ! [خُذِي] الدُّبَّ. = Your ball is lovely! Take the bear.
+F: شُكْرًا! نَلْعَبُ [مَعًا]؟ = Thank you! Shall we play together?
+Y: نَعَمْ! اللَّعِبُ مَعًا أَجْمَلُ. = Yes! Playing together is nicer.
+W: دُبٌّ=teddy bear=🧸; كُرَةٌ=ball=⚽; أُحْجِيَةٌ=puzzle=🧩; طَائِرَةٌ وَرَقِيَّةٌ=kite=🪁; دَرَّاجَةٌ=bicycle=🚲; صُنْدُوقٌ=box=📦
+Q: مَعَ مَنْ تُحِبُّ أَنْ تَلْعَبَ؟ = Whom do you like to play with?
+# Planting a Tree|نَزْرَعُ شَجَرَةً|🌳|garden
+G: هَيَّا [نَزْرَعُ] شَجَرَةَ لَيْمُونٍ يَا آدَمُ. = Let’s plant a lemon tree, Adam.
+A: مَاذَا أَفْعَلُ أَوَّلًا؟ = What do I do first?
+G: [اِحْفِرْ] حُفْرَةً صَغِيرَةً. = Dig a small hole.
+A: ثُمَّ أَضَعُ الشَّجَرَةَ وَ[أَسْقِيهَا]. = Then I put the tree in and water it.
+G: أَحْسَنْتَ! زَرْعُ الشَّجَرِ [صَدَقَةٌ]. = Well done! Planting trees is charity.
+A: سَأَسْقِيهَا كُلَّ يَوْمٍ. = I will water it every day.
+W: شَجَرَةٌ=tree=🌳; لَيْمُونٌ=lemons=🍋; نَبْتَةٌ=plant=🌱; دَلْوٌ=bucket=🪣; شَمْسٌ=sun=☀️; وَرَقَةٌ=leaf=🍃
+Q: أَيَّ شَجَرَةٍ تُحِبُّ أَنْ تَزْرَعَ؟ = Which tree would you like to plant?
+# The Four Seasons|الْفُصُولُ الْأَرْبَعَةُ|🍂|autumn
+P: أَيُّ [فَصْلٍ] تُحِبُّ يَا آدَمُ؟ = Which season do you like, Adam?
+A: أُحِبُّ [الشِّتَاءَ] لِأَنَّ الثَّلْجَ جَمِيلٌ. = I like winter because the snow is beautiful.
+P: وَأَنَا أُحِبُّ [الصَّيْفَ]. الْجَوُّ حَارٌّ. = And I like summer. The weather is hot.
+A: فِي الرَّبِيعِ نَرَى [الْأَزْهَارَ]. = In spring we see the flowers.
+P: وَفِي الْخَرِيفِ تَسْقُطُ الْأَوْرَاقُ. = And in autumn the leaves fall.
+A: كُلُّ فَصْلٍ نِعْمَةٌ مِنَ اللَّهِ. = Every season is a blessing from Allah.
+W: صَيْفٌ=summer=☀️; شِتَاءٌ=winter=❄️; رَبِيعٌ=spring=🌷; خَرِيفٌ=autumn=🍂; مَطَرٌ=rain=🌧️; مِعْطَفٌ=coat=🧥
+Q: أَيُّ فَصْلٍ تُحِبُّ؟ وَلِمَاذَا؟ = Which season do you like, and why?
+# Days of the Week|أَيَّامُ الْأُسْبُوعِ|📅|sunny
+F: مَا [الْيَوْمُ] يَا آدَمُ؟ = What day is it today, Adam?
+A: الْيَوْمُ يَوْمُ [الْخَمِيسِ]. = Today is Thursday.
+F: وَغَدًا يَوْمُ [الْجُمُعَةِ]! = And tomorrow is Friday!
+A: نَعَمْ، سَأَقْرَأُ سُورَةَ [الْكَهْفِ]. = Yes, I will read Surah Al-Kahf.
+F: وَأَنَا سَأَلْبَسُ أَجْمَلَ مَلَابِسِي. = And I will wear my nicest clothes.
+A: ثُمَّ نَزُورُ جَدَّتِي. = Then we will visit Grandma.
+W: تَقْوِيمٌ=calendar=📅; مُصْحَفٌ=copy of the Qur’an=📖; مَسْجِدٌ=mosque=🕌; فُسْتَانٌ=dress=👗; شَمْسٌ=sun=☀️; قَمَرٌ=moon=🌙
+Q: مَاذَا تَفْعَلُ يَوْمَ الْجُمُعَةِ؟ = What do you do on Friday?
+# Eid Day|يَوْمُ الْعِيدِ|🎁|garden
+A: عِيدٌ [مُبَارَكٌ] يَا جَدَّتِي! = Blessed Eid, Grandma!
+G: تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ! = May Allah accept from us and from you!
+A: مَا أَجْمَلَ صَلَاةَ [الْعِيدِ]! = How lovely the Eid prayer is!
+G: هَذِهِ [هَدِيَّةٌ] لَكَ. = This is a present for you.
+A: شُكْرًا! وَأَنَا سَأُعْطِي [الْحَلْوَى] لِلْجِيرَانِ. = Thank you! And I will give sweets to the neighbours.
+G: بَارَكَ اللَّهُ فِيكَ يَا آدَمُ. = May Allah bless you, Adam.
+W: هَدِيَّةٌ=gift=🎁; حَلْوَى=sweets=🍬; هِلَالٌ=crescent=🌙; مَسْجِدٌ=mosque=🕌; نُقُودٌ=money=💰; بَسْكَوِيتٌ=biscuits=🍪
+Q: مَاذَا تَفْعَلُ يَوْمَ الْعِيدِ؟ = What do you do on Eid day?
+# Visiting a Friend|زِيَارَةُ صَدِيقٍ|🚪|city
+P: [طَرَقْتُ] الْبَابَ يَا آدَمُ. هَلْ أَدْخُلُ؟ = I knocked on the door, Adam. May I come in?
+A: تَفَضَّلْ، أَهْلًا وَسَهْلًا! = Please do, welcome!
+P: هَذِهِ [فَاكِهَةٌ] لَكُمْ. = This is some fruit for you.
+A: شُكْرًا جَزِيلًا! هَلْ تَشْرَبُ [الْعَصِيرَ]؟ = Many thanks! Will you drink some juice?
+P: نَعَمْ، مِنْ فَضْلِكَ. بَيْتُكَ [مُرَتَّبٌ]! = Yes, please. Your house is tidy!
+A: هَذَا مِنْ لُطْفِكَ. = That is kind of you.
+W: بَابٌ=door=🚪; عَصِيرٌ=juice=🧃; عِنَبٌ=grapes=🍇; أَرِيكَةٌ=sofa=🛋️; كُوبٌ=cup=☕; بَيْتٌ=house=🏠
+Q: مَاذَا تَقُولُ لِضَيْفِكَ؟ = What do you say to your guest?
+# The Lost Sock|أَيْنَ جَوْرَبِي؟|🧦|candy
+Y: ضَاعَ [جَوْرَبِي] يَا جَدَّتِي! = My sock is lost, Grandma!
+G: هَلْ بَحَثْتَ تَحْتَ [السَّرِيرِ]؟ = Have you looked under the bed?
+Y: نَعَمْ، وَلَمْ أَجِدْهُ. = Yes, and I did not find it.
+G: وَمَاذَا فِي [يَدِكَ]؟ = And what is in your hand?
+Y: أُوه! جَوْرَبِي فِي يَدِي! = Oh! My sock is in my hand!
+G: يَا لَكَ مِنْ وَلَدٍ [مُضْحِكٍ]! = What a funny boy you are!
+W: جَوْرَبٌ=sock=🧦; سَرِيرٌ=bed=🛏️; يَدٌ=hand=✋; حِذَاءٌ=shoes=👟; سَلَّةٌ=basket=🧺; صُنْدُوقٌ=box=📦
+Q: أَيْنَ تَبْحَثُ عَنْ أَشْيَائِكَ؟ = Where do you look for your things?
+# When I Grow Up|عِنْدَمَا أَكْبَرُ|👨‍⚕️|sunny
+G: مَاذَا تُرِيدُ أَنْ تَكُونَ عِنْدَمَا [تَكْبَرُ] يَا آدَمُ؟ = What do you want to be when you grow up, Adam?
+A: أُرِيدُ أَنْ أَكُونَ [طَبِيبًا]. = I want to be a doctor.
+G: وَلِمَاذَا؟ = And why?
+A: لِأُسَاعِدَ [الْمَرْضَى]. = To help people who are ill.
+G: مَا أَجْمَلَ هَذَا! اُدْرُسْ [جَيِّدًا]. = How beautiful! Study well.
+A: سَأَدْرُسُ وَأَدْعُو اللَّهَ. = I will study and make du’a to Allah.
+W: طَبِيبٌ=doctor=👨‍⚕️; مُعَلِّمٌ=teacher=👨‍🏫; طَيَّارٌ=pilot=👨‍✈️; مُزَارِعٌ=farmer=👨‍🌾; إِطْفَائِيٌّ=firefighter=👨‍🚒; طَبَّاخٌ=cook=👨‍🍳
+Q: مَاذَا تُرِيدُ أَنْ تَكُونَ؟ = What do you want to be?
+# Goodbye!|مَعَ السَّلَامَةِ|👋|sea
+A: يَجِبُ أَنْ [أَذْهَبَ] الْآنَ يَا بِيبْ. = I must go now, Pip.
+P: لِمَاذَا؟ نَحْنُ [نَلْعَبُ]! = Why? We are playing!
+A: لِأَنَّ جَدَّتِي [تَنْتَظِرُنِي]. = Because Grandma is waiting for me.
+P: هَلْ أَرَاكَ [غَدًا]؟ = Will I see you tomorrow?
+A: نَعَمْ، إِنْ شَاءَ اللَّهُ. = Yes, if Allah wills.
+P: مَعَ السَّلَامَةِ يَا صَدِيقِي! = Goodbye, my friend!
+W: يَدٌ=hand=👋; بَيْتٌ=house=🏠; شَمْسٌ=sun=🌅; كُرَةٌ=ball=⚽; طَرِيقٌ=road=🛣️; قَلْبٌ=heart=💚
+Q: مَاذَا تَقُولُ عِنْدَمَا تَذْهَبُ؟ = What do you say when you leave?
