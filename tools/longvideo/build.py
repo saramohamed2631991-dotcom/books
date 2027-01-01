@@ -46,7 +46,8 @@ def cardv(i,d): run("-loop",1,"-t",d,"-i",f"{O}/c{i}.png","-f","lavfi","-i",POP.
 cardv(0,3)
 for i,s in enumerate(S,1):
     chap.append((0 if i==1 else T,s["title"])); cardv(i,2.6); e=s["end"]; a=s.get("start",0)
-    if not ("--keep" in sys.argv and os.path.exists(f"{O}/s{i}.mp4")): run("-ss",a,"-t",e-a,"-i",s["file"],"-vf","scale=1920:1080:flags=lanczos,setsar=1","-af",f"loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:{e-a}",*V,f"{O}/s{i}.mp4"); add(f"{O}/s{i}.mp4")
+    if not ("--keep" in sys.argv and os.path.exists(f"{O}/s{i}.mp4")): run("-ss",a,"-t",e-a,"-i",s["file"],"-vf","scale=1920:1080:flags=lanczos,setsar=1","-af",f"loudnorm=I=-16:TP=-1.5:LRA=11,apad,atrim=0:{e-a}",*V,f"{O}/s{i}.mp4")
+    add(f"{O}/s{i}.mp4")
 chap.append((T,"A little favor for Pip")); run("-i",H+"/../../outro/Pip-Help-Us-Grow-wide.mp4","-vf","scale=1920:1080,setsar=1","-af","loudnorm=I=-16:TP=-1.5:LRA=11",*V,f"{O}/z.mp4"); add(f"{O}/z.mp4")
 # join through decoded audio so sound and picture stay together
 open(f"{O}/l.txt","w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
