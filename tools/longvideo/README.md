@@ -8,4 +8,4 @@ Joins 4 or so episodes of one series into one 15-60 min video with an opening ca
 5. `python3 build.py job.json --stills`, look at cover and cards; then without --stills (5-8 min; over 10 min in total for long ones: run it in the background and wait). `--keep` reuses the encoded stories.
 6. Check: every join, one loudness, length, no old outro left. chapters.txt has the YouTube chapter times.
 7. Add an entry to used.json, commit, push.
-No music anywhere. Colours change every week.
+YouTube only: not for the website, Facebook, Instagram or TikTok (Sara, 2 Jan 2027). No music anywhere. Colours change every week.

@@ -7,3 +7,6 @@
 ## Wix embed code (use this one)
 `<!DOCTYPE html><body><script src="https://saramohamed2631991-dotcom.github.io/books/series/embed.js" data-series="fatima"></script></body>`
 The older iframe code (Wix > GitHub page > YouTube) showed a dark video when tested nested, so do not give it for series with videos. The map (world/) still uses the iframe code.
+
+## Long videos: YouTube only
+The weekly long videos that join several episodes (for example "4 Farm Stories", log in tools/longvideo/used.json) are for YouTube only (Sara, 2 Jan 2027). Never add them to data.js or any series page, and never use one in place of an episode.
