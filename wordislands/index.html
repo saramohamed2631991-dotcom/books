@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:17px;text-align:right}td,th{
 <div id="card"></div><div id="dress"></div><div id="toast"></div>
 <div id="menu" class="on"><div><h1>جزر الكلمات</h1><p>Fatima's Word Islands</p></div><button id="go" class="big"></button></div>
 <div id="modal"><div id="mb"></div></div><div id="load">لحظة من فضلك…</div><div id="nogl">هذا الجهاز لا يستطيع فتح اللعبة<br><small>This device cannot open 3D games. Please try another browser.</small></div>
-<script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
+<script src="../together/together.js?v=b0cb1775"></script><script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
  * Copyright 2010-2023 Three.js Authors
@@ -70,7 +70,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 const KEY='fatima-word-islands-v1';
 var S={num:'ar',snd:1,coins:0,gems:0,isl:[0],items:{},lv:{},stat:{},seen:{},miss:{},chest:{},par:{ar:0,en:0},words:0,jumps:0,own:['h0','o0','a0','p0','v0'],look:{gender:'g',skin:1,hair:'h0',hc:0,out:'o0',oc:0,acc:'a0',pet:'p0',veh:'v0'},day:null,started:0,cert:[]};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=Object.assign(S,o)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,window.MP?MP.dump(S):JSON.stringify(S))}catch(e){}};if(window.MP)MP.load(S,KEY);
 
 /* ---------- numbers & Arabic counting ---------- */
 const AR='٠١٢٣٤٥٦٧٨٩';
@@ -579,4 +579,4 @@ $('#go').onclick=()=>{if(!AC)try{AC=new(window.AudioContext||window.webkitAudioC
 function boot(){size();dayS();IS.forEach(s=>{if(S.isl.includes(s.i)){drawIsland(s);addFriend(s)}else drawFog(s)});makePlayer();pl.ry=0;P.g.rotation.y=0;coinField();refreshPads();hud();$('#go').innerHTML=S.started?'أكملي اللعب <small>Continue</small>':'هيا نلعب <small>Play</small>';$('#load').remove();
  cpos.set(pl.x+4,4,24);if(!TEST)requestAnimationFrame(t=>{last=t;loop(t)});else window.G={step:(n,dt=.033)=>{for(let i=0;i<n;i++)step(dt);ren.render(scene,cam)},S,pl,key,get O(){return O},get cur(){return cur},get course(){return course},get mode(){return mode},get near(){return near},IS,ITEMS,WR,SPOT,act,dress,report,cert,settings,missions,map,refreshPads,openJob,openChest,startCourse,buy,getPads:()=>pads,type,submit,ren,cam,newQ,addCoins,draw,makePlayer,save,walk,solids,inWalk,checkCert,setQ(c){O=null;const s=cur;const f=IT[c.id];s.st;newQ();O.c=c;O.it=f;O.l=f.l;O.bad=c.ty==='fix'?badOf(f)[0]:'';O.sh=0;draw()}}}
 Promise.race([Promise.all([document.fonts.load('800 40px "Baloo Bhaijaan 2"','سوق'),document.fonts.load('800 40px "Baloo Bhaijaan 2"','A1')]),new Promise(r=>setTimeout(r,3000))]).then(boot,boot);
-</script></body></html>
+</script><script>window.MP&&MP.start()</script></body></html>

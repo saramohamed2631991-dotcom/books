@@ -55,7 +55,7 @@ table{width:100%;border-collapse:collapse;font-size:17px;text-align:right}td,th{
 <div id="card"></div><div id="dress"></div><div id="toast"></div>
 <div id="menu" class="on"><div><h1>ملاهي فاطمة</h1><p>Fatima's Fun Park</p></div><button id="go" class="big"></button></div>
 <div id="modal"><div id="mb"></div></div><div id="load">لحظة من فضلك…</div><div id="nogl">هذا الجهاز لا يستطيع فتح اللعبة<br><small>This device cannot open 3D games. Please try another browser.</small></div>
-<script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
+<script src="../together/together.js?v=b0cb1775"></script><script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
  * @license
  * Copyright 2010-2023 Three.js Authors
@@ -135,7 +135,7 @@ function jumpQ(m,i){let a,b,an,w;if(m==='tab'){a=R(3,i<4?6:9);b=R(3,9);an=a*b;w=
 const KEY='fatima-fun-park-v1';
 var S={num:'ar',snd:1,coins:0,shops:[0],lv:{},stat:{},deco:[],served:0,sk:[0,0,0].map(()=>({n:0,f:0})),best:{tab:0,tens:0},own:['h0','o0','a0','p0'],look:{gender:'g',skin:1,hair:'h0',hc:0,out:'o0',oc:0,acc:'a0',pet:'p0'},started:0,cert:[]};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S=Object.assign(S,o);else{const q=JSON.parse(localStorage.getItem('fatima-shop-empire-v1')||'null');if(q&&q.look){S.look=Object.assign(S.look,q.look);S.own=[...new Set(S.own.concat(q.own||[]))];S.num=q.num||S.num}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,window.MP?MP.dump(S):JSON.stringify(S))}catch(e){}};if(window.MP)MP.load(S,KEY);
 const $=s=>document.querySelector(s),TEST=/[?&]test/.test(location.search);
 /* ================= sound (effects only) ================= */
 let AC=null;const beep=(f,t,d,ty,v,to)=>{if(!S.snd||!AC)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=ty||'triangle';o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(v||.14,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.02)};
@@ -499,4 +499,4 @@ $('#go').onclick=()=>{if(!AC)try{AC=new(window.AudioContext||window.webkitAudioC
 function boot(){size();SH.forEach(s=>{s.q=[];drawShop(s);if(s.own)idle(s)});S.deco.forEach(i=>drawDeco(i));makePlayer();pl.ry=0;P.g.rotation.y=0;coinField();refreshPads();hud();$('#go').innerHTML=S.started?'أكملي اللعب <small>Continue</small>':'هيا نلعب <small>Play</small>';$('#load').remove();
  cpos.set(4,4,24);if(!TEST)requestAnimationFrame(t=>{last=t;loop(t)});else window.G={step:(n,dt=.033)=>{for(let i=0;i<n;i++)step(dt);ren.render(scene,cam)},S,pl,key,get O(){return O},get cur(){return cur},get course(){return course},check,typeD,pl_:()=>P,get mode(){return mode},pads,SH,DE,act,dress,report,cert,settings,refreshPads,openShop,startCourse,buy,getPads:()=>pads,num,ren,cam,newQ,addCoins,draw}}
 Promise.race([Promise.all([document.fonts.load('800 40px "Baloo Bhaijaan 2"','سوق'),document.fonts.load('800 40px "Baloo Bhaijaan 2"','A1')]),new Promise(r=>setTimeout(r,3000))]).then(boot,boot);
-</script></body></html>
+</script><script>window.MP&&MP.start()</script></body></html>
