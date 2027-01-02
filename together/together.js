@@ -163,6 +163,22 @@ function raceDone(){if(!race)return;const R_=Object.values(race.res),fr=canRace(
  const all=R_.filter(r=>r.s).concat([{n:me.nm,s:race.mine,me:1}]).sort((a,b)=>a.s-b.s);race=null;if(all.length<2){chips();return}setTimeout(()=>{sfx.win();banner(`🏆 <b>الأولى: ${nm(all[0].n)}</b><br>${all.map(r=>`${nm(r.n)}: ${secs(Math.round(r.s))}`).join(' · ')}<br>ما شاء الله!`,[['إغلاق',()=>{}]],14);chips()},2900)}
 const secs=n=>{const m=n%100;return n===2?'ثانيتان':N(n)+(m>=3&&m<=10?' ثوان':' ثانية')};
 function raceGone(f){if(race.on){race.res[f.id]={n:f.nm,s:0};raceDone()}else{race=null;banner()}}
+/* ---------- easy jumping: one arrow (or two together, or a tap on a block) makes the whole jump ---------- */
+let hop=null,want=null,hinted=0;const ARW={ArrowLeft:-1,ArrowUp:0,ArrowRight:1,ArrowDown:9},held={};
+const jumping=()=>typeof landed==='function'&&mode==='play'&&course&&!course.hunt&&!course.end&&Array.isArray(course.row);
+function leapTo(o){if(!o||o.dead||o.done){sfx.no();return}const h=o.top-pl.y,q=12.6*12.6-48*h;hop={o,c:course,t:0,T:(12.6+Math.sqrt(Math.max(0,q)))/24,x:pl.x,z:pl.z};pl.vy=12.6;pl.air=1;pl.co=0;jumpQd=0;pl.ry=Math.atan2(o.x-pl.x,o.z-pl.z);sfx.jump()}
+const spot=d=>{const c=course;if(!c.row.length)return c.pf.find(p=>p.fin);return[...c.row].sort((a,b)=>a.x-b.x)[d+1]};
+function hopStep(dt){if(!jumping()){hop=want=null;return}
+ if(!hinted&&matchMedia('(pointer:fine)').matches){hinted=1;say_('سهم واحد يكفي للقفز: <span dir="ltr">← ↑ →</span>')}
+ if(hop){if(hop.c!==course||hop.t>hop.T+.6){hop=null;return}hop.t+=dt;const k=Math.min(1,hop.t/hop.T);pl.x=hop.x+(hop.o.x-hop.x)*k;pl.z=hop.z+(hop.o.z-hop.z)*k;course.lock=1;jumpQd=0}
+ else if(want){want.t-=dt;if(want.w>0){want.w-=dt;if(want.w>0)return}if(!pl.air&&!course.lock){const w=want;want=null;leapTo(w.o||spot(w.d))}else if(want.t<0)want=null}}
+function hookJump(){if(typeof landed!=='function')return;const l=landed;landed=function(o){hop=null;return l(o)};
+ addEventListener('keydown',e=>{if(!(e.code in ARW)||e.target.tagName==='INPUT'||!jumping())return;e.preventDefault();e.stopImmediatePropagation();if(e.repeat||e.code==='ArrowDown')return;held[e.code]=1;const L=held.ArrowLeft,R_=held.ArrowRight;
+  want={d:L&&!R_?-1:R_&&!L?1:ARW[e.code],t:.35,w:e.code==='ArrowUp'&&!L&&!R_?.09:0}},true);
+ addEventListener('keyup',e=>{held[e.code]=0},true);addEventListener('blur',()=>{for(const k in held)held[k]=0});
+ let d=null;const c=ren.domElement;c.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,t:Date.now()}});
+ c.addEventListener('pointerup',e=>{if(!d||!jumping()||Date.now()-d.t>350||Math.hypot(e.clientX-d.x,e.clientY-d.y)>14)return;const b=c.getBoundingClientRect(),rc=new T.Raycaster();rc.setFromCamera(new T.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);
+  const L=(course.row.length?course.row:course.pf.filter(p=>p.fin)).filter(o=>!o.dead);let best=null;for(const o of L){const h=rc.intersectObject(o.g,true)[0];if(h&&(!best||h.distance<best.h))best={h:h.distance,o}}if(best)want={o:best.o,t:.35,w:0}})}
 /* ---------- buttons and messages ---------- */
 const CSS=`#tg{position:fixed;top:66px;right:10px;z-index:6;display:flex;flex-direction:column;align-items:flex-end;gap:8px}#tg button{width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:0 4px 0 #c9b3ee;padding:0;line-height:1;font-size:22px;position:relative}#tg svg{width:30px;height:30px;vertical-align:middle}#tg .dot{position:absolute;top:-4px;left:-4px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:#b9b2c8}#tg .dot.on{background:#2fae5b}#tg .dot.w{background:#ffb42e}
 .port #tg{top:124px}.busy #tg,.jumping #tg{display:none}#tgs{background:#ffffffe8;border-radius:14px;padding:3px 11px;font-size:16px;line-height:1.5;box-shadow:0 3px 0 #c9b3ee;text-align:right}#tgs b{color:#8e4fe0}
@@ -204,7 +220,7 @@ function talk(){const L=[...F.values()];modal(`<h2>💬 قولي لها <small>S
 function start(){const st=document.createElement('style');st.textContent=CSS;document.head.append(st);const d=document.createElement('div');d.innerHTML=`<div id="tg"><button id="tgo" aria-label="العبوا معا" title="Play together">${ICON}<i class="dot"></i></button><button id="tgq" aria-label="قولي شيئا" title="Say something" style="display:none">💬</button><div id="tgs" style="display:none"></div></div><div id="tgr"></div><div id="tgt"></div><div id="tgb"></div><div id="tgCount"></div>`;document.body.append(...d.children);
  const m=document.createElement('button');m.id='tgm';m.className='big';m.innerHTML='👭 العبوا معا <small>Play together</small>';const w=document.createElement('div');w.id='tgw';$('#go').before(w);w.append($('#go'),m);m.onclick=()=>{sfx.tap();panel()};
  $('#tgo').onclick=()=>{if(mode==='play'){sfx.tap();panel()}};$('#tgq').onclick=()=>{if(mode==='play'){sfx.tap();talk()}};
- const os=step;step=function(dt){os(dt);if(role)frame(dt)};hookCourse();setInterval(beat,100);
+ hookJump();const os=step;step=function(dt){hopStep(dt);os(dt);if(role)frame(dt)};hookCourse();setInterval(beat,100);
  addEventListener('pagehide',()=>{if(role)save()});
  const ready=()=>{if($('#load'))return setTimeout(ready,100);last=S.coins;known=snap();
   if(role==='host')host(/^\d{6}$/.test(sess.code)?sess.code:undefined);

@@ -5,3 +5,4 @@ Play together (added 2 Jan 2027) for shopempire, funpark, wordislands, readingwo
 - Shared: coins and everything built. Personal: lessons, reports, looks, sound. A visitor's own world is never overwritten and gets the coins she earned.
 - Travels through free public relay servers (broker.emqx.io, broker.hivemq.com; both reachable from Turkey), encrypted with the room number. No typing or voice between players, only ready phrases.
 - Tests: t1.py (two players, all games), t2.py (three players, small screens); start broker.js first (needs `npm i ws`).
+- Easy jumping (all players, alone or racing): one arrow = one whole jump (left block, middle, right), two arrows together also work, or tap/click a block. Arrows are taken over only in the jumping course; WASD + Space still moves freely there. Test: t3.py.
